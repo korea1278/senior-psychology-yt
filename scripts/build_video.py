@@ -70,7 +70,8 @@ VISUAL_ALIASES = {
 THUMB_FIELDS = ["top_highlight", "line2_white", "line3_white", "bottom_badge", "bottom_red", "icon_type", "owl_pose"]
 THUMB_TEXT_FIELDS = THUMB_FIELDS[:5]
 THUMB_ICONS = ["teacup", "hourglass", "heart", "brain", "clock", "letter"]
-THUMB_ALLOWED_MARKS = set("'‘’?·~")   # 가독성용 기호 4종만 허용 (작은따옴표, 물음표, 가운뎃점, 물결)
+THUMB_QUOTES = "'‘’"   # 강조용 작은따옴표만 허용 ('이것', '이때'). ? ~ ! 등은 금지
+THUMB_MIDDOT = "·"       # 가운뎃점은 4행 출처 배지(bottom_badge)에서 기관을 묶을 때만 허용
 
 SAMPLE_RATE = 44100
 ELEVEN_MODEL = "eleven_multilingual_v2"
@@ -875,18 +876,22 @@ def check_thumbnail(thumb: dict, scenes: list[dict]) -> list[str]:
     if pose and pose not in POSES:
         issues.append(f"thumbnail.owl_pose '{pose}' 는 없는 포즈 → empathy (가능: {', '.join(POSES)})")
 
-    marks = 0
+    pairs = 0
     for k in THUMB_TEXT_FIELDS:
         text = str(thumb.get(k, ""))
-        bad = sorted({ch for ch in text if not (ch.isalnum() or ch.isspace() or ch in THUMB_ALLOWED_MARKS)})
+        ok = THUMB_QUOTES + (THUMB_MIDDOT if k == "bottom_badge" else "")
+        bad = sorted({ch for ch in text if not (ch.isalnum() or ch.isspace() or ch in ok)})
         if bad:
-            issues.append(f"thumbnail.{k}: 허용되지 않는 기호 {' '.join(bad)} (쓸 수 있는 기호는 ' ? · ~ 뿐)")
+            issues.append(f"thumbnail.{k}: 쓸 수 없는 기호 {' '.join(bad)} "
+                          f"(강조용 작은따옴표 '...' 만 허용, 가운뎃점은 출처 배지에서만)")
         if re.search(r"\d{1,2}\s*:\s*\d{2}", text):
             issues.append(f"thumbnail.{k}: 재생 시간처럼 보이는 숫자('{text}')는 넣지 않습니다.")
-        quotes = sum(text.count(q) for q in "'‘’")
-        marks += (quotes + 1) // 2 + sum(text.count(c) for c in "?·~")   # 따옴표 한 쌍 = 1개
-    if marks > 3:
-        issues.append(f"thumbnail: 기호가 {marks}개입니다 (규칙: 한 썸네일당 2~3개, 따옴표 한 쌍은 1개로 셈)")
+        quotes = sum(text.count(q) for q in THUMB_QUOTES)
+        if quotes % 2:
+            issues.append(f"thumbnail.{k}: 작은따옴표 짝이 맞지 않습니다('{text}').")
+        pairs += quotes // 2
+    if pairs > 2:
+        issues.append(f"thumbnail: 강조 따옴표가 {pairs}쌍입니다 (규칙: 한 썸네일당 1~2쌍, 핵심 단어에만)")
 
     # 배지에 적은 기관(예: 하버드·예일대)이 실제 나레이션에 나오는지 확인
     narr = compact(" ".join(str(s.get("narration", "")) for s in scenes))
