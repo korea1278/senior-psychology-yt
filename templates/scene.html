@@ -99,6 +99,8 @@
     filter: drop-shadow(0 18px 26px rgba(70, 45, 20, 0.18));
   }
   .charImg.flip { transform: scaleX(-1); }
+  #charCur { position: absolute; inset: 0; }
+  #charOpenImg { visibility: hidden; }
   #charShadow {
     position: absolute; bottom: 0; height: 60px; width: 560px;
     background: radial-gradient(ellipse at 50% 100%, rgba(70,45,20,0.22) 0%, rgba(70,45,20,0) 70%);
@@ -213,7 +215,10 @@
   <div id="charWrap" class="left">
     <div id="charShadow"></div>
     <img id="charPrevImg" class="charImg" alt="">
-    <img id="charImg" class="charImg" alt="">
+    <div id="charCur">
+      <img id="charImg" class="charImg" alt="">
+      <img id="charOpenImg" class="charImg" alt="">
+    </div>
   </div>
 
   <div id="card" class="right">
@@ -482,12 +487,12 @@
       const color = b.color || (hl ? theme.accent : theme.muted);
       const g = el("g", { "clip-path": "url(#barClip)" }, svg);
       const rect = el("rect", { x: cx - barW / 2, y: base, width: barW, height: 0, rx: 18, ry: 18, fill: color }, g);
-      const valSize = hl ? 64 : 52;
+      const valSize = hl ? 76 : 62;
       const valText = el("text", {
         x: cx, y: base - 18, "text-anchor": "middle", "font-size": valSize, "font-weight": 900,
         fill: hl ? theme.accentDark : "#6B645C", "letter-spacing": -1
       }, svg);
-      const lab = fitText(b.label || "", [40, 36, 32, 28], 800, slot - 16, 2);
+      const lab = fitText(b.label || "", [48, 44, 40, 36, 32], 800, slot - 16, 2);
       const labText = multiText(svg, lab.lines, cx, base + 22 + lab.size, lab.size, {
         "text-anchor": "middle", "font-weight": 800, fill: hl ? "#222" : "#4F4943", lineHeight: 1.15
       });
@@ -554,7 +559,7 @@
     const xLabels = [];
     const xSlot = (pr - pl - inset * 2) / Math.max(n - 1, 1);
     for (let i = 0; i < n; i++) {
-      const f = fitText(xs[i] != null ? xs[i] : "", [34, 30, 26], 700, Math.max(xSlot - 8, 90), 2);
+      const f = fitText(xs[i] != null ? xs[i] : "", [40, 36, 32, 28], 700, Math.max(xSlot - 8, 90), 2);
       xLabels.push(multiText(svg, f.lines, X(i), pb + 22 + f.size, f.size, { "text-anchor": "middle", "font-weight": 700, fill: "#5A544E", lineHeight: 1.1 }));
     }
     // 범례
@@ -562,9 +567,9 @@
       let lx = pl;
       series.forEach((s, i) => {
         el("rect", { x: lx, y: 22, width: 44, height: 14, rx: 7, fill: colors[i] }, svg);
-        const tt = el("text", { x: lx + 56, y: 40, "font-size": 30, "font-weight": 800, fill: "#3F3A35" }, svg);
+        const tt = el("text", { x: lx + 56, y: 42, "font-size": 36, "font-weight": 800, fill: "#3F3A35" }, svg);
         tt.textContent = s.name || "";
-        lx += 56 + measure(s.name || "", 30, 800) + 46;
+        lx += 56 + measure(s.name || "", 36, 800) + 46;
       });
     }
 
@@ -595,7 +600,7 @@
           const above = !(lines.length > 1 && !isHL);
           lab = el("text", {
             x: p[0], y: above ? p[1] - 30 : p[1] + 52, "text-anchor": "middle",
-            "font-size": isLast && isHL ? 50 : 34, "font-weight": 900,
+            "font-size": isLast && isHL ? 60 : 40, "font-weight": 900,
             fill: isHL ? theme.accentDark : "#5E6875", "letter-spacing": -0.5
           }, svg);
           lab.textContent = fmtNumber(L.vals[i], decimalsOf((L.s.values || [])[i])) + unit;
@@ -644,20 +649,20 @@
       if (tone.icon === "check") iconCheck(g, x + 30 + iconR, py + 56, iconR, tone.head);
       else if (tone.icon === "cross") iconCross(g, x + 30 + iconR, py + 56, iconR, tone.head);
       const headX = tone.icon === "none" ? x + 32 : x + 30 + iconR * 2 + 18;
-      const hf = fitText(side.label || "", [40, 36, 32, 28], 900, x + panelW - 24 - headX, 1);
+      const hf = fitText(side.label || "", [48, 44, 40, 36, 32], 900, x + panelW - 24 - headX, 1);
       const ht = el("text", { x: headX, y: py + 56 + hf.size * 0.36, "font-size": hf.size, "font-weight": 900, fill: tone.head, "letter-spacing": -1 }, g);
       ht.textContent = hf.lines[0] || "";
 
       // 말풍선 (가용 높이에 맞게 글자 크기 자동 조정)
       const linesIn = (side.lines || []).slice(0, 4);
       const bubbleMaxW = panelW - 56, padX = 26, padY = 18, gap = 20, availH = panelH - 120 - 22;
-      let size = 44, layout;
-      for (; size >= 26; size -= 2) {
+      let size = 52, layout;
+      for (; size >= 30; size -= 2) {
         layout = linesIn.map(txt => wrapText(txt, size, 700, bubbleMaxW - padX * 2));
         const total = layout.reduce((a, ls) => a + ls.length * size * 1.3 + padY * 2 - size * 0.3, 0) + gap * Math.max(0, linesIn.length - 1);
         if (total <= availH) break;
       }
-      size = Math.max(size, 26);
+      size = Math.max(size, 30);
       const bubbles = [];
       let y = py + 118;
       layout.forEach((ls, i) => {
@@ -730,7 +735,7 @@
     let head = null;
     if (headline) {
       const big = !points.length;
-      const f = fitText(headline, big ? [72, 64, 58, 52, 46] : [54, 50, 46, 42, 38], 900, VW - 150, big ? 3 : 2);
+      const f = fitText(headline, big ? [86, 78, 70, 62, 56] : [66, 60, 56, 50, 46], 900, VW - 150, big ? 3 : 2);
       const lh = 1.25;
       const boxH = big ? VH - 30 : f.lines.length * f.size * lh + 70;
       const boxY = big ? 10 : y;
@@ -748,13 +753,13 @@
     }
     if (points.length) {
       const avail = VH - y - 6;
-      let size = 42, laid;
-      for (; size >= 28; size -= 2) {
+      let size = 50, laid;
+      for (; size >= 32; size -= 2) {
         laid = points.map(p => wrapText(p, size, 800, VW - 120));
         const tot = laid.reduce((a, ls) => a + Math.max(ls.length * size * 1.25, 64) + 26, -26);
         if (tot <= avail) break;
       }
-      size = Math.max(size, 28);
+      size = Math.max(size, 32);
       laid.forEach((ls, i) => {
         const rowH = Math.max(ls.length * size * 1.25, 64);
         const g = el("g", {}, svg);
@@ -806,12 +811,12 @@
       el("circle", { cx, cy, r, fill: theme.accent }, g);
       const num = el("text", { x: cx, y: cy + r * 0.32, "text-anchor": "middle", "font-size": r * 0.95, "font-weight": 900, fill: "#fff" }, g);
       num.textContent = s.num != null ? s.num : String(i + 1);
-      const tf = fitText(s.title || "", [48, 44, 40, 36, 32, 28], 900, slot - 18, 2);
+      const tf = fitText(s.title || "", [58, 52, 48, 44, 40, 36, 32], 900, slot - 18, 2);
       const tY = cy + r + 40 + tf.size * 0.85;
       multiText(g, tf.lines, cx, tY, tf.size, { "text-anchor": "middle", "font-weight": 900, fill: "#2A2420", lineHeight: 1.18, "letter-spacing": -1 });
       if (s.desc) {
         const dTop = tY + (tf.lines.length - 1) * tf.size * 1.18 + 24;
-        const df = fitText(s.desc, [36, 34, 32, 30, 28, 26], 600, slot - 22, Math.max(1, Math.floor((VH - dTop - 4) / 42)));
+        const df = fitText(s.desc, [44, 40, 38, 36, 34, 32, 30], 600, slot - 22, Math.max(1, Math.floor((VH - dTop - 4) / 50)));
         multiText(g, df.lines, cx, dTop + df.size * 0.9, df.size, { "text-anchor": "middle", "font-weight": 600, fill: "#625B54", lineHeight: 1.28 });
       }
       return { g, halo, cx };
@@ -873,7 +878,10 @@
     badgeEls: [],
     badgeTimes: [],
     bgTransition: false,
-    charMode: "enter",   // enter | swap | stay
+    mouth: "",           // 프레임별 부리 상태 문자열 ("0011101...")
+    mouthFps: 30,
+    hasOpen: false,
+    crossfade: false,    // 같은 자리 이전 포즈 → 새 포즈 크로스페이드
     cardMode: "enter",   // enter | stay
   };
 
@@ -920,24 +928,26 @@
     const cw = $("charWrap");
     cw.className = side;
     $("charShadow").style.left = "80px";
-    const img = $("charImg"), prevImg = $("charPrevImg");
+    const img = $("charImg"), openImg = $("charOpenImg"), prevImg = $("charPrevImg");
     img.className = "charImg" + (flip ? " flip" : "");
+    openImg.className = "charImg" + (flip ? " flip" : "");
     const src = scene.character_src || defaultCharSrc(pose);
-    const prevSide = scene.prev_character_side || null;
-    const prevPose = scene.prev_character_pose || null;
-    if (!prevSide || prevSide !== side) S.charMode = "enter";
-    else if (prevPose === pose) S.charMode = "stay";
-    else S.charMode = "swap";
     const loads = [loadImage(img, src)];
-    if (S.charMode === "swap") {
+    // 입 벌린 이미지 (build_video.py 가 부리를 찾아 자동 생성). 없으면 립싱크 없이 고정
+    S.hasOpen = !!scene.character_open_src;
+    loads.push(loadImage(openImg, scene.character_open_src || null));
+    // 같은 쪽에 이전 포즈가 있었다면 그 위로 0.25초 크로스페이드, 아니면 배경에서 0.25초 페이드인
+    const prevSide = scene.prev_character_side || null;
+    S.crossfade = !!(prevSide && prevSide === side && scene.prev_character_src);
+    if (S.crossfade) {
       const prevFlip = scene.prev_character_flip != null ? !!scene.prev_character_flip : flip;
       prevImg.className = "charImg" + (prevFlip ? " flip" : "");
-      loads.push(loadImage(prevImg, scene.prev_character_src || defaultCharSrc(prevPose)));
+      loads.push(loadImage(prevImg, scene.prev_character_src));
     } else {
       loadImage(prevImg, null);
     }
-    // 첫 씬, 또는 scene.character_enter 가 true 면 무조건 등장 모션
-    if (scene.character_enter === true) S.charMode = "enter";
+    S.mouth = typeof scene.mouth === "string" ? scene.mouth : (Array.isArray(scene.mouth) ? scene.mouth.join("") : "");
+    S.mouthFps = Number(scene.fps) || 30;
 
     // --- 카드 (캐릭터 반대편)
     const cardSide = side === "left" ? "right" : "left";
@@ -992,10 +1002,6 @@
       if (isFinite(g) && g >= 0) return g;
       return clamp(dur * (0.28 + 0.5 * (n === 1 ? 0 : i / (n - 1))), 1.2, Math.max(1.2, dur - 1.2));
     });
-    // 말하기 모션: 프레임별 음성 세기(0~1). build_video.py 가 RMS 로 계산해 speech_env 로 넘겨줌
-    S.env = Array.isArray(scene.speech_env) ? scene.speech_env.map(Number) : [];
-    S.envFps = Number(scene.fps) || 30;
-
     // 너무 붙어 있으면 최소 0.45초 간격 확보
     for (let i = 1; i < S.badgeTimes.length; i++) S.badgeTimes[i] = Math.max(S.badgeTimes[i], S.badgeTimes[i - 1] + 0.45);
 
@@ -1021,22 +1027,11 @@
     }
   }
 
-  // 시각 t 의 음성 세기: 프레임 사이를 선형 보간. fast = 즉시 반응, slow = 약 0.25초 평균(끄덕임 기준선)
-  function envAt(t) {
-    const e = S.env;
-    if (!e.length) return 0;
-    const x = t * S.envFps;
-    const i = Math.floor(x);
-    if (i < 0) return e[0];
-    if (i >= e.length - 1) return e[e.length - 1];
-    return lerp(e[i], e[i + 1], x - i);
-  }
-  function speechAt(t) {
-    if (!S.env.length) return { fast: 0, slow: 0 };
-    const fast = envAt(t);
-    let slow = 0;
-    for (let k = 1; k <= 8; k++) slow += envAt(t - k / S.envFps);
-    return { fast, slow: slow / 8 };
+  // 시각 t 의 부리 상태: build_video.py 가 음성 파형(RMS)+음절 타임스탬프로 만든 프레임별 0/1
+  function mouthOpenAt(t) {
+    if (!S.hasOpen || !S.mouth) return false;
+    const i = Math.floor(t * S.mouthFps + 1e-6);
+    return i >= 0 && i < S.mouth.length && S.mouth.charCodeAt(i) === 49;  // "1"
   }
 
   /* =====================================================================
@@ -1060,36 +1055,14 @@
     $("bokeh1").style.transform = `translate(${(-200 + 70 * Math.sin(t * 0.21)).toFixed(1)}px, ${(-260 + 50 * Math.cos(t * 0.17)).toFixed(1)}px)`;
     $("bokeh2").style.transform = `translate(${(1350 + 60 * Math.cos(t * 0.19)).toFixed(1)}px, ${(560 + 60 * Math.sin(t * 0.23)).toFixed(1)}px)`;
 
-    // 2) 캐릭터: 등장(아래에서 튀어오름) / 포즈 교체(크로스페이드+살짝 튕김) + 호흡
-    const cw = $("charWrap");
-    const breathe = Math.sin(t * TAU / 3.6);
-    const sway = Math.sin(t * TAU / 5.4 + 0.8);
-    let ty = breathe * -6, sc = 1 + 0.012 * Math.sin(t * TAU / 3.6 + 0.6), op = 1, rot = sway * 0.6;
-    const img = $("charImg"), prevImg = $("charPrevImg");
-    if (S.charMode === "enter") {
-      const p = prog(t, 0.05, 0.8);
-      ty += (1 - easeOutBack(p, 1.6)) * 260;
-      op = easeOutCubic(prog(t, 0.05, 0.35));
-      img.style.opacity = 1; prevImg.style.opacity = 0;
-    } else if (S.charMode === "swap") {
-      const p = prog(t, 0.0, 0.32);
-      img.style.opacity = easeInOutCubic(p);
-      prevImg.style.opacity = 1 - easeInOutCubic(p);
-      const bump = Math.sin(prog(t, 0, 0.5) * Math.PI);
-      sc *= 1 + 0.035 * bump;
-      ty -= 14 * bump;
-    } else {
-      img.style.opacity = 1; prevImg.style.opacity = 0;
-    }
-    // 말하기 모션 (audio-reactive): 목소리가 클수록 위로 살짝 들썩 + 세로로 늘었다 줄었다 + 고개 끄덕임
-    const talk = speechAt(t);
-    const nod = talk.fast - talk.slow;               // 음절이 시작될 때 +, 잦아들 때 − → 끄덕이는 리듬
-    ty -= 16 * talk.fast;
-    rot += 2.2 * nod * (S.side === "left" ? 1 : -1);
-    const sy = 1 + 0.03 * talk.fast;
-    const sx = 1 - 0.01 * talk.fast;
-    cw.style.opacity = op;
-    cw.style.transform = `translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${(sc * sx).toFixed(4)}, ${(sc * sy).toFixed(4)})`;
+    // 2) 캐릭터: 몸통은 완전히 고정. 씬 시작 0.25초 동안만 부드럽게 페이드인(또는 이전 포즈에서 크로스페이드)
+    //    말할 때는 부리(입)만 열림/닫힘 이미지를 교차
+    const fade = easeInOutCubic(prog(t, 0, 0.25));
+    $("charWrap").style.opacity = 1;
+    $("charWrap").style.transform = "none";
+    $("charCur").style.opacity = fade;
+    $("charPrevImg").style.opacity = S.crossfade ? 1 - fade : 0;
+    $("charOpenImg").style.visibility = mouthOpenAt(t) ? "visible" : "hidden";
 
     // 3) 카드: 등장 또는 내용만 교체
     const card = $("card");

@@ -118,7 +118,7 @@ jobs:
       - name: Install Python packages + Playwright Chromium
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "playwright>=1.45" requests numpy scipy pillow
+          python -m pip install "playwright>=1.45" requests numpy scipy pillow opencv-python-headless
           python -m playwright install --with-deps chromium
 
       # 같은 나레이션은 다시 TTS 를 만들지 않도록 캐시 (ElevenLabs 크레딧 절약)

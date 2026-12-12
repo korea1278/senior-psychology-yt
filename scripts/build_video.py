@@ -7,7 +7,9 @@ scenes.json → 1080p/30fps MP4 자동 렌더링 파이프라인
   2) 각 씬 narration → ElevenLabs TTS (eleven_multilingual_v2, mp3_44100_128, 글자 단위 타임스탬프 포함)
      · 음성 길이를 PCM 샘플 수로 정확히 측정
      · 같은 문장은 .tts_cache/ 에 캐시해서 재실행 시 크레딧을 다시 쓰지 않음
-  3) 캐릭터 PNG 준비 (흰 배경이 불투명하게 들어있으면 자동으로 투명 처리) → 로컬 HTTP 서버로 제공
+  3) 캐릭터 PNG 준비 (흰 배경이 불투명하게 들어있으면 자동으로 투명 처리)
+     · 안경알 2개를 찾아 코받침 아래 부리를 탐지 → 입 벌린(_open) 이미지 자동 생성 (2D 부리 립싱크)
+     · 음성 파형(RMS) + 음절 타임스탬프로 프레임별 입 열림/닫힘 계산 → 로컬 HTTP 서버로 제공
   4) Playwright(Chromium)로 templates/scene.html 을 띄워 window.renderAtTime(t, d) 를 30fps 로 호출하며
      프레임을 캡처 → FFmpeg 로 씬별 클립(mp4) 생성 (여러 씬 병렬 렌더링)
   5) 씬 클립 이어붙이기 + 나레이션 트랙 + 배경음악(볼륨 0.08, 무한 루프) 믹싱 → final_video.mp4
@@ -112,7 +114,7 @@ class SceneJob:
     audio_mp3: Path | None = None
     audio_wav: Path | None = None    # lead-in/tail 포함, 프레임 길이에 정확히 맞춘 PCM
     speech_sec: float = 0.0          # 순수 음성 길이
-    speech_env: list[float] = field(default_factory=list)  # 프레임별 음성 세기 0~1 (말하기 모션용)
+    mouth: list[int] = field(default_factory=list)  # 프레임별 부리 상태 (1 = 벌림, 0 = 다뭄)
     alignment: dict | None = None    # {"characters": [...], "character_start_times_seconds": [...], ...}
     frames: int = 0
     duration: float = 0.0            # 씬 전체 길이 (= frames / fps)
@@ -439,50 +441,91 @@ def finalize_scene_audio(j: SceneJob, work: Path, lead: float, fps: int) -> None
 
 
 # ---------------------------------------------------------------------------
-# 2-a) 말하기 모션용 음성 세기(RMS) 엔벨로프
+# 2-a) 립싱크: 음성 파형(RMS) + 글자 타임스탬프 → 프레임별 부리 열림/닫힘
 # ---------------------------------------------------------------------------
-def _smooth_envelope(raw: list[float], attack: float = 0.55, release: float = 0.22) -> list[float]:
-    """빠르게 올라가고 천천히 내려가는 1차 필터 → 음절마다 '툭툭' 들썩이는 리듬"""
-    out, v = [], 0.0
-    for x in raw:
-        k = attack if x > v else release
-        v += (x - v) * k
-        out.append(v)
+HANGUL_RE = re.compile(r"[가-힣A-Za-z0-9]")
+
+
+def syllable_start_frames(j: SceneJob, lead: float, fps: int) -> set[int]:
+    """한글 한 글자 = 한 음절. ElevenLabs 글자 타임스탬프로 음절이 시작되는 프레임 목록"""
+    text, starts, _ = compact_alignment(j.alignment or {})
+    out = set()
+    for k, ch in enumerate(text):
+        if HANGUL_RE.match(ch):
+            out.add(int(round((lead + starts[k]) * fps)))
     return out
 
 
-def speech_envelope(j: SceneJob, lead: float, fps: int) -> list[float]:
-    """씬 WAV 를 프레임 단위(1/fps 초)로 잘라 RMS → dB → 0~1 로 정규화.
-    무음(--no-tts) 모드에서는 글자 타임스탬프로 음절 리듬을 흉내 낸 엔벨로프를 만든다."""
+def mouth_track(j: SceneJob, lead: float, fps: int) -> list[int]:
+    """
+    1) 프레임(1/fps 초)마다 음성 RMS → dB 를 재서, 이 씬의 잡음 바닥~상위 95% 구간으로 0~1 정규화
+    2) 히스테리시스(열림 0.42 이상 / 닫힘 0.28 미만)로 말하는 구간 판정 → 숨 고르는 묵음 구간은 닫힘
+    3) 말하는 구간 안에서도 각 음절(한글 한 글자)의 앞 60% 동안만 벌리고 뒤 40% 는 다물어
+       '뻐끔뻐끔' 음절 리듬을 만듦
+    무음(--no-tts) 모드에서는 글자 타임스탬프만으로 같은 리듬을 만듦
+    """
+    n = j.frames
     spf = SAMPLE_RATE / fps
-    raw: list[float] = []
+    level = [0.0] * n
     if j.audio_mp3 is not None and j.audio_wav is not None:
         import numpy as np
 
         with wave.open(str(j.audio_wav), "rb") as r:
             pcm = np.frombuffer(r.readframes(r.getnframes()), dtype=np.int16).astype(np.float32)
         mono = pcm.reshape(-1, 2).mean(axis=1) / 32768.0
-        for f in range(j.frames):
-            a, b = int(round(f * spf)), int(round((f + 1) * spf))
-            seg = mono[a:b]
+        dbs = []
+        for f in range(n):
+            seg = mono[int(round(f * spf)):int(round((f + 1) * spf))]
             rms = float(np.sqrt(np.mean(seg * seg))) if seg.size else 0.0
-            db = 20 * math.log10(max(rms, 1e-6))
-            raw.append(min(1.0, max(0.0, (db + 42.0) / 30.0)))   # -42dB → 0, -12dB → 1
+            dbs.append(20 * math.log10(max(rms, 1e-6)))
+        arr = np.array(dbs)
+        voiced = arr[arr > -60]
+        hi = float(np.percentile(voiced, 95)) if voiced.size else -20.0
+        floor = max(float(np.percentile(arr, 10)), hi - 38.0)
+        rng = max(hi - floor, 6.0)
+        level = [min(1.0, max(0.0, (d - floor) / rng)) for d in dbs]
     else:
-        raw = [0.0] * j.frames
-        text, starts, _ = compact_alignment(j.alignment or {})
-        for k, st in enumerate(starts):
-            if not text[k].isalnum():
+        text, starts, ends = compact_alignment(j.alignment or {})
+        for k, ch in enumerate(text):
+            if not HANGUL_RE.match(ch):
                 continue
-            f0 = int((lead + st) * fps)
-            for d, amp in enumerate((0.75, 1.0, 0.7, 0.4)):
-                if 0 <= f0 + d < j.frames:
-                    raw[f0 + d] = max(raw[f0 + d], amp * (0.8 + 0.2 * ((k * 7) % 5) / 4))
-    env = _smooth_envelope(raw)
-    peak = max(env) if env else 0.0
-    if peak > 0:
-        env = [min(1.0, v / peak * 1.05) for v in env]
-    return [round(v, 3) for v in env]
+            f0 = int((lead + starts[k]) * fps)
+            f1 = max(f0 + 1, int((lead + ends[k]) * fps))
+            for f in range(max(0, f0), min(n, f1 + 1)):
+                level[f] = 1.0
+
+    syll = sorted(syllable_start_frames(j, lead, fps))
+    # 프레임마다 '현재 음절 안에서 몇 % 지점인지' (음절 = 한글 한 글자)
+    phase = [None] * n
+    for k, st in enumerate(syll):
+        en = syll[k + 1] if k + 1 < len(syll) else st + 5
+        en = min(en, st + 9)                     # 쉼표 뒤 긴 쉼 등은 최대 0.3초로 제한
+        span = max(en - st, 2)
+        for f in range(max(0, st), min(n, st + span)):
+            phase[f] = (f - st) / span
+    mouth = [0] * n
+    is_open = False
+    run = 0
+    for f in range(n):
+        v = level[f]
+        if not is_open and v >= 0.42:
+            is_open = True
+        elif is_open and v < 0.28:
+            is_open = False
+        m = 1 if is_open else 0
+        if m:
+            ph = phase[f]
+            if ph is not None and ph >= 0.6:      # 음절 뒷부분 40% 는 다물기 → 뻐끔뻐끔 리듬
+                m = 0
+            elif ph is None and run >= 4:         # 타임스탬프가 없을 때는 4프레임마다 한 번 다물기
+                m = 0
+        run = run + 1 if m else 0
+        mouth[f] = m
+    # 1프레임짜리 열림은 깜빡임처럼 보이므로 제거
+    for f in range(1, n - 1):
+        if mouth[f] == 1 and mouth[f - 1] == 0 and mouth[f + 1] == 0 and level[f] < 0.6:
+            mouth[f] = 0
+    return mouth
 
 
 # ---------------------------------------------------------------------------
@@ -623,12 +666,179 @@ def remove_white_background(im):
     return Image.fromarray(arr, "RGBA")
 
 
-def prepare_characters(poses: set[str], work: Path, keep_bg: bool, max_h: int = 1000) -> dict[str, Path]:
+# ---------------------------------------------------------------------------
+# 3-b) 부리 탐지 + 입 벌린(_open) 이미지 자동 생성
+# ---------------------------------------------------------------------------
+BEAK_OUTLINE = (0x4A, 0x35, 0x25, 255)   # 일러스트 테두리와 같은 진한 갈색
+MOUTH_INSIDE = (0x6E, 0x2B, 0x22, 255)   # 따뜻한 입안
+MOUTH_TONGUE = (0xD9, 0x7B, 0x6C, 255)   # 혀
+BEAK_OVERRIDES = CHAR_DIR / "beak_overrides.json"   # (선택) 자동 탐지가 틀릴 때 수동 지정
+
+
+def _beak_color_masks(im):
+    """주황/노랑 부리, 회갈색 부리 두 종류의 색 마스크"""
+    import numpy as np
+
+    a = np.asarray(im.convert("RGB")).astype(np.float32)
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    mx, mn = a.max(-1) / 255.0, a.min(-1) / 255.0
+    v = mx
+    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    d = (mx - mn) * 255.0 + 1e-6
+    am = a.argmax(-1)
+    h = np.where(am == 0, ((G - B) / d) % 6, np.where(am == 1, (B - R) / d + 2, (R - G) / d + 4)) * 60
+    orange = (h > 28) & (h < 50) & (s > 0.42) & (v > 0.68)
+    gray = ((R - G) < 38) & ((G - B) > 12) & ((G - B) < 48) & (v > 0.40) & (v < 0.89) & (s > 0.13) & (s < 0.45)
+    return orange, gray
+
+
+def _find_glasses(im):
+    """허프 원 변환으로 동그란 안경알 2개(크기 비슷, 가로로 나란함)를 찾는다 → ((x,y,r), (x,y,r)) 왼→오"""
+    import cv2
+    import numpy as np
+
+    W, H = im.size
+    g = cv2.medianBlur(cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2GRAY), 5)
+    for p2 in (45, 40, 35, 30, 26):
+        cs = cv2.HoughCircles(g, cv2.HOUGH_GRADIENT, dp=1.2, minDist=int(W * 0.09), param1=120, param2=p2,
+                              minRadius=int(W * 0.05), maxRadius=int(W * 0.095))
+        if cs is None:
+            continue
+        cs = cs[0][:12]
+        best = None
+        for i in range(len(cs)):
+            for k in range(i + 1, len(cs)):
+                (x1, y1, r1), (x2, y2, r2) = cs[i], cs[k]
+                r = (r1 + r2) / 2
+                if max(r1, r2) / min(r1, r2) > 1.35 or abs(y1 - y2) > 0.6 * r:
+                    continue
+                if not (1.8 * r <= abs(x1 - x2) <= 3.6 * r) or (y1 + y2) / 2 > H * 0.6:
+                    continue
+                if best is None or i + k < best[0]:
+                    best = (i + k, cs[i], cs[k])
+        if best:
+            a, b = sorted([best[1], best[2]], key=lambda c: c[0])
+            return tuple(map(float, a)), tuple(map(float, b))
+    return None
+
+
+def detect_beak(im, pose: str, src_size: tuple[int, int]):
+    """안경 코받침(두 안경알 사이) 바로 아래에서 부리 색 영역을 찾아 (마스크, 머리 기울기) 반환"""
+    import numpy as np
+    from scipy import ndimage
+
+    W, H = im.size
+    orange, gray = _beak_color_masks(im)
+    theta = 0.0
+    box = None
+    if BEAK_OVERRIDES.exists():
+        try:
+            ov = json.loads(BEAK_OVERRIDES.read_text(encoding="utf-8")).get(pose)
+        except json.JSONDecodeError:
+            ov = None
+        if ov:  # 원본 PNG 좌표 [x0, y0, x1, y1, (기울기 도)]
+            sx, sy = W / src_size[0], H / src_size[1]
+            box = (int(ov[0] * sx), int(ov[1] * sy), int(ov[2] * sx), int(ov[3] * sy))
+            theta = math.radians(ov[4]) if len(ov) > 4 else 0.0
+    if box is None:
+        gl = _find_glasses(im)
+        if gl is None:
+            return None
+        (x1, y1, r1), (x2, y2, r2) = gl
+        r, mx, my = (r1 + r2) / 2, (x1 + x2) / 2, (y1 + y2) / 2
+        theta = math.atan2(y2 - y1, x2 - x1)
+        box = (int(mx - 0.8 * r), int(my - 0.05 * r), int(mx + 0.8 * r), int(my + 2.0 * r))
+    bx0, by0, bx1, by1 = max(0, box[0]), max(0, box[1]), min(W, box[2]), min(H, box[3])
+    m = np.zeros((H, W), bool)
+    m[by0:by1, bx0:bx1] = (orange | gray)[by0:by1, bx0:bx1]
+    m = ndimage.binary_opening(m, np.ones((3, 3)))
+    lab, n = ndimage.label(m)
+    if n == 0:
+        return None
+    k = int(np.argmax(ndimage.sum(m, lab, range(1, n + 1)))) + 1
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(lab == k, np.ones((7, 7)), iterations=2))
+    if m.sum() < (W * H) * 0.0004:
+        return None
+    return m, theta
+
+
+def make_open_beak(im, mask, theta: float, ss: int = 4):
+    """
+    닫힌 부리 이미지 → 입 벌린 이미지.
+    윗부리(갈고리)는 그대로 두고, 그 아래에 둥근 입(진한 갈색 테두리 + 입안 + 혀)과
+    부리 색의 아래턱(초승달)을 그린 뒤 원래 윗부리를 다시 얹는다. 머리 기울기(theta)만큼 함께 회전.
+    """
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    from scipy import ndimage
+
+    im = im.convert("RGBA")
+    W, H = im.size
+    ys, xs = np.nonzero(mask)
+    cx, cy = xs.mean(), ys.mean()
+    u = np.array([-math.sin(theta), math.cos(theta)])   # 얼굴 기준 '아래' 방향
+    v = np.array([math.cos(theta), math.sin(theta)])    # 얼굴 기준 '오른쪽' 방향
+    t = (xs - cx) * u[0] + (ys - cy) * u[1]
+    sv = (xs - cx) * v[0] + (ys - cy) * v[1]
+    tmin, tmax = float(t.min()), float(t.max())
+    L = tmax - tmin
+    band = np.abs(t - (tmin + 0.45 * L)) < max(2.0, L * 0.03)
+    wmid = float(sv[band].max() - sv[band].min()) if band.any() else float(sv.max() - sv.min())
+    low = t > tmin + 0.6 * L
+    sc = float(sv[low].mean()) if low.any() else float(sv.mean())
+    a = float(np.clip(0.68 * wmid, L * 0.32, L * 0.58))
+    b = 0.34 * L
+    tc = tmin + 0.92 * L
+    lw = max(2.0, L * 0.05)
+    beak_col = tuple(int(c) for c in np.median(np.asarray(im)[..., :3][mask], axis=0)) + (255,)
+
+    pad = int(L * 1.6 + 20)
+    x0, y0 = int(max(0, cx - pad)), int(max(0, cy - pad))
+    x1, y1 = int(min(W, cx + pad)), int(min(H, cy + pad))
+    ow, oh = x1 - x0, y1 - y0
+
+    def P(tt, ss_):
+        p = np.array([cx, cy]) + u * tt + v * ss_
+        return ((p[0] - x0) * ss, (p[1] - y0) * ss)
+
+    def ell(tcen, scen, aa, bb, ph0=0.0, ph1=2 * math.pi, n=72):
+        return [P(tcen + bb * math.sin(ph0 + (ph1 - ph0) * k / n), scen + aa * math.cos(ph0 + (ph1 - ph0) * k / n))
+                for k in range(n + 1)]
+
+    layer = Image.new("RGBA", (ow * ss, oh * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    outer = ell(tc, sc, a, b)
+    d.polygon(outer, fill=MOUTH_INSIDE)
+    d.polygon(ell(tc + b * 0.30, sc, a * 0.70, b * 0.55, 0, math.pi), fill=MOUTH_TONGUE)
+    lower_out = ell(tc, sc, a, b, 0.0, math.pi)
+    lower_in = ell(tc - b * 0.05, sc, a * 0.86, b * 0.62, 0.0, math.pi)
+    d.polygon(lower_out + lower_in[::-1], fill=beak_col)
+    d.line(lower_in, fill=BEAK_OUTLINE, width=max(1, int(lw * 0.7 * ss)))
+    d.line(outer, fill=BEAK_OUTLINE, width=int(lw * ss), joint="curve")
+    layer = layer.resize((ow, oh), Image.LANCZOS)
+
+    out = im.copy()
+    out.alpha_composite(layer, (x0, y0))
+    # 원래 윗부리(윤곽선 포함)를 다시 맨 위에
+    grown = ndimage.binary_dilation(mask, iterations=max(2, int(round(lw * 0.9))))
+    arr = np.asarray(im).copy()
+    alpha = np.zeros((H, W), np.uint8)
+    alpha[grown] = 255
+    alpha = np.asarray(Image.fromarray(alpha).filter(ImageFilter.GaussianBlur(0.7)))
+    arr[..., 3] = np.minimum(arr[..., 3], alpha)
+    out.alpha_composite(Image.fromarray(arr, "RGBA"))
+    return out
+
+
+def prepare_characters(poses: set[str], work: Path, keep_bg: bool, max_h: int = 1000,
+                       lipsync: bool = True) -> dict[str, tuple[Path, Path | None]]:
+    """포즈별 (닫힌 입 PNG, 벌린 입 PNG) — 흰 배경 제거 → 부리 탐지 → _open 생성 → 같은 영역으로 자르기"""
     from PIL import Image
 
     out_dir = work / "characters"
     out_dir.mkdir(parents=True, exist_ok=True)
-    result: dict[str, Path] = {}
+    result: dict[str, tuple[Path, Path | None]] = {}
+    ov_stamp = BEAK_OVERRIDES.read_text(encoding="utf-8") if BEAK_OVERRIDES.exists() else ""
     for pose in sorted(poses):
         src = CHAR_DIR / f"{pose}.png"
         if not src.exists():
@@ -637,24 +847,49 @@ def prepare_characters(poses: set[str], work: Path, keep_bg: bool, max_h: int = 
         if not src.exists():
             fail(f"캐릭터 이미지가 없습니다: {CHAR_DIR}")
         dst = out_dir / f"{pose}.png"
-        stamp = f"{src.stat().st_mtime_ns}-{src.stat().st_size}-{keep_bg}-{max_h}-v2"
+        dst_open = out_dir / f"{pose}_open.png"
+        stamp = (f"{src.stat().st_mtime_ns}-{src.stat().st_size}-{keep_bg}-{max_h}-{lipsync}-"
+                 f"{hashlib.md5(ov_stamp.encode()).hexdigest()[:8]}-v3")
         stamp_file = out_dir / f"{pose}.stamp"
         if dst.exists() and stamp_file.exists() and stamp_file.read_text() == stamp:
-            result[pose] = dst
+            result[pose] = (dst, dst_open if dst_open.exists() else None)
             continue
         im = Image.open(src).convert("RGBA")
+        src_size = im.size
         if im.height > max_h:
             im = im.resize((round(im.width * max_h / im.height), max_h), Image.LANCZOS)
         a_min, _ = im.getchannel("A").getextrema()
         if not keep_bg and a_min == 255:
             log(f"캐릭터 '{pose}': 배경이 불투명 → 흰 배경 자동 제거")
             im = remove_white_background(im)
+        im_open = None
+        if lipsync:
+            try:
+                found = detect_beak(im, pose, src_size)
+            except ImportError as e:
+                found = None
+                warn(f"립싱크에 필요한 패키지가 없습니다({e.name}) → 입 모양 없이 진행 (pip install opencv-python-headless scipy)")
+            if found:
+                mask, theta = found
+                ys, xs = mask.nonzero()
+                log(f"캐릭터 '{pose}': 부리 탐지 ({int(xs.min())},{int(ys.min())})-({int(xs.max())},{int(ys.max())}), "
+                    f"기울기 {math.degrees(theta):+.1f}° → 입 벌린 이미지 생성")
+                im_open = make_open_beak(im, mask, theta)
+            else:
+                warn(f"캐릭터 '{pose}': 부리를 찾지 못해 입 모양 없이 진행합니다. "
+                     f"assets/character/beak_overrides.json 에 위치를 지정할 수 있어요.")
         bbox = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
         if bbox:
             im = im.crop(bbox)
+            if im_open is not None:
+                im_open = im_open.crop(bbox)
         im.save(dst, "PNG", compress_level=3)
+        if im_open is not None:
+            im_open.save(dst_open, "PNG", compress_level=3)
+        elif dst_open.exists():
+            dst_open.unlink()
         stamp_file.write_text(stamp)
-        result[pose] = dst
+        result[pose] = (dst, dst_open if im_open is not None else None)
     return result
 
 
@@ -690,15 +925,17 @@ def start_server(work: Path) -> tuple[http.server.ThreadingHTTPServer, str]:
 # ---------------------------------------------------------------------------
 # 5) Playwright 프레임 캡처 → FFmpeg 씬 클립
 # ---------------------------------------------------------------------------
-def scene_payload(j: SceneJob, prev_scene: dict | None, char_urls: dict[str, str], total: int) -> dict:
+def scene_payload(j: SceneJob, prev_scene: dict | None, char_urls: dict[str, str], open_urls: dict[str, str],
+                  total: int) -> dict:
     s = {k: v for k, v in j.scene.items() if not k.startswith("__")}
     s["duration"] = j.duration
     s["badge_times"] = j.badge_times
     s["character_src"] = char_urls.get(s.get("character_pose", "default"))
+    s["character_open_src"] = open_urls.get(s.get("character_pose", "default"))
     s["scene_index"] = j.index
     s["scene_total"] = total
     s["badge_color_offset"] = 0
-    s["speech_env"] = j.speech_env
+    s["mouth"] = "".join(str(x) for x in j.mouth)
     s["fps"] = j.frames / j.duration if j.duration else 30
     if prev_scene is not None:
         ps = prev_scene
@@ -771,14 +1008,15 @@ async def render_clip(browser, base_url: str, payload: dict, j: SceneJob, out: P
     log(f"scene #{j.index + 1}: 클립 완료 {j.frames} frames / {j.duration:.2f}s ({time.time() - t0:.0f}s 소요)")
 
 
-async def render_all(jobs: list[SceneJob], scenes: list[dict], char_files: dict[str, Path],
+async def render_all(jobs: list[SceneJob], scenes: list[dict], char_files: dict[str, tuple[Path, Path | None]],
                      work: Path, args) -> None:
     from playwright.async_api import async_playwright
 
     clips_dir = work / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
     srv, base = start_server(work)
-    char_urls = {pose: f"/__work__/{p.relative_to(work).as_posix()}" for pose, p in char_files.items()}
+    char_urls = {pose: f"/__work__/{p[0].relative_to(work).as_posix()}" for pose, p in char_files.items()}
+    open_urls = {pose: f"/__work__/{p[1].relative_to(work).as_posix()}" for pose, p in char_files.items() if p[1]}
     try:
         async with async_playwright() as pw:
             launch_kwargs: dict[str, Any] = {
@@ -792,7 +1030,7 @@ async def render_all(jobs: list[SceneJob], scenes: list[dict], char_files: dict[
 
             async def one(j: SceneJob):
                 prev = scenes[j.index - 1] if j.index > 0 else None
-                payload = scene_payload(j, prev, char_urls, len(scenes))
+                payload = scene_payload(j, prev, char_urls, open_urls, len(scenes))
                 out = clips_dir / f"s{j.index + 1:03d}.mp4"
                 sig = clip_signature(payload, j.frames, args.fps, args.frame_format, args.jpeg_quality, args.crf)
                 sig_file = out.with_suffix(".sig")
@@ -924,7 +1162,7 @@ def build_episode(scenes_path: Path, args) -> Path:
         j.scene["lead_in"] = lead
         j.badge_times = compute_badge_times(j, lead)
         finalize_scene_audio(j, work, lead, args.fps)
-        j.speech_env = speech_envelope(j, lead, args.fps)
+        j.mouth = mouth_track(j, lead, args.fps)
     total = cursor
     log(f"총 길이 {total:.2f}초 ({int(total // 60)}분 {total % 60:.1f}초), 총 {sum(j.frames for j in jobs)} frames")
 
@@ -933,7 +1171,7 @@ def build_episode(scenes_path: Path, args) -> Path:
     for j in jobs:
         if j.index > 0:
             poses.add(scenes[j.index - 1].get("character_pose", "default"))
-    char_files = prepare_characters(poses, work, keep_bg=args.keep_char_bg)
+    char_files = prepare_characters(poses, work, keep_bg=args.keep_char_bg, lipsync=not args.no_lipsync)
 
     # 4) 렌더링
     asyncio.run(render_all(jobs, scenes, char_files, work, args))
@@ -956,7 +1194,7 @@ def build_episode(scenes_path: Path, args) -> Path:
         "scene": j.index + 1, "start": round(j.start, 3), "duration": round(j.duration, 3),
         "speech_sec": round(j.speech_sec, 3), "frames": j.frames, "badge_times": j.badge_times,
         "visual_type": j.scene.get("visual_type"), "character_pose": j.scene.get("character_pose"),
-        "speech_env_mean": round(sum(j.speech_env) / max(len(j.speech_env), 1), 3),
+        "mouth_open_ratio": round(sum(j.mouth) / max(len(j.mouth), 1), 3),
     } for j in jobs]
     (work / "timeline.json").write_text(json.dumps({"total_sec": round(total, 3), "scenes": timeline}, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -1013,6 +1251,7 @@ def main() -> None:
     ap.add_argument("--bgm-volume", type=float, default=0.08)
     ap.add_argument("--tts-cache", default=str(ROOT / ".tts_cache"))
     ap.add_argument("--keep-char-bg", action="store_true", help="캐릭터 PNG 흰 배경 자동 제거를 끔")
+    ap.add_argument("--no-lipsync", action="store_true", help="부리 립싱크(입 벌린 이미지 생성)를 끔")
     args = ap.parse_args()
 
     for tool in ("ffmpeg", "ffprobe"):
