@@ -25,6 +25,11 @@ on:
         required: false
         default: false
         type: boolean
+      thumbnail_only:
+        description: "영상 없이 thumbnail.png 만 다시 만들기 (1분 안팎, TTS 미사용)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -139,12 +144,14 @@ jobs:
           SCENES_PATH: ${{ matrix.episode.dir }}/scenes.json
           SKIP_TTS: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_tts || false }}
           STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict || false }}
+          THUMB_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.thumbnail_only || false }}
           PYTHONUNBUFFERED: "1"
         run: |
           set -euo pipefail
           extra=()
           if [ "$SKIP_TTS" = "true" ]; then extra+=(--no-tts); fi
           if [ "$STRICT" = "true" ]; then extra+=(--strict); fi
+          if [ "$THUMB_ONLY" = "true" ]; then extra+=(--thumbnail-only); fi
           python scripts/build_video.py "$SCENES_PATH" --workers 3 "${extra[@]}"
           ls -lh "build/${{ matrix.episode.name }}/"
 
@@ -152,7 +159,7 @@ jobs:
       - name: Upload final_video.mp4 + thumbnail.png
         uses: actions/upload-artifact@v4
         with:
-          name: final_video-${{ matrix.episode.name }}
+          name: ${{ (github.event_name == 'workflow_dispatch' && inputs.thumbnail_only) && 'thumbnail' || 'final_video' }}-${{ matrix.episode.name }}
           path: |
             build/${{ matrix.episode.name }}/final_video.mp4
             build/${{ matrix.episode.name }}/thumbnail.png

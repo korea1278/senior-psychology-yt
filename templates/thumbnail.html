@@ -21,67 +21,54 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ---------- 좌측 65%: 4단 타이포 ---------- */
-  #copy {
-    position: absolute;
-    left: 44px; top: 0; bottom: 0;
-    width: 788px;                 /* 1280 × 0.65 = 832 - 좌측 여백 44 */
-    display: flex; flex-direction: column; justify-content: center;
-    gap: 6px;
+  /* ---------- 4단 타이포: 화면을 위에서 아래까지 꽉 채움 (위치·크기는 JS 가 계산) ---------- */
+  #copy { position: absolute; inset: 0; z-index: 2; }
+  .row {
+    position: absolute; left: 20px;
+    transform-origin: 0 0;           /* 장평(가로 압축)은 JS 가 scaleX 로 조절 */
+    white-space: nowrap; line-height: 1;
+    letter-spacing: -0.045em;
   }
-  .row { white-space: nowrap; line-height: 1.0; letter-spacing: -0.035em; }
-
-  /* 1행: 노란 박스 + 검정 글씨 */
-  #r1 { align-self: flex-start; }
-  #r1 span {
-    display: inline-block;
-    background: #FFD400; color: #000000;
-    padding: 10px 22px 12px;
-    border-radius: 6px;
-  }
-  /* 2·3행: 초대형 흰 글씨 */
-  #r2, #r3 { color: #FFFFFF; }
-  /* 4행: 노란 둥근 배지 + 흰 외곽선 빨간 글씨 */
-  #r4 { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+  .row .t { display: inline-block; }
+  /* 1행: 노란 띠 + 검정 글씨 */
+  #r1 .t { background: #FFD400; color: #000000; padding: 0.06em 0.16em 0.09em; border-radius: 4px; }
+  /* 2·3행: 초대형 흰 글씨 (검정 테두리로 부엉이와 겹쳐도 읽힘) */
+  #r2 .t, #r3 .t { color: #FFFFFF; }
+  /* 4행: 노란 배지 + 흰 외곽선 빨간 글씨 */
+  #r4 { display: flex; align-items: center; gap: 14px; }
   #badge {
     flex: none;
     background: #FFD400; color: #000000;
-    border-radius: 999px;
-    padding: 10px 24px 12px;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    border-radius: 14px;
+    padding: 0.12em 0.32em 0.16em;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    text-align: center;
   }
-  #red { position: relative; display: inline-block; line-height: 1.0; letter-spacing: -0.03em; }
+  #red { position: relative; display: inline-block; line-height: 1; letter-spacing: -0.04em; }
   #red .stroke, #red .fill { white-space: nowrap; }
-  #red .stroke {
-    position: absolute; left: 0; top: 0;
-    color: #FFFFFF;
-    -webkit-text-stroke: 14px #FFFFFF;      /* 글자 바깥 흰 외곽선 (빨간 글자를 위에 겹쳐 바깥쪽 7px 만 보임) */
-  }
+  #red .stroke { position: absolute; left: 0; top: 0; color: #FFFFFF; -webkit-text-stroke: 0.14em #FFFFFF; }
   #red .fill { position: relative; color: #FF2424; }
 
-  /* ---------- 우측 상단: 크림색 원형 아이콘 프레임 ---------- */
+  /* ---------- 우측 상단: 크림색 원형 아이콘 ---------- */
   #iconFrame {
-    position: absolute;
-    right: 34px; top: 30px;
-    width: 236px; height: 236px;
+    position: absolute; z-index: 1;
+    right: 22px; top: 18px;
+    width: 196px; height: 196px;
     border-radius: 50%;
     background: #F5EFE6;
-    box-shadow: 0 0 0 8px #000000, 0 0 0 14px #FFD400;
+    box-shadow: 0 0 0 6px #000000, 0 0 0 12px #FFD400;
     display: flex; align-items: center; justify-content: center;
   }
-  #icon { width: 176px; height: 176px; overflow: visible; }
+  #icon { width: 148px; height: 148px; overflow: visible; }
 
-  /* ---------- 우측 하단: 부엉이 상담가 (scene.html 과 같은 리그) ---------- */
+  /* ---------- 우측 하단: 부엉이 상담가 (scene.html 과 같은 리그), 글자 옆에 크게 겹쳐 배치 ---------- */
   #owlWrap {
-    position: absolute;
-    right: 6px; bottom: -36px;
-    width: 452px; height: 510px;
+    position: absolute; z-index: 3;
+    right: -30px; bottom: -64px;
+    width: 440px; height: 496px;
   }
-  #owl {
-    width: 100%; height: 100%; overflow: visible;
-    filter: url(#stickerOutline);
-  }
+  #owl { width: 100%; height: 100%; overflow: visible; filter: url(#stickerOutline); }
   #owl.flip { transform: scaleX(-1); }
 </style>
 </head>
@@ -98,9 +85,9 @@
   </svg>
 
   <div id="copy">
-    <div class="row" id="r1"><span></span></div>
-    <div class="row" id="r2"></div>
-    <div class="row" id="r3"></div>
+    <div class="row" id="r1"><span class="t"></span></div>
+    <div class="row" id="r2"><span class="t"></span></div>
+    <div class="row" id="r3"><span class="t"></span></div>
     <div class="row" id="r4">
       <div id="badge"></div>
       <div id="red"><span class="stroke"></span><span class="fill"></span></div>
@@ -176,68 +163,118 @@
       </g>`
   };
 
-  /* ---------- 글자 크기 자동 맞춤: 지정 폭을 넘지 않는 가장 큰 크기 ---------- */
-  function fit(elm, maxW, maxSize, minSize, measureEl) {
-    const m = measureEl || elm;
+  /* ---------- 글자 배치: 각 줄을 허용 폭에 꽉 차게 키우고, 네 줄로 화면 높이를 채움 ----------
+   *  · 위쪽(1·2행)은 아이콘 원 왼쪽까지, 아래쪽(3·4행)은 부엉이 머리 왼쪽까지 쓸 수 있음
+   *  · 줄마다 폭에 맞는 가장 큰 글자 크기 → 넷의 높이 합이 화면보다 크면 같은 비율로 줄임 */
+  const FRAME_H = 720, PAD_Y = 14, GAP = 8;
+  const ROW_W = { r1: 1015, r2: 975, r3: 890, r4: 890 };
+  const ROW_MAX = { r1: 132, r2: 210, r3: 210, r4: 210 };
+  const SX_MIN = 0.8;   // 장평 최소 80% (줄이 길어 세로가 남을 때 글자를 좁혀 키움)
+
+  function widthAt(elm, size) { elm.style.fontSize = size + "px"; return elm.getBoundingClientRect().width; }
+  function fitWidth(elm, maxW, maxSize) {
+    // 폭은 글자 크기에 거의 비례 → 한 번 재고 비례 계산 후 미세 조정
     let size = maxSize;
-    elm.style.fontSize = size + "px";
-    while (size > minSize && m.getBoundingClientRect().width > maxW) {
-      size -= 2;
-      elm.style.fontSize = size + "px";
-    }
+    const w = widthAt(elm, 100);
+    if (w > 0) size = Math.min(maxSize, Math.floor(100 * maxW / w));
+    while (size > 20 && widthAt(elm, size) > maxW) size -= 1;
     return size;
   }
 
   function setupThumbnail(data) {
     data = data || {};
     const txt = k => String(data[k] == null ? "" : data[k]).trim();
-    const W = 788;   // 좌측 65% 영역 폭
     const warnings = [];
+    const rows = ["r1", "r2", "r3", "r4"].map(id => $(id));
+    const T = id => $(id).querySelector(".t");
 
-    // 1행
-    const r1 = $("r1").firstElementChild;
-    r1.textContent = txt("top_highlight");
-    r1.style.display = r1.textContent ? "inline-block" : "none";
-    const s1 = fit(r1, W, 74, 40);
-    // 2·3행 (초대형, 둘이 같은 크기로 맞춰 줄 정렬이 반듯하게)
-    $("r2").textContent = txt("line2_white");
-    $("r3").textContent = txt("line3_white");
-    const span = e => { const s = document.createElement("span"); s.textContent = e.textContent; e.textContent = ""; e.appendChild(s); return s; };
-    const m2 = span($("r2")), m3 = span($("r3"));
-    let s23 = 132;
-    for (; s23 > 56; s23 -= 2) {
-      $("r2").style.fontSize = $("r3").style.fontSize = s23 + "px";
-      if (m2.getBoundingClientRect().width <= W && m3.getBoundingClientRect().width <= W) break;
-    }
-    // 4행: 배지 + 빨간 키워드
+    T("r1").textContent = txt("top_highlight");
+    T("r2").textContent = txt("line2_white");
+    T("r3").textContent = txt("line3_white");
     const badge = $("badge");
-    badge.textContent = txt("bottom_badge");
+    const bt = txt("bottom_badge");
+    const bparts = bt.split("·");
+    if (bt.length > 5 && bparts.length === 2) {   // 긴 출처는 가운뎃점 뒤에서 두 줄로 (예: 하버드· / 펜실베이니아대)
+      badge.textContent = "";
+      badge.append(bparts[0] + "·", document.createElement("br"), bparts[1]);
+    } else badge.textContent = bt;
     badge.style.display = badge.textContent ? "block" : "none";
-    badge.style.fontSize = "40px";
     const red = txt("bottom_red");
-    const redBox = $("red");
-    redBox.querySelector(".stroke").textContent = red;
-    redBox.querySelector(".fill").textContent = red;
-    const gap = badge.textContent ? 18 : 0;
-    const redMax = () => W - (badge.textContent ? badge.getBoundingClientRect().width + gap : 0);
-    let s4 = 128;
-    for (; s4 > 48; s4 -= 2) {
-      redBox.style.fontSize = s4 + "px";
-      badge.style.fontSize = Math.max(34, Math.round(s4 * 0.4)) + "px";   // 배지는 빨간 키워드 크기에 비례
-      if (redBox.getBoundingClientRect().width <= redMax()) break;
-    }
-    if (s4 <= 48) { // 배지가 너무 길면 배지도 줄임
-      for (let b = 32; b >= 26 && redBox.getBoundingClientRect().width > redMax(); b -= 2) badge.style.fontSize = b + "px";
-    }
+    $("red").querySelector(".stroke").textContent = red;
+    $("red").querySelector(".fill").textContent = red;
 
-    // 세로 공간 넘침 방지
-    const copy = $("copy");
-    const totalH = () => [...copy.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + 6 * 3;
-    let guard = 0;
-    while (totalH() > 680 && guard++ < 30) {
-      s23 -= 2; $("r2").style.fontSize = $("r3").style.fontSize = s23 + "px";
-      s4 -= 2; redBox.style.fontSize = s4 + "px";
+    // 4행: 배지 글자는 빨간 글씨의 0.42배 → 줄 전체(배지+빨간 글씨)를 하나로 보고 폭에 맞춤
+    const r4 = $("r4");
+    const sizeR4 = size => {
+      $("red").style.fontSize = size + "px";
+      const two = badge.querySelector("br") ? 0.36 : 0.42;
+      badge.style.fontSize = Math.max(26, Math.round(size * two)) + "px";
+      return r4.getBoundingClientRect().width;
+    };
+    const fitR4 = (maxW, maxSize) => {
+      let size = maxSize;
+      const w = sizeR4(100);
+      if (w > 0) size = Math.min(maxSize, Math.floor(100 * maxW / w));
+      while (size > 20 && sizeR4(size) > maxW) size -= 1;
+      return size;
+    };
+
+    const ids = ["r1", "r2", "r3", "r4"];
+    const has = { r1: !!T("r1").textContent, r2: !!T("r2").textContent, r3: !!T("r3").textContent, r4: !!(red || badge.textContent) };
+    const sizes = { r1: 0, r2: 0, r3: 0, r4: 0 };
+    const used = rows.filter((r, i) => has[ids[i]]);
+    const avail = FRAME_H - PAD_Y * 2 - GAP * (used.length - 1);
+    const heightOf = id => $(id).getBoundingClientRect().height;   // scaleX 는 높이에 영향 없음
+    const totalH = () => used.reduce((a, r) => a + r.getBoundingClientRect().height, 0);
+    let sy = 1;
+    const setSX = sx => ids.forEach(id => $(id).style.transform = `scale(${sx}, ${sy})`);
+    const fitAll = sx => {
+      setSX(1);
+      if (has.r1) sizes.r1 = fitWidth(T("r1"), ROW_W.r1 / sx, ROW_MAX.r1);
+      if (has.r2) sizes.r2 = fitWidth(T("r2"), ROW_W.r2 / sx, ROW_MAX.r2);
+      if (has.r3) sizes.r3 = fitWidth(T("r3"), ROW_W.r3 / sx, ROW_MAX.r3);
+      if (has.r4) sizes.r4 = fitR4(ROW_W.r4 / sx, ROW_MAX.r4);
+      // 2·3행은 크기 차이가 너무 크면 들쭉날쭉해 보이므로 큰 쪽을 작은 쪽의 1.35배까지만
+      if (sizes.r2 && sizes.r3) {
+        const lo = Math.min(sizes.r2, sizes.r3);
+        sizes.r2 = Math.min(sizes.r2, Math.round(lo * 1.35));
+        sizes.r3 = Math.min(sizes.r3, Math.round(lo * 1.35));
+      }
+      apply();
+      setSX(sx);
+      return totalH();
+    };
+    const apply = () => {
+      T("r1").style.fontSize = sizes.r1 + "px";
+      T("r2").style.fontSize = sizes.r2 + "px";
+      T("r3").style.fontSize = sizes.r3 + "px";
+      if (has.r4) sizeR4(sizes.r4);
+    };
+    // 장평 100% 부터 좁혀 가며, 네 줄이 화면 높이를 다 채우는 지점을 찾음
+    let sx = 1;
+    let h = fitAll(sx);
+    while (h < avail && sx > SX_MIN + 1e-6) { sx = Math.max(SX_MIN, +(sx - 0.02).toFixed(2)); h = fitAll(sx); }
+    if (h > avail) {   // 넘치면 같은 비율로 줄임
+      const k = avail / h;
+      ids.forEach(id => sizes[id] = Math.floor(sizes[id] * k));
+      apply();
+      let guard = 0;
+      while (totalH() > avail && guard++ < 40) { ids.forEach(id => sizes[id] -= 1); apply(); }
     }
+    // 그래도 세로가 남으면(줄이 길 때) 글자를 위아래로 늘려 화면을 채움 (최대 128%)
+    h = totalH();
+    if (h < avail) { sy = Math.min(1.28, avail / h); setSX(sx); }
+    sizes.scaleX = sx; sizes.scaleY = +sy.toFixed(3);
+    // 남는 세로 공간은 줄 사이에 고르게 나눠 위아래 끝까지 채움
+    const extra = Math.max(0, avail - totalH());
+    const gap = GAP + (used.length > 1 ? extra / (used.length - 1) : 0);
+    let y = PAD_Y + (used.length > 1 ? 0 : extra / 2);
+    rows.forEach((r, i) => {
+      if (!sizes["r" + (i + 1)]) { r.style.display = "none"; return; }
+      r.style.display = "";
+      r.style.top = y.toFixed(1) + "px";
+      y += r.getBoundingClientRect().height + gap;
+    });
 
     // 아이콘
     let icon = txt("icon_type") || "teacup";
@@ -252,8 +289,8 @@
     const rig = window.OwlRig.buildOwl(owl, pose);
     window.OwlRig.updateOwl(rig, 1.0, Number(data.owl_mouth) || 0);   // t=1.0: 깜빡임 없는 눈 뜬 상태
 
-    const overflow = [...copy.querySelectorAll(".row")].some(r => r.getBoundingClientRect().right > 44 + W + 2);
-    return { ok: true, sizes: { r1: s1, r23: s23, r4: s4 }, overflow, warnings };
+    const overflow = rows.some((r, k) => r.style.display !== "none" && r.getBoundingClientRect().right > 20 + ROW_W["r" + (k + 1)] + 2);
+    return { ok: true, sizes, overflow, warnings };
   }
 
   window.setupThumbnail = setupThumbnail;
