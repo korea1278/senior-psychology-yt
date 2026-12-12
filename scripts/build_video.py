@@ -223,7 +223,8 @@ def badge_text(b: Any) -> str:
 def badge_tokens(text: str) -> list[str]:
     toks = []
     for tok in re.split(r"\s+", text.strip()):
-        tok = re.sub(r"[\"'“”‘’()\[\]{}<>!?.:;~·…%]", "", tok)
+        # 소수점(10.3%)은 숫자의 일부이므로 남기고, 나머지 마침표·기호만 지운다
+        tok = re.sub(r"[\"'“”‘’()\[\]{}<>!?:;~·…%]|(?<!\d)\.|\.(?!\d)", "", tok)
         if tok:
             toks.append(tok)
     return toks
