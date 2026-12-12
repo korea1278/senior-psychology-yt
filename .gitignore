@@ -1,0 +1,5 @@
+# 렌더링 작업 폴더 / TTS 캐시 (GitHub Actions 캐시로 보존)
+build/
+.tts_cache/
+__pycache__/
+*.pyc

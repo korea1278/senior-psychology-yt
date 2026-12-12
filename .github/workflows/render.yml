@@ -1,0 +1,169 @@
+name: Render Episode Video
+
+# episodes/<에피소드>/scenes.json 을 push 하면 자동으로 1080p MP4 를 렌더링해서
+# Actions 실행 화면 하단 "Artifacts" 에서 final_video.mp4 를 내려받을 수 있게 합니다.
+# 수동 실행: Actions → Render Episode Video → Run workflow → 에피소드 폴더(예: episodes/ep01) 입력
+
+on:
+  push:
+    paths:
+      - "episodes/**/scenes.json"
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: "에피소드 폴더 (예: episodes/ep01)"
+        required: true
+        default: "episodes/ep01"
+        type: string
+      skip_tts:
+        description: "ElevenLabs 를 호출하지 않고 무음으로 화면만 테스트 렌더링"
+        required: false
+        default: false
+        type: boolean
+      strict:
+        description: "나레이션 ↔ 배지/차트 수치가 하나라도 다르면 실패 처리"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.episode_dir || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) 어떤 에피소드를 렌더링할지 결정 (push 된 scenes.json 목록 → matrix)
+  # ---------------------------------------------------------------------------
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.find.outputs.matrix }}
+      count: ${{ steps.find.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find changed scenes.json
+        id: find
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DIR: ${{ inputs.episode_dir }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            dir="${INPUT_DIR%/}"
+            dir="${dir%/scenes.json}"
+            if ! [[ "$dir" =~ ^episodes/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$ ]]; then
+              echo "::error::에피소드 폴더 형식이 올바르지 않습니다: '$dir' (예: episodes/ep01)"
+              exit 1
+            fi
+            if [ ! -f "$dir/scenes.json" ]; then
+              echo "::error::$dir/scenes.json 파일이 없습니다."
+              exit 1
+            fi
+            files="$dir/scenes.json"
+          else
+            if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+               || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              files=$(git diff-tree --root --no-commit-id --name-only -r --diff-filter=AMR "$SHA")
+            else
+              files=$(git diff --name-only --diff-filter=AMR "$BEFORE" "$SHA")
+            fi
+            files=$(printf '%s\n' "$files" | grep -E '^episodes/.+/scenes\.json$' || true)
+          fi
+          matrix=$(printf '%s\n' "$files" | jq -R -s -c '
+            split("\n") | map(select(length > 0)) | unique
+            | map({ dir: (sub("/scenes\\.json$"; "")), name: (split("/") | .[-2]) })')
+          count=$(echo "$matrix" | jq 'length')
+          echo "렌더링 대상: $matrix"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+  # ---------------------------------------------------------------------------
+  # 2) 렌더링
+  # ---------------------------------------------------------------------------
+  render:
+    needs: detect
+    if: needs.detect.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        episode: ${{ fromJSON(needs.detect.outputs.matrix) }}
+    name: render (${{ matrix.episode.name }})
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg + Korean fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-nanum fonts-noto-cjk fontconfig
+          sudo fc-cache -f
+          ffmpeg -version | head -n 1
+          fc-list | grep -E "Noto Sans CJK KR|NanumGothic" | head -n 5
+
+      - name: Install Python packages + Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "playwright>=1.45" requests numpy scipy pillow
+          python -m playwright install --with-deps chromium
+
+      # 같은 나레이션은 다시 TTS 를 만들지 않도록 캐시 (ElevenLabs 크레딧 절약)
+      - name: Restore TTS cache
+        uses: actions/cache@v4
+        with:
+          path: .tts_cache
+          key: tts-${{ matrix.episode.name }}-${{ hashFiles(format('{0}/scenes.json', matrix.episode.dir)) }}
+          restore-keys: |
+            tts-${{ matrix.episode.name }}-
+            tts-
+
+      - name: Build video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          SCENES_PATH: ${{ matrix.episode.dir }}/scenes.json
+          SKIP_TTS: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_tts || false }}
+          STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict || false }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$SKIP_TTS" = "true" ]; then extra+=(--no-tts); fi
+          if [ "$STRICT" = "true" ]; then extra+=(--strict); fi
+          python scripts/build_video.py "$SCENES_PATH" --workers 3 "${extra[@]}"
+          ls -lh "build/${{ matrix.episode.name }}/"
+
+      - name: Upload final_video.mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: final_video-${{ matrix.episode.name }}
+          path: build/${{ matrix.episode.name }}/final_video.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Upload subtitles / chapters / timeline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extras-${{ matrix.episode.name }}
+          path: |
+            build/${{ matrix.episode.name }}/subtitles.srt
+            build/${{ matrix.episode.name }}/chapters.txt
+            build/${{ matrix.episode.name }}/timeline.json
+          if-no-files-found: ignore
+          retention-days: 30

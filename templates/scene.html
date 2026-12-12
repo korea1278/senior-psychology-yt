@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Senior Psychology Scene Template (1920x1080)</title>
+<!--
+  시니어 심리 채널용 씬 템플릿 (1920x1080, 30fps 프레임 캡처용)
+
+  사용법 (scripts/build_video.py 가 자동으로 호출):
+    await window.setupScene(sceneObject)          // 씬 데이터 주입 + 이미지/폰트 로드 완료까지 대기
+    window.renderAtTime(currentTime, duration)    // 해당 초(sec)의 애니메이션 상태를 즉시(동기) 렌더링
+
+  모든 애니메이션은 requestAnimationFrame/CSS transition 없이 순수하게 시간 t 의 함수로 계산되므로
+  어떤 순서로 어떤 t 를 호출해도 항상 같은 화면이 나옵니다. (프레임 단위 정확 캡처)
+
+  브라우저 미리보기:
+    저장소 루트에서  python3 -m http.server 8000  실행 후
+    http://localhost:8000/templates/scene.html?preview                       (내장 데모 씬 반복 재생)
+    http://localhost:8000/templates/scene.html?scenes=../episodes/ep01/scenes.json&i=3   (특정 씬 미리보기)
+-->
+<style>
+  :root {
+    --bg: #FCE5D6;
+    --accent: #D9734E;
+    --accent-dark: #B5532F;
+    --accent-soft: #FBE3D7;
+    --ink: #222222;
+    --ink-sub: #5A5550;
+    --font: "Noto Sans CJK KR", "Noto Sans KR", "NanumSquareRound", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    background: #000;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  #stage {
+    position: relative;
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* ---------- 1) 배경: 파스텔 단색 + 미세 패턴 ---------- */
+  .layer { position: absolute; inset: 0; }
+  #bgPrev   { background: #FFFFFF; }
+  #bgCur    { background: var(--bg); }
+  #bokeh1, #bokeh2 {
+    position: absolute; border-radius: 50%;
+    pointer-events: none;
+  }
+  #bokeh1 { width: 900px; height: 900px; background: radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 68%); }
+  #bokeh2 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 68%); }
+  #pattern { opacity: 1; }
+  #pattern.dots {
+    background-image: radial-gradient(rgba(60, 40, 20, 0.075) 2.6px, transparent 3px);
+    background-size: 44px 44px;
+  }
+  #pattern.grid {
+    background-image:
+      linear-gradient(rgba(60, 40, 20, 0.045) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(60, 40, 20, 0.045) 2px, transparent 2px);
+    background-size: 64px 64px;
+  }
+  #pattern.diagonal {
+    background-image: repeating-linear-gradient(45deg, rgba(60, 40, 20, 0.04) 0 3px, transparent 3px 34px);
+    background-size: 48px 48px;
+  }
+  #pattern.cross {
+    background-image:
+      radial-gradient(rgba(60, 40, 20, 0.07) 2px, transparent 2.4px),
+      radial-gradient(rgba(60, 40, 20, 0.04) 2px, transparent 2.4px);
+    background-size: 56px 56px, 56px 56px;
+  }
+  #vignette {
+    background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(70,45,20,0.10) 100%);
+  }
+
+  /* ---------- 2) 부엉이 마스코트 ---------- */
+  #charWrap {
+    position: absolute;
+    bottom: -46px;
+    width: 720px; height: 930px;
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+  }
+  #charWrap.left  { left: 18px; }
+  #charWrap.right { right: 18px; }
+  .charImg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 18px 26px rgba(70, 45, 20, 0.18));
+  }
+  .charImg.flip { transform: scaleX(-1); }
+  #charShadow {
+    position: absolute; bottom: 0; height: 60px; width: 560px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(70,45,20,0.22) 0%, rgba(70,45,20,0) 70%);
+  }
+
+  /* ---------- 3) 흰색 둥근 카드 ---------- */
+  #card {
+    position: absolute;
+    top: 46px;
+    width: 1130px; height: 800px;
+    background: #FFFFFF;
+    border-radius: 48px;
+    box-shadow:
+      0 30px 70px rgba(70, 45, 20, 0.16),
+      0 8px 18px rgba(70, 45, 20, 0.08);
+    padding: 42px 46px 30px 46px;
+    will-change: transform, opacity;
+  }
+  #card.left  { left: 60px; }    /* 캐릭터가 오른쪽일 때 */
+  #card.right { left: 730px; }   /* 캐릭터가 왼쪽일 때 */
+  #cardInner { position: relative; width: 100%; height: 100%; }
+  #titleRow {
+    position: relative;
+    display: flex; align-items: center; gap: 22px;
+    height: 150px;
+  }
+  #titleBar {
+    flex: 0 0 auto;
+    width: 14px; height: 104px; border-radius: 7px;
+    background: var(--accent);
+  }
+  #chapter {
+    flex: 0 0 auto;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 800; font-size: 32px;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+  #chapter:empty { display: none; }
+  #cardTitle {
+    flex: 1 1 auto;
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  #titleDivider {
+    height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent-soft), rgba(0,0,0,0));
+    margin: 4px 0 10px 0;
+  }
+  #visual {
+    display: block;
+    width: 1038px; height: 560px;
+  }
+  #source {
+    position: absolute; right: 4px; bottom: -6px;
+    font-size: 26px; font-weight: 500; color: #8C857D;
+    letter-spacing: -0.3px;
+  }
+
+  /* ---------- 4) 대형 알약 배지 ---------- */
+  #badges {
+    position: absolute;
+    bottom: 44px;
+    width: 1130px; height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 30px;
+  }
+  #badges.left  { left: 60px; }
+  #badges.right { left: 730px; }
+  .badge {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 22px 46px 24px 40px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 52px;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 14px 30px rgba(40, 25, 10, 0.22), 0 3px 8px rgba(40, 25, 10, 0.12);
+    transform-origin: 50% 70%;
+    will-change: transform, opacity;
+  }
+  .badge .dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    flex: 0 0 auto;
+  }
+
+  /* SVG 공통 텍스트 */
+  svg text { font-family: var(--font); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgPrev" class="layer"></div>
+  <div id="bgCur" class="layer"></div>
+  <div id="bokeh1"></div>
+  <div id="bokeh2"></div>
+  <div id="pattern" class="layer dots"></div>
+  <div id="vignette" class="layer"></div>
+
+  <div id="charWrap" class="left">
+    <div id="charShadow"></div>
+    <img id="charPrevImg" class="charImg" alt="">
+    <img id="charImg" class="charImg" alt="">
+  </div>
+
+  <div id="card" class="right">
+    <div id="cardInner">
+      <div id="titleRow">
+        <div id="titleBar"></div>
+        <div id="chapter"></div>
+        <div id="cardTitle"></div>
+      </div>
+      <div id="titleDivider"></div>
+      <svg id="visual" viewBox="0 0 1038 560" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="source"></div>
+    </div>
+  </div>
+
+  <div id="badges" class="right"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+   * 기본 상수 / 유틸
+   * ===================================================================== */
+  const W = 1920, H = 1080;
+  const VW = 1038, VH = 560;           // SVG viewBox
+  const VIS_START = 0.85;              // 카드 안 시각자료 애니메이션 시작 시각(초)
+  const FONT = '"Noto Sans CJK KR", "Noto Sans KR", "NanumSquareRound", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const BG_PRESETS = {
+    peach: "#FCE5D6", mint: "#DDF2E6", sky: "#DCEBFA", lavender: "#E9E2F7",
+    butter: "#FBF2CF", rose: "#F9DFE4", sage: "#E3EBD9", cream: "#F6EFE3",
+    aqua: "#D7F0EF", lilac: "#EFE0F2", sand: "#F3E7D3", blue: "#DCE6F7",
+    green: "#E1F1DD", yellow: "#FBF0C9", pink: "#F9E0E6", gray: "#ECEAE6"
+  };
+  // 배지 색상(흰 글씨와 대비 4.5:1 이상인 진한 톤)
+  const BADGE_COLORS = ["#C8553D", "#1E7F6E", "#3B5B9A", "#9A5B13", "#8E3B76", "#2E6A33"];
+  const POSES = ["default", "explain", "point_one", "think", "empathy", "warning", "idea", "greet"];
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, start, dur) => dur <= 0 ? (t >= start ? 1 : 0) : clamp((t - start) / dur, 0, 1);
+  const easeOutCubic = p => 1 - Math.pow(1 - p, 3);
+  const easeInOutCubic = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const easeOutBack = (p, s = 1.70158) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+  const easeOutElastic = p => p === 0 ? 0 : p === 1 ? 1 : Math.pow(2, -10 * p) * Math.sin((p * 10 - 0.75) * (2 * Math.PI) / 3) + 1;
+  const TAU = Math.PI * 2;
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(SVG_NS, tag);
+    if (attrs) for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function setAttrs(e, attrs) { for (const k in attrs) e.setAttribute(k, attrs[k]); }
+
+  // ---- 색상 유틸 ----
+  function hexToRgb(hex) {
+    let h = String(hex || "").trim().replace("#", "");
+    if (h.length === 3) h = h.split("").map(c => c + c).join("");
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0; const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        default: h = (r - g) / d + 4;
+      }
+      h *= 60;
+    }
+    return [h, s * 100, l * 100];
+  }
+  const hsl = (h, s, l) => `hsl(${h.toFixed(1)}, ${s.toFixed(1)}%, ${l.toFixed(1)}%)`;
+  function resolveBg(c) {
+    if (!c) return BG_PRESETS.peach;
+    const key = String(c).trim().toLowerCase();
+    if (BG_PRESETS[key]) return BG_PRESETS[key];
+    return hexToRgb(key) ? (key.startsWith("#") ? key : "#" + key) : BG_PRESETS.peach;
+  }
+  function themeFromBg(bgHex, accentOverride) {
+    const rgb = hexToRgb(bgHex) || [252, 229, 214];
+    let [h, s] = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+    if (s < 8) { h = 24; s = 30; }               // 무채색 배경이면 따뜻한 기본 포인트색
+    const theme = {
+      accent: hsl(h, clamp(s * 0.9, 42, 62), 50),
+      accentDark: hsl(h, clamp(s * 0.9, 42, 62), 36),
+      accentSoft: hsl(h, clamp(s, 45, 80), 92),
+      accentMid: hsl(h, clamp(s * 0.7, 30, 55), 78),
+      muted: "#CDC4B8"
+    };
+    if (accentOverride && hexToRgb(accentOverride)) {
+      const a = hexToRgb(accentOverride); const [ah, as] = rgbToHsl(a[0], a[1], a[2]);
+      theme.accent = accentOverride;
+      theme.accentDark = hsl(ah, as, 34);
+      theme.accentSoft = hsl(ah, clamp(as, 40, 80), 92);
+      theme.accentMid = hsl(ah, clamp(as * 0.7, 30, 55), 78);
+    }
+    return theme;
+  }
+
+  // ---- 텍스트 측정 / 줄바꿈 (SVG 는 자동 줄바꿈이 없어 캔버스로 측정) ----
+  const _ctx = document.createElement("canvas").getContext("2d");
+  function measure(text, size, weight) {
+    _ctx.font = `${weight || 700} ${size}px ${FONT}`;
+    return _ctx.measureText(String(text)).width;
+  }
+  function breakLongWord(word, size, weight, maxW) {
+    const out = []; let cur = "";
+    for (const ch of Array.from(word)) {
+      if (measure(cur + ch, size, weight) > maxW && cur) { out.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function wrapText(text, size, weight, maxW) {
+    const paragraphs = String(text == null ? "" : text).split(/\n/);
+    const lines = [];
+    for (const para of paragraphs) {
+      const words = para.split(/\s+/).filter(Boolean);
+      let cur = "";
+      for (const w of words) {
+        const test = cur ? cur + " " + w : w;
+        if (measure(test, size, weight) <= maxW) { cur = test; continue; }
+        if (cur) lines.push(cur);
+        if (measure(w, size, weight) > maxW) {
+          const parts = breakLongWord(w, size, weight, maxW);
+          cur = parts.pop() || "";
+          lines.push(...parts);
+        } else cur = w;
+      }
+      if (cur || !words.length) lines.push(cur);
+    }
+    return lines;
+  }
+  // sizes 내림차순 중 maxLines 안에 들어오는 가장 큰 글자 크기를 선택
+  function fitText(text, sizes, weight, maxW, maxLines) {
+    for (const s of sizes) {
+      const lines = wrapText(text, s, weight, maxW);
+      if (lines.length <= maxLines) return { size: s, lines };
+    }
+    const s = sizes[sizes.length - 1];
+    let lines = wrapText(text, s, weight, maxW);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/.$/, "…");
+    }
+    return { size: s, lines };
+  }
+  // 여러 줄 SVG 텍스트 생성. anchor: start|middle|end, y 는 첫 줄 baseline
+  function multiText(parent, lines, x, y, size, attrs) {
+    const lh = (attrs && attrs.lineHeight) || 1.25;
+    const t = el("text", Object.assign({
+      x, y, "font-size": size, "font-weight": 700, fill: "#222",
+      "text-anchor": "start", "letter-spacing": -0.5
+    }, attrs || {}), parent);
+    t.removeAttribute("lineHeight");
+    lines.forEach((ln, i) => {
+      const sp = el("tspan", { x, dy: i === 0 ? 0 : size * lh }, t);
+      sp.textContent = ln;
+    });
+    return t;
+  }
+
+  function fmtNumber(v, decimals) {
+    const n = Number(v);
+    if (!isFinite(n)) return String(v);
+    const fixed = n.toFixed(decimals);
+    const [i, f] = fixed.split(".");
+    const withComma = i.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return f ? withComma + "." + f : withComma;
+  }
+  function decimalsOf(v) {
+    const s = String(v);
+    const m = s.match(/\.(\d+)/);
+    return m ? m[1].length : 0;
+  }
+  // 눈금 ticks 개로 나눴을 때 깔끔한 최댓값 (예: 62 → 80, 78 → 100)
+  function niceMax(maxV, ticks) {
+    const step = niceCeil((maxV * 1.1) / ticks);
+    return step * ticks;
+  }
+  // 그룹을 SVG 영역 세로 가운데로 이동
+  function centerVert(g, minTop) {
+    try {
+      const bb = g.getBBox();
+      const dy = Math.max(minTop || 0, (VH - bb.height) / 2) - bb.y;
+      g.setAttribute("transform", `translate(0 ${dy.toFixed(1)})`);
+    } catch (e) {}
+  }
+  function niceCeil(v) {
+    if (v <= 0) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    const n = v / p;
+    const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return step * p;
+  }
+
+  // 체크 / X 아이콘
+  function iconCheck(parent, cx, cy, r, fill) {
+    const g = el("g", {}, parent);
+    el("circle", { cx, cy, r, fill }, g);
+    const p = el("path", {
+      d: `M ${cx - r * 0.45} ${cy + r * 0.02} L ${cx - r * 0.1} ${cy + r * 0.36} L ${cx + r * 0.48} ${cy - r * 0.32}`,
+      fill: "none", stroke: "#fff", "stroke-width": Math.max(4, r * 0.2), "stroke-linecap": "round", "stroke-linejoin": "round"
+    }, g);
+    const len = r * 1.45;
+    p.setAttribute("stroke-dasharray", len);
+    p.setAttribute("stroke-dashoffset", 0);
+    return { g, path: p, len };
+  }
+  function iconCross(parent, cx, cy, r, fill) {
+    const g = el("g", {}, parent);
+    el("circle", { cx, cy, r, fill }, g);
+    const k = r * 0.36;
+    el("path", {
+      d: `M ${cx - k} ${cy - k} L ${cx + k} ${cy + k} M ${cx + k} ${cy - k} L ${cx - k} ${cy + k}`,
+      fill: "none", stroke: "#fff", "stroke-width": Math.max(4, r * 0.2), "stroke-linecap": "round"
+    }, g);
+    return { g };
+  }
+
+  /* =====================================================================
+   * 시각자료(Visual) 5종 — build() 는 1회, update(t, d) 는 매 프레임
+   * ===================================================================== */
+  const VISUALS = {};
+
+  /* ---------- (1) 막대 비교 그래프 ---------- */
+  VISUALS.bar_chart = function (svg, data, theme) {
+    const bars = (data.bars || []).slice(0, 6);
+    const unit = data.unit || "";
+    const n = Math.max(bars.length, 1);
+    const values = bars.map(b => Number(b.value) || 0);
+    const maxV = Number(data.max) || niceMax(Math.max(...values, 1), 3);
+    const hasHL = bars.some(b => b.highlight);
+    const maxIdx = values.indexOf(Math.max(...values));
+    const left = 40, right = VW - 40, base = 440, top = 70;
+    const slot = (right - left) / n;
+    const barW = Math.min(190, slot * 0.56);
+
+    const defs = el("defs", {}, svg);
+    const clip = el("clipPath", { id: "barClip" }, defs);
+    el("rect", { x: 0, y: 0, width: VW, height: base }, clip);
+
+    // 눈금선
+    for (let i = 1; i <= 3; i++) {
+      const y = base - (base - top) * (i / 3);
+      el("line", { x1: left, x2: right, y1: y, y2: y, stroke: "#EEE9E2", "stroke-width": 2, "stroke-dasharray": "8 10" }, svg);
+    }
+    el("line", { x1: left, x2: right, y1: base, y2: base, stroke: "#CFC7BC", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+
+    const items = bars.map((b, i) => {
+      const cx = left + slot * (i + 0.5);
+      const hl = hasHL ? !!b.highlight : i === maxIdx;
+      const color = b.color || (hl ? theme.accent : theme.muted);
+      const g = el("g", { "clip-path": "url(#barClip)" }, svg);
+      const rect = el("rect", { x: cx - barW / 2, y: base, width: barW, height: 0, rx: 18, ry: 18, fill: color }, g);
+      const valSize = hl ? 64 : 52;
+      const valText = el("text", {
+        x: cx, y: base - 18, "text-anchor": "middle", "font-size": valSize, "font-weight": 900,
+        fill: hl ? theme.accentDark : "#6B645C", "letter-spacing": -1
+      }, svg);
+      const lab = fitText(b.label || "", [40, 36, 32, 28], 800, slot - 16, 2);
+      const labText = multiText(svg, lab.lines, cx, base + 22 + lab.size, lab.size, {
+        "text-anchor": "middle", "font-weight": 800, fill: hl ? "#222" : "#4F4943", lineHeight: 1.15
+      });
+      const h = (base - top) * clamp(values[i] / maxV, 0, 1);
+      return { i, cx, rect, valText, labText, h, v: values[i], dec: decimalsOf(b.value), hl, valSize, start: VIS_START + 0.15 + i * 0.32 };
+    });
+
+    return function update(t) {
+      for (const it of items) {
+        const p = easeOutCubic(prog(t, it.start, 1.15));
+        const h = it.h * p;
+        setAttrs(it.rect, { y: base - h, height: h + 20 });
+        const shown = it.v * p;
+        it.valText.textContent = fmtNumber(shown, it.dec) + unit;
+        const vp = prog(t, it.start + 0.1, 0.3);
+        it.valText.setAttribute("y", base - h - 18);
+        it.valText.setAttribute("opacity", vp);
+        it.labText.setAttribute("opacity", prog(t, it.start - 0.2, 0.4));
+        if (it.hl) {
+          const done = prog(t, it.start + 1.15, 0.5);
+          const s = 1 + 0.05 * done * Math.sin((t - it.start) * TAU / 1.6);
+          it.valText.setAttribute("transform", `translate(${it.cx} ${base - h - 18}) scale(${s}) translate(${-it.cx} ${-(base - h - 18)})`);
+        }
+      }
+    };
+  };
+
+  /* ---------- (2) 꺾은선 추이 그래프 ---------- */
+  VISUALS.line_chart = function (svg, data, theme) {
+    const xs = data.x_labels || [];
+    const series = (data.series || []).slice(0, 3);
+    const unit = data.unit || "";
+    const all = series.flatMap(s => (s.values || []).map(Number)).filter(isFinite);
+    const n = Math.max(xs.length, ...series.map(s => (s.values || []).length), 2);
+    let yMax = data.y_max != null ? Number(data.y_max) : niceMax(Math.max(...all, 1), 4);
+    let yMin = data.y_min != null ? Number(data.y_min) : 0;
+    if (yMax <= yMin) yMax = yMin + 1;
+    const pl = 120, pr = VW - 60, pt = series.length > 1 ? 110 : 70, pb = 420;
+    const inset = 50;
+    const X = i => pl + inset + (pr - pl - inset * 2) * (n === 1 ? 0.5 : i / (n - 1));
+    const Y = v => pb - (pb - pt) * clamp((v - yMin) / (yMax - yMin), 0, 1.05);
+    const hlIdx = Math.max(0, series.findIndex(s => s.highlight));
+    const palette = [theme.accent, "#8E9AAB", "#D9A441"];
+    const colors = series.map((s, i) => s.color || (i === hlIdx ? theme.accent : palette[(i === 0 ? 1 : i) % palette.length]));
+
+    const defs = el("defs", {}, svg);
+    const clip = el("clipPath", { id: "lineClip" }, defs);
+    const clipRect = el("rect", { x: 0, y: 0, width: 0, height: VH }, clip);
+    const grad = el("linearGradient", { id: "areaGrad", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: "0%", "stop-color": colors[hlIdx] || theme.accent, "stop-opacity": 0.28 }, grad);
+    el("stop", { offset: "100%", "stop-color": colors[hlIdx] || theme.accent, "stop-opacity": 0 }, grad);
+
+    // 그리드 + Y축 라벨
+    const ticks = 4;
+    for (let k = 0; k <= ticks; k++) {
+      const v = yMin + (yMax - yMin) * k / ticks;
+      const y = Y(v);
+      el("line", { x1: pl, x2: pr, y1: y, y2: y, stroke: k === 0 ? "#CFC7BC" : "#EEE9E2", "stroke-width": k === 0 ? 4 : 2, "stroke-dasharray": k === 0 ? "" : "8 10" }, svg);
+      const lt = el("text", { x: pl - 18, y: y + 10, "text-anchor": "end", "font-size": 28, "font-weight": 600, fill: "#9A928A" }, svg);
+      const stepV = (yMax - yMin) / ticks;
+      lt.textContent = fmtNumber(v, Number.isInteger(stepV) ? 0 : Math.min(2, decimalsOf(+stepV.toFixed(2)))) + unit;
+    }
+    // X축 라벨
+    const xLabels = [];
+    const xSlot = (pr - pl - inset * 2) / Math.max(n - 1, 1);
+    for (let i = 0; i < n; i++) {
+      const f = fitText(xs[i] != null ? xs[i] : "", [34, 30, 26], 700, Math.max(xSlot - 8, 90), 2);
+      xLabels.push(multiText(svg, f.lines, X(i), pb + 22 + f.size, f.size, { "text-anchor": "middle", "font-weight": 700, fill: "#5A544E", lineHeight: 1.1 }));
+    }
+    // 범례
+    if (series.length > 1) {
+      let lx = pl;
+      series.forEach((s, i) => {
+        el("rect", { x: lx, y: 22, width: 44, height: 14, rx: 7, fill: colors[i] }, svg);
+        const tt = el("text", { x: lx + 56, y: 40, "font-size": 30, "font-weight": 800, fill: "#3F3A35" }, svg);
+        tt.textContent = s.name || "";
+        lx += 56 + measure(s.name || "", 30, 800) + 46;
+      });
+    }
+
+    const g = el("g", { "clip-path": "url(#lineClip)" }, svg);
+    const lines = series.map((s, si) => {
+      const vals = (s.values || []).map(Number);
+      const pts = vals.map((v, i) => [X(i), Y(v)]);
+      const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      if (si === hlIdx && pts.length) {
+        el("path", { d: d + ` L ${pts[pts.length - 1][0]} ${pb} L ${pts[0][0]} ${pb} Z`, fill: "url(#areaGrad)" }, g);
+      }
+      el("path", {
+        d, fill: "none", stroke: colors[si], "stroke-width": si === hlIdx ? 11 : 8,
+        "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": si === hlIdx ? "" : "2 0"
+      }, g);
+      return { s, si, vals, pts };
+    });
+    // 포인트 + 값 라벨 (클립 밖에 두고 개별 등장)
+    const pointEls = [];
+    lines.forEach(L => {
+      L.pts.forEach((p, i) => {
+        const isHL = L.si === hlIdx;
+        const isLast = i === L.pts.length - 1;
+        const ring = isHL && isLast ? el("circle", { cx: p[0], cy: p[1], r: 16, fill: "none", stroke: colors[L.si], "stroke-width": 4 }, svg) : null;
+        const c = el("circle", { cx: p[0], cy: p[1], r: isHL ? 13 : 10, fill: "#fff", stroke: colors[L.si], "stroke-width": isHL ? 7 : 6 }, svg);
+        let lab = null;
+        if (isHL || isLast) {
+          const above = !(lines.length > 1 && !isHL);
+          lab = el("text", {
+            x: p[0], y: above ? p[1] - 30 : p[1] + 52, "text-anchor": "middle",
+            "font-size": isLast && isHL ? 50 : 34, "font-weight": 900,
+            fill: isHL ? theme.accentDark : "#5E6875", "letter-spacing": -0.5
+          }, svg);
+          lab.textContent = fmtNumber(L.vals[i], decimalsOf((L.s.values || [])[i])) + unit;
+        }
+        pointEls.push({ c, lab, ring, frac: n === 1 ? 0 : i / (n - 1), x: p[0], y: p[1], isLast, isHL });
+      });
+    });
+
+    const drawStart = VIS_START + 0.2, drawDur = 2.4;
+    return function update(t) {
+      const p = easeInOutCubic(prog(t, drawStart, drawDur));
+      clipRect.setAttribute("width", pl - 20 + (pr - pl + 60) * p);
+      xLabels.forEach((xl, i) => xl.setAttribute("opacity", prog(t, VIS_START - 0.2 + i * 0.08, 0.4)));
+      for (const pe of pointEls) {
+        const appear = drawStart + drawDur * pe.frac * 0.98;
+        const q = easeOutBack(prog(t, appear, 0.4));
+        const s = Math.max(q, 0);
+        pe.c.setAttribute("transform", `translate(${pe.x} ${pe.y}) scale(${s}) translate(${-pe.x} ${-pe.y})`);
+        pe.c.setAttribute("opacity", prog(t, appear, 0.1));
+        if (pe.lab) pe.lab.setAttribute("opacity", prog(t, appear + 0.1, 0.35));
+        if (pe.ring) {
+          const k = Math.max(0, t - appear - 0.4);
+          const ph = (k % 1.6) / 1.6;
+          setAttrs(pe.ring, { r: 16 + 26 * ph, opacity: t > appear + 0.4 ? (1 - ph) * 0.8 : 0 });
+        }
+      }
+    };
+  };
+
+  /* ---------- (3) A vs B 대화 비교 카드 ---------- */
+  VISUALS.dialogue_compare = function (svg, data, theme, duration) {
+    const A = data.a || {}, B = data.b || {};
+    const panelW = 462, panelH = 540, gapX = VW - panelW * 2;
+    const ax = 0, bx = panelW + gapX, py = 10;
+    const toneOf = (side, def) => (side.tone || def) === "good"
+      ? { fill: "#EAF6EE", stroke: "#9AD0AC", head: "#1E7F4C", bubble: "#FFFFFF", bubbleStroke: "#BFE3CB", icon: "check" }
+      : (side.tone || def) === "neutral"
+        ? { fill: "#EEF2F8", stroke: "#B4C2D9", head: "#3B5B9A", bubble: "#FFFFFF", bubbleStroke: "#CBD6E6", icon: "none" }
+        : { fill: "#FDEEEC", stroke: "#EDB1A8", head: "#B2392A", bubble: "#FFFFFF", bubbleStroke: "#F2C9C2", icon: "cross" };
+    const tA = toneOf(A, "bad"), tB = toneOf(B, "good");
+
+    function buildPanel(side, tone, x) {
+      const g = el("g", {}, svg);
+      el("rect", { x, y: py, width: panelW, height: panelH, rx: 34, fill: tone.fill, stroke: tone.stroke, "stroke-width": 4 }, g);
+      const iconR = 30;
+      if (tone.icon === "check") iconCheck(g, x + 30 + iconR, py + 56, iconR, tone.head);
+      else if (tone.icon === "cross") iconCross(g, x + 30 + iconR, py + 56, iconR, tone.head);
+      const headX = tone.icon === "none" ? x + 32 : x + 30 + iconR * 2 + 18;
+      const hf = fitText(side.label || "", [40, 36, 32, 28], 900, x + panelW - 24 - headX, 1);
+      const ht = el("text", { x: headX, y: py + 56 + hf.size * 0.36, "font-size": hf.size, "font-weight": 900, fill: tone.head, "letter-spacing": -1 }, g);
+      ht.textContent = hf.lines[0] || "";
+
+      // 말풍선 (가용 높이에 맞게 글자 크기 자동 조정)
+      const linesIn = (side.lines || []).slice(0, 4);
+      const bubbleMaxW = panelW - 56, padX = 26, padY = 18, gap = 20, availH = panelH - 120 - 22;
+      let size = 44, layout;
+      for (; size >= 26; size -= 2) {
+        layout = linesIn.map(txt => wrapText(txt, size, 700, bubbleMaxW - padX * 2));
+        const total = layout.reduce((a, ls) => a + ls.length * size * 1.3 + padY * 2 - size * 0.3, 0) + gap * Math.max(0, linesIn.length - 1);
+        if (total <= availH) break;
+      }
+      size = Math.max(size, 26);
+      const bubbles = [];
+      let y = py + 118;
+      layout.forEach((ls, i) => {
+        const bh = ls.length * size * 1.3 + padY * 2 - size * 0.3;
+        const bw = Math.min(bubbleMaxW, Math.max(...ls.map(l => measure(l, size, 700))) + padX * 2 + 4);
+        const bxp = x + 28;
+        const bg = el("g", {}, g);
+        el("rect", { x: bxp, y, width: bw, height: bh, rx: 24, fill: tone.bubble, stroke: tone.bubbleStroke, "stroke-width": 3 }, bg);
+        el("path", { d: `M ${bxp + 26} ${y + bh - 2} l 6 22 l 18 -22 z`, fill: tone.bubble, stroke: tone.bubbleStroke, "stroke-width": 3, "stroke-linejoin": "round" }, bg);
+        el("rect", { x: bxp + 24, y: y + bh - 6, width: 30, height: 8, fill: tone.bubble }, bg);
+        multiText(bg, ls, bxp + padX, y + padY + size * 0.86, size, { "font-weight": 700, fill: "#2A2623", lineHeight: 1.3 });
+        bubbles.push({ g: bg, x: bxp, y, h: bh });
+        y += bh + gap + 10;
+      });
+      return { g, bubbles, x };
+    }
+    const pA = buildPanel(A, tA, ax);
+    const pB = buildPanel(B, tB, bx);
+    // VS 원
+    const vsX = VW / 2, vsY = py + panelH / 2;
+    const vs = el("g", {}, svg);
+    el("circle", { cx: vsX, cy: vsY, r: 50, fill: "#2F2A26" }, vs);
+    el("circle", { cx: vsX, cy: vsY, r: 50, fill: "none", stroke: "#fff", "stroke-width": 6 }, vs);
+    const vt = el("text", { x: vsX, y: vsY + 15, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "#fff", "letter-spacing": -1 }, vs);
+    vt.textContent = "VS";
+
+    const aAt = VIS_START;
+    const bAt = data.b_at != null ? Number(data.b_at) : clamp(duration * 0.42, aAt + 1.6, 9);
+    const vsAt = (aAt + bAt) / 2;
+
+    return function update(t) {
+      // 패널 A
+      const pa = easeOutCubic(prog(t, aAt, 0.55));
+      pA.g.setAttribute("transform", `translate(${(1 - pa) * -50} 0)`);
+      // B 가 나온 뒤엔 A 를 살짝 흐리게 → B(정답)에 시선 집중
+      const dim = prog(t, bAt + 0.4, 0.6);
+      pA.g.setAttribute("opacity", pa * (1 - 0.32 * dim));
+      pA.bubbles.forEach((b, i) => {
+        const q = easeOutBack(prog(t, aAt + 0.35 + i * 0.45, 0.45));
+        const cx = b.x + 40, cy = b.y + b.h;
+        b.g.setAttribute("transform", `translate(${cx} ${cy}) scale(${Math.max(q, 0)}) translate(${-cx} ${-cy})`);
+        b.g.setAttribute("opacity", prog(t, aAt + 0.35 + i * 0.45, 0.15));
+      });
+      // VS
+      const pv = easeOutBack(prog(t, vsAt, 0.5), 2.4);
+      vs.setAttribute("transform", `translate(${vsX} ${vsY}) scale(${Math.max(pv, 0)}) translate(${-vsX} ${-vsY})`);
+      // 패널 B
+      const pb = easeOutCubic(prog(t, bAt, 0.55));
+      const pulse = prog(t, bAt + 1.2, 0.4) * 0.012 * Math.sin((t - bAt) * TAU / 1.8);
+      const bcx = bx + panelW / 2, bcy = py + panelH / 2;
+      pB.g.setAttribute("transform", `translate(${(1 - pb) * 50} 0) translate(${bcx} ${bcy}) scale(${1 + pulse}) translate(${-bcx} ${-bcy})`);
+      pB.g.setAttribute("opacity", pb);
+      pB.bubbles.forEach((b, i) => {
+        const q = easeOutBack(prog(t, bAt + 0.35 + i * 0.45, 0.45));
+        const cx = b.x + 40, cy = b.y + b.h;
+        b.g.setAttribute("transform", `translate(${cx} ${cy}) scale(${Math.max(q, 0)}) translate(${-cx} ${-cy})`);
+        b.g.setAttribute("opacity", prog(t, bAt + 0.35 + i * 0.45, 0.15));
+      });
+    };
+  };
+
+  /* ---------- (4) 핵심 요약 카드 ---------- */
+  VISUALS.summary_card = function (svg, data, theme, duration) {
+    const headline = data.headline || "";
+    const points = (data.points || []).slice(0, 4);
+    const items = [];
+    const outerSvg = svg;
+    svg = el("g", {}, outerSvg);
+    let y = 8;
+    let head = null;
+    if (headline) {
+      const big = !points.length;
+      const f = fitText(headline, big ? [72, 64, 58, 52, 46] : [54, 50, 46, 42, 38], 900, VW - 150, big ? 3 : 2);
+      const lh = 1.25;
+      const boxH = big ? VH - 30 : f.lines.length * f.size * lh + 70;
+      const boxY = big ? 10 : y;
+      const g = el("g", {}, svg);
+      el("rect", { x: 0, y: boxY, width: VW, height: boxH, rx: 30, fill: theme.accentSoft }, g);
+      const q1 = el("text", { x: 30, y: boxY + 96, "font-size": 120, "font-weight": 900, fill: theme.accentMid, "font-family": "Georgia, serif" }, g);
+      q1.textContent = "“";
+      const q2 = el("text", { x: VW - 30, y: boxY + boxH - 4, "text-anchor": "end", "font-size": 120, "font-weight": 900, fill: theme.accentMid, "font-family": "Georgia, serif" }, g);
+      q2.textContent = "”";
+      const textBlockH = (f.lines.length - 1) * f.size * lh;
+      const firstBase = boxY + boxH / 2 - textBlockH / 2 + f.size * 0.36;
+      multiText(g, f.lines, VW / 2, firstBase, f.size, { "text-anchor": "middle", "font-weight": 900, fill: "#2A2420", lineHeight: lh, "letter-spacing": -1.2 });
+      head = { g, cx: VW / 2, cy: boxY + boxH / 2 };
+      y = boxY + boxH + 30;
+    }
+    if (points.length) {
+      const avail = VH - y - 6;
+      let size = 42, laid;
+      for (; size >= 28; size -= 2) {
+        laid = points.map(p => wrapText(p, size, 800, VW - 120));
+        const tot = laid.reduce((a, ls) => a + Math.max(ls.length * size * 1.25, 64) + 26, -26);
+        if (tot <= avail) break;
+      }
+      size = Math.max(size, 28);
+      laid.forEach((ls, i) => {
+        const rowH = Math.max(ls.length * size * 1.25, 64);
+        const g = el("g", {}, svg);
+        const icon = iconCheck(g, 38, y + 32, 30, theme.accent);
+        const textTop = y + rowH / 2 - (ls.length * size * 1.25) / 2 + size * 0.9;
+        multiText(g, ls, 96, textTop, size, { "font-weight": 800, fill: "#2A2623", lineHeight: 1.25 });
+        if (i < laid.length - 1) el("line", { x1: 96, x2: VW - 10, y1: y + rowH + 13, y2: y + rowH + 13, stroke: "#F0EBE4", "stroke-width": 2 }, g);
+        items.push({ g, icon, y });
+        y += rowH + 26;
+      });
+    }
+    centerVert(svg, 0);
+    const gap = points.length ? clamp((duration * 0.55) / points.length, 0.6, 3.5) : 0;
+    const pStart = VIS_START + (headline ? 0.9 : 0.2);
+    return function update(t) {
+      if (head) {
+        const p = easeOutBack(prog(t, VIS_START, 0.6), 1.3);
+        const s = 0.9 + 0.1 * Math.max(p, 0);
+        head.g.setAttribute("transform", `translate(${head.cx} ${head.cy}) scale(${s}) translate(${-head.cx} ${-head.cy})`);
+        head.g.setAttribute("opacity", prog(t, VIS_START, 0.35));
+      }
+      items.forEach((it, i) => {
+        const st = pStart + i * gap;
+        const p = easeOutCubic(prog(t, st, 0.5));
+        it.g.setAttribute("transform", `translate(${(1 - p) * 60} 0)`);
+        it.g.setAttribute("opacity", p);
+        it.icon.path.setAttribute("stroke-dashoffset", it.icon.len * (1 - easeOutCubic(prog(t, st + 0.25, 0.4))));
+      });
+    };
+  };
+
+  /* ---------- (5) 단계별 화살표 다이어그램 ---------- */
+  VISUALS.step_flow = function (svg, data, theme, duration) {
+    const steps = (data.steps || []).slice(0, 5).map(s => typeof s === "string" ? { title: s } : s);
+    const n = Math.max(steps.length, 1);
+    const left = 20, right = VW - 20;
+    const slot = (right - left) / n;
+    const r = Math.min(80, slot * 0.29);
+    const cy = r + 20;
+    const defs = el("defs", {}, svg);
+    const marker = el("marker", { id: "arrowHead", viewBox: "0 0 10 10", refX: 6, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: theme.accent }, marker);
+
+    const root = el("g", {}, svg);
+    const nodes = steps.map((s, i) => {
+      const cx = left + slot * (i + 0.5);
+      const g = el("g", {}, root);
+      const halo = el("circle", { cx, cy, r: r + 14, fill: theme.accentSoft }, g);
+      el("circle", { cx, cy, r, fill: theme.accent }, g);
+      const num = el("text", { x: cx, y: cy + r * 0.32, "text-anchor": "middle", "font-size": r * 0.95, "font-weight": 900, fill: "#fff" }, g);
+      num.textContent = s.num != null ? s.num : String(i + 1);
+      const tf = fitText(s.title || "", [48, 44, 40, 36, 32, 28], 900, slot - 18, 2);
+      const tY = cy + r + 40 + tf.size * 0.85;
+      multiText(g, tf.lines, cx, tY, tf.size, { "text-anchor": "middle", "font-weight": 900, fill: "#2A2420", lineHeight: 1.18, "letter-spacing": -1 });
+      if (s.desc) {
+        const dTop = tY + (tf.lines.length - 1) * tf.size * 1.18 + 24;
+        const df = fitText(s.desc, [36, 34, 32, 30, 28, 26], 600, slot - 22, Math.max(1, Math.floor((VH - dTop - 4) / 42)));
+        multiText(g, df.lines, cx, dTop + df.size * 0.9, df.size, { "text-anchor": "middle", "font-weight": 600, fill: "#625B54", lineHeight: 1.28 });
+      }
+      return { g, halo, cx };
+    });
+    const arrows = [];
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const x1 = nodes[i].cx + r + 18, x2 = nodes[i + 1].cx - r - 22;
+      const len = Math.max(x2 - x1, 4);
+      const a = el("line", {
+        x1, y1: cy, x2: x1 + len, y2: cy, stroke: theme.accent, "stroke-width": 9, "stroke-linecap": "round",
+        "marker-end": "url(#arrowHead)", "stroke-dasharray": len, "stroke-dashoffset": len
+      }, root);
+      arrows.push({ a, len });
+    }
+    centerVert(root, 0);
+    const gap = clamp((duration * 0.6) / n, 0.7, 4);
+    return function update(t) {
+      nodes.forEach((nd, i) => {
+        const st = VIS_START + i * gap;
+        const p = easeOutBack(prog(t, st, 0.5));
+        const s = Math.max(p, 0);
+        nd.g.setAttribute("transform", `translate(${nd.cx} ${cy}) scale(${0.6 + 0.4 * s}) translate(${-nd.cx} ${-cy})`);
+        nd.g.setAttribute("opacity", prog(t, st, 0.25));
+        // 현재(가장 최근에 등장한) 단계 후광 강조
+        const isCurrent = t >= st && (i === nodes.length - 1 || t < VIS_START + (i + 1) * gap);
+        const pulse = isCurrent ? 0.5 + 0.5 * Math.sin((t - st) * TAU / 1.4) : 0;
+        nd.halo.setAttribute("r", r + 10 + 10 * pulse);
+        nd.halo.setAttribute("opacity", isCurrent ? 1 : 0.55);
+      });
+      arrows.forEach((ar, i) => {
+        const st = VIS_START + i * gap + 0.35;
+        const p = easeInOutCubic(prog(t, st, Math.max(0.35, gap - 0.4)));
+        ar.a.setAttribute("stroke-dashoffset", ar.len * (1 - p));
+        ar.a.setAttribute("opacity", p > 0.02 ? 1 : 0);
+      });
+    };
+  };
+
+  // 별칭
+  const VISUAL_ALIASES = {
+    bar: "bar_chart", bar_compare: "bar_chart", bars: "bar_chart",
+    line: "line_chart", trend: "line_chart", line_trend: "line_chart",
+    dialogue: "dialogue_compare", compare: "dialogue_compare", vs: "dialogue_compare", ab_compare: "dialogue_compare",
+    summary: "summary_card", key_summary: "summary_card", headline: "summary_card", title_card: "summary_card",
+    steps: "step_flow", flow: "step_flow", step_arrow: "step_flow", process: "step_flow"
+  };
+
+  /* =====================================================================
+   * 씬 상태
+   * ===================================================================== */
+  const S = {
+    ready: false,
+    scene: null,
+    theme: null,
+    side: "left",
+    visualUpdate: null,
+    badgeEls: [],
+    badgeTimes: [],
+    bgTransition: false,
+    charMode: "enter",   // enter | swap | stay
+    cardMode: "enter",   // enter | stay
+  };
+
+  function loadImage(img, src) {
+    return new Promise(resolve => {
+      if (!src) { img.removeAttribute("src"); img.style.display = "none"; return resolve(); }
+      img.style.display = "";
+      img.onload = () => { (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(resolve); };
+      img.onerror = () => { console.warn("image load failed:", src); resolve(); };
+      img.src = src;
+    });
+  }
+
+  function defaultCharSrc(pose) {
+    return `../assets/character/${POSES.includes(pose) ? pose : "default"}.png`;
+  }
+
+  async function setupScene(scene) {
+    S.ready = false;
+    scene = scene || {};
+    S.scene = scene;
+    const bg = resolveBg(scene.bg_color);
+    const theme = themeFromBg(bg, scene.accent_color);
+    S.theme = theme;
+    const root = document.documentElement.style;
+    root.setProperty("--bg", bg);
+    root.setProperty("--accent", theme.accent);
+    root.setProperty("--accent-dark", theme.accentDark);
+    root.setProperty("--accent-soft", theme.accentSoft);
+
+    // --- 배경
+    const prevBg = scene.prev_bg_color ? resolveBg(scene.prev_bg_color) : null;
+    S.bgTransition = !!(prevBg && prevBg.toLowerCase() !== bg.toLowerCase());
+    $("bgPrev").style.background = prevBg || bg;
+    $("bgCur").style.background = bg;
+    const pat = $("pattern");
+    pat.className = "layer " + (["dots", "grid", "diagonal", "cross"].includes(scene.bg_pattern) ? scene.bg_pattern : "dots");
+
+    // --- 캐릭터
+    const side = scene.character_side === "right" ? "right" : "left";
+    S.side = side;
+    const pose = scene.character_pose || "default";
+    const flip = scene.character_flip != null ? !!scene.character_flip : side === "right";
+    const cw = $("charWrap");
+    cw.className = side;
+    $("charShadow").style.left = "80px";
+    const img = $("charImg"), prevImg = $("charPrevImg");
+    img.className = "charImg" + (flip ? " flip" : "");
+    const src = scene.character_src || defaultCharSrc(pose);
+    const prevSide = scene.prev_character_side || null;
+    const prevPose = scene.prev_character_pose || null;
+    if (!prevSide || prevSide !== side) S.charMode = "enter";
+    else if (prevPose === pose) S.charMode = "stay";
+    else S.charMode = "swap";
+    const loads = [loadImage(img, src)];
+    if (S.charMode === "swap") {
+      const prevFlip = scene.prev_character_flip != null ? !!scene.prev_character_flip : flip;
+      prevImg.className = "charImg" + (prevFlip ? " flip" : "");
+      loads.push(loadImage(prevImg, scene.prev_character_src || defaultCharSrc(prevPose)));
+    } else {
+      loadImage(prevImg, null);
+    }
+    // 첫 씬, 또는 scene.character_enter 가 true 면 무조건 등장 모션
+    if (scene.character_enter === true) S.charMode = "enter";
+
+    // --- 카드 (캐릭터 반대편)
+    const cardSide = side === "left" ? "right" : "left";
+    $("card").className = cardSide;
+    $("badges").className = cardSide;
+    S.cardMode = (scene.prev_character_side && scene.prev_character_side === side && !scene.card_enter) ? "stay" : "enter";
+    $("chapter").textContent = scene.chapter || "";
+    const titleEl = $("cardTitle");
+    titleEl.textContent = scene.card_title || "";
+
+    // --- 시각자료
+    const svg = $("visual");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    let vt = String(scene.visual_type || "summary_card").trim();
+    vt = VISUAL_ALIASES[vt] || vt;
+    const data = Object.assign({}, scene.visual_data || scene.chart || {});
+    if (!VISUALS[vt]) { vt = "summary_card"; if (!data.headline && !data.points) data.headline = scene.card_title || ""; }
+    $("source").textContent = data.source ? "출처: " + data.source : "";
+
+    // --- 배지
+    const bw = $("badges");
+    bw.innerHTML = "";
+    const badges = (scene.badges || []).slice(0, 3);
+    S.badgeEls = badges.map((b, i) => {
+      const txt = typeof b === "string" ? b : (b.text || "");
+      const d = document.createElement("div");
+      d.className = "badge";
+      d.style.background = (typeof b === "object" && b.color) || BADGE_COLORS[((scene.badge_color_offset || 0) + i) % BADGE_COLORS.length];
+      const dot = document.createElement("span"); dot.className = "dot";
+      const sp = document.createElement("span"); sp.textContent = txt;
+      d.appendChild(dot); d.appendChild(sp);
+      bw.appendChild(d);
+      return d;
+    });
+
+    // 폰트 / 이미지 로드 대기
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    await Promise.all(loads);
+
+    // 레이아웃 의존 처리(폰트 로드 후): 제목/배지 자동 크기 맞춤
+    fitHtmlTitle(titleEl, scene.chapter ? 860 : 1000);
+    fitBadges(bw);
+
+    const dur = Number(scene.duration) || 8;
+    S.visualUpdate = VISUALS[vt](svg, data, theme, dur) || null;
+
+    // 배지 등장 시각: build_video.py 가 나레이션 타임스탬프로 계산해 badge_times 로 넘겨줌
+    const n = S.badgeEls.length;
+    const given = Array.isArray(scene.badge_times) ? scene.badge_times : [];
+    S.badgeTimes = S.badgeEls.map((_, i) => {
+      const g = Number(given[i]);
+      if (isFinite(g) && g >= 0) return g;
+      return clamp(dur * (0.28 + 0.5 * (n === 1 ? 0 : i / (n - 1))), 1.2, Math.max(1.2, dur - 1.2));
+    });
+    // 너무 붙어 있으면 최소 0.45초 간격 확보
+    for (let i = 1; i < S.badgeTimes.length; i++) S.badgeTimes[i] = Math.max(S.badgeTimes[i], S.badgeTimes[i - 1] + 0.45);
+
+    S.ready = true;
+    renderAtTime(0, dur);
+    return { ok: true, visual_type: vt, badge_times: S.badgeTimes };
+  }
+
+  function fitHtmlTitle(elm, maxW) {
+    elm.style.maxWidth = maxW + "px";
+    const sizes = [66, 62, 58, 54, 50, 46, 42];
+    for (const s of sizes) {
+      elm.style.fontSize = s + "px";
+      const lines = Math.round(elm.scrollHeight / (s * 1.18));
+      if (lines <= 2 && elm.scrollHeight <= 150) return;
+    }
+  }
+  function fitBadges(wrap) {
+    const maxW = 1130;
+    for (let s = 52; s >= 32; s -= 2) {
+      wrap.querySelectorAll(".badge").forEach(b => { b.style.fontSize = s + "px"; b.style.paddingLeft = (s * 0.75) + "px"; b.style.paddingRight = (s * 0.88) + "px"; });
+      if (wrap.scrollWidth <= maxW) return;
+    }
+  }
+
+  /* =====================================================================
+   * renderAtTime: 주어진 초의 화면 상태를 즉시(동기) 계산해 반영
+   * ===================================================================== */
+  function renderAtTime(t, duration) {
+    if (!S.ready) return false;
+    t = Math.max(0, Number(t) || 0);
+    const d = Number(duration) || Number(S.scene.duration) || 8;
+
+    // 1) 배경: 원형으로 새 색 퍼지기 + 패턴 천천히 흐르기 + 보케 이동
+    if (S.bgTransition) {
+      const p = easeInOutCubic(prog(t, 0, 0.75));
+      const cx = S.side === "left" ? 1300 : 620;
+      $("bgCur").style.clipPath = `circle(${(p * 2300).toFixed(1)}px at ${cx}px 520px)`;
+    } else {
+      $("bgCur").style.clipPath = "none";
+    }
+    const pat = $("pattern");
+    pat.style.backgroundPosition = `${(t * 9).toFixed(2)}px ${(t * 5).toFixed(2)}px`;
+    $("bokeh1").style.transform = `translate(${(-200 + 70 * Math.sin(t * 0.21)).toFixed(1)}px, ${(-260 + 50 * Math.cos(t * 0.17)).toFixed(1)}px)`;
+    $("bokeh2").style.transform = `translate(${(1350 + 60 * Math.cos(t * 0.19)).toFixed(1)}px, ${(560 + 60 * Math.sin(t * 0.23)).toFixed(1)}px)`;
+
+    // 2) 캐릭터: 등장(아래에서 튀어오름) / 포즈 교체(크로스페이드+살짝 튕김) + 호흡
+    const cw = $("charWrap");
+    const breathe = Math.sin(t * TAU / 3.6);
+    const sway = Math.sin(t * TAU / 5.4 + 0.8);
+    let ty = breathe * -6, sc = 1 + 0.012 * Math.sin(t * TAU / 3.6 + 0.6), op = 1, rot = sway * 0.6;
+    const img = $("charImg"), prevImg = $("charPrevImg");
+    if (S.charMode === "enter") {
+      const p = prog(t, 0.05, 0.8);
+      ty += (1 - easeOutBack(p, 1.6)) * 260;
+      op = easeOutCubic(prog(t, 0.05, 0.35));
+      img.style.opacity = 1; prevImg.style.opacity = 0;
+    } else if (S.charMode === "swap") {
+      const p = prog(t, 0.0, 0.32);
+      img.style.opacity = easeInOutCubic(p);
+      prevImg.style.opacity = 1 - easeInOutCubic(p);
+      const bump = Math.sin(prog(t, 0, 0.5) * Math.PI);
+      sc *= 1 + 0.035 * bump;
+      ty -= 14 * bump;
+    } else {
+      img.style.opacity = 1; prevImg.style.opacity = 0;
+    }
+    cw.style.opacity = op;
+    cw.style.transform = `translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+
+    // 3) 카드: 등장 또는 내용만 교체
+    const card = $("card");
+    if (S.cardMode === "enter") {
+      const p = prog(t, 0.12, 0.6);
+      const e = easeOutBack(p, 1.2);
+      const dx = (S.side === "left" ? 1 : -1) * 90 * (1 - easeOutCubic(p));
+      card.style.opacity = easeOutCubic(prog(t, 0.12, 0.35));
+      card.style.transform = `translate(${dx.toFixed(1)}px, ${((1 - e) * 40).toFixed(1)}px) scale(${(0.94 + 0.06 * e).toFixed(4)})`;
+    } else {
+      card.style.opacity = 1;
+      card.style.transform = "none";
+    }
+    const inner = $("cardInner");
+    const ci = S.cardMode === "enter" ? prog(t, 0.35, 0.4) : prog(t, 0.0, 0.35);
+    inner.style.opacity = easeOutCubic(ci);
+    $("titleRow").style.transform = `translateY(${((1 - easeOutCubic(ci)) * 18).toFixed(1)}px)`;
+
+    // 카드 안 시각자료
+    if (S.visualUpdate) S.visualUpdate(t, d);
+
+    // 4) 배지: 지정 시각에 팝업 + 둥실 떠 있기
+    S.badgeEls.forEach((b, i) => {
+      const st = S.badgeTimes[i];
+      const p = prog(t, st, 0.55);
+      if (p <= 0) { b.style.opacity = 0; b.style.transform = "scale(0.3)"; return; }
+      const e = easeOutBack(p, 2.2);
+      const float = Math.sin((t - st) * TAU / 2.8 + i * 1.3) * 5 * prog(t, st + 0.55, 0.4);
+      b.style.opacity = easeOutCubic(prog(t, st, 0.18));
+      b.style.transform = `translateY(${((1 - e) * 40 + float).toFixed(2)}px) scale(${(0.3 + 0.7 * e).toFixed(4)})`;
+    });
+    return true;
+  }
+
+  window.setupScene = setupScene;
+  window.renderAtTime = renderAtTime;
+  window.__SCENE_TEMPLATE_VERSION__ = "1.0.0";
+
+  /* =====================================================================
+   * 미리보기 모드 (브라우저에서 직접 열었을 때만)
+   * ===================================================================== */
+  const DEMO = {
+    bg_color: "mint", character_pose: "explain", character_side: "left",
+    chapter: "법칙 1", card_title: "칭찬 한마디의 놀라운 힘",
+    visual_type: "bar_chart",
+    visual_data: {
+      unit: "%", source: "하버드대 성인발달연구",
+      bars: [{ label: "칭찬 없음", value: 31 }, { label: "가끔 칭찬", value: 52 }, { label: "매일 칭찬", value: 78, highlight: true }]
+    },
+    badges: ["관계 만족도 78%", "하버드대 연구", "매일 한마디"],
+    duration: 10
+  };
+  async function preview() {
+    const q = new URLSearchParams(location.search);
+    let scene = DEMO;
+    if (q.get("scenes")) {
+      const doc = await (await fetch(q.get("scenes"))).json();
+      const list = doc.scenes || doc;
+      const i = clamp(parseInt(q.get("i") || "0", 10), 0, list.length - 1);
+      scene = Object.assign({ duration: 12 }, list[i]);
+      if (i > 0 && !q.has("noprev")) {
+        const p = list[i - 1];
+        Object.assign(scene, { prev_bg_color: p.bg_color, prev_character_side: p.character_side, prev_character_pose: p.character_pose });
+      }
+    }
+    const dur = Number(q.get("d")) || scene.duration || 10;
+    scene.duration = dur;
+    await setupScene(scene);
+    const t0 = performance.now();
+    (function loop() {
+      const t = ((performance.now() - t0) / 1000) % dur;
+      renderAtTime(t, dur);
+      requestAnimationFrame(loop);
+    })();
+  }
+  const qs = new URLSearchParams(location.search);
+  if (qs.has("preview") || qs.has("scenes")) window.addEventListener("load", preview);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "episode": "sample",
+  "title": "[샘플] 나이 들수록 사람이 모이는 사람의 3가지 말버릇",
+  "description": "scenes.json 스키마 예시입니다. 수치와 연구 출처는 형식 설명용 가짜 데이터입니다. 파일명이 scenes.json 이 아니라서 GitHub Actions 렌더링을 자동 실행하지 않습니다.",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "section": "hook",
+      "narration": "같은 나이인데 누구는 늘 사람이 찾아오고, 누구는 점점 혼자가 됩니다. 그 차이는 돈도 외모도 아닌, 하루 세 번 쓰는 말버릇에 있었습니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "사람이 모이는 사람의 비밀",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "차이는 돈도 외모도 아닌\n하루 세 번 쓰는 말버릇"
+      },
+      "badges": ["돈도 외모도 아닌", "말버릇"]
+    },
+    {
+      "id": 2,
+      "section": "authority",
+      "narration": "예시 대학 연구팀이 60세 이상 1,200명을 10년간 추적했더니, 감사 표현을 자주 한 그룹의 관계 만족도는 78%로, 가끔 한 그룹의 52%, 거의 하지 않은 그룹의 31%보다 훨씬 높았습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "연구 결과",
+      "card_title": "감사 표현 빈도와 관계 만족도",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "예시 데이터 (형식 설명용)",
+        "bars": [
+          { "label": "거의 안 함", "value": 31 },
+          { "label": "가끔", "value": 52 },
+          { "label": "자주", "value": 78, "highlight": true }
+        ]
+      },
+      "badges": ["60세 이상 1,200명", "10년 추적", "만족도 78%"]
+    },
+    {
+      "id": 3,
+      "section": "authority",
+      "narration": "특히 감사 표현을 늘린 사람들의 외로움 점수는 1년 차 62점에서 3년 차 48점, 5년 차에는 35점까지 꾸준히 내려갔습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "연구 결과",
+      "card_title": "외로움 점수의 변화",
+      "visual_type": "line_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "예시 데이터 (형식 설명용)",
+        "x_labels": ["1년 차", "3년 차", "5년 차"],
+        "series": [
+          { "name": "감사 표현을 늘린 그룹", "values": [62, 48, 35], "highlight": true }
+        ]
+      },
+      "badges": ["62점", "35점"]
+    },
+    {
+      "id": 4,
+      "section": "law1",
+      "narration": "첫 번째 말버릇은 결론보다 공감을 먼저 말하는 것입니다. 그건 네가 잘못했네 대신, 많이 속상했겠다를 먼저 건네 보세요.",
+      "bg_color": "mint",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 1",
+      "card_title": "공감을 먼저 말하기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": { "label": "이렇게 말하면", "tone": "bad", "lines": ["그건 네가 잘못했네."] },
+        "b": { "label": "이렇게 바꾸면", "tone": "good", "lines": ["많이 속상했겠다.", "그래서 어떻게 됐어?"] }
+      },
+      "badges": ["공감 먼저", "많이 속상했겠다"]
+    },
+    {
+      "id": 5,
+      "section": "law2",
+      "narration": "두 번째 말버릇은 부탁을 세 단계로 하는 것입니다. 상황을 말하고, 내 마음을 말하고, 마지막에 구체적으로 부탁합니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "부탁은 세 단계로",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          { "title": "상황 말하기", "desc": "요즘 허리가 아파서" },
+          { "title": "마음 말하기", "desc": "혼자 하기가 겁나" },
+          { "title": "구체적 부탁", "desc": "토요일에 같이 가줄래?" }
+        ]
+      },
+      "badges": ["세 단계", "구체적으로 부탁"]
+    },
+    {
+      "id": 6,
+      "section": "summary",
+      "narration": "오늘 내용을 한 줄로 정리하면 이렇습니다. 사람은 옳은 말이 아니라, 편안한 말을 해주는 사람 곁에 머뭅니다.",
+      "bg_color": "butter",
+      "bg_pattern": "cross",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "한 줄 요약",
+      "card_title": "오늘의 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "사람은 옳은 말이 아니라\n편안한 말 곁에 머뭅니다",
+        "points": ["공감을 먼저 말하기", "부탁은 세 단계로"]
+      },
+      "badges": ["옳은 말이 아니라", "편안한 말"]
+    },
+    {
+      "id": 7,
+      "section": "cta",
+      "narration": "오늘 들은 말버릇 중에 이번 주에 하나만 써 보세요. 그리고 어떤 말이 가장 마음에 남았는지 댓글로 들려주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "dots",
+      "character_pose": "greet",
+      "character_side": "right",
+      "chapter": "마무리",
+      "card_title": "이번 주에 딱 하나만",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "어떤 말이 가장\n마음에 남으셨나요?"
+      },
+      "badges": ["하나만", "댓글로 들려주세요"]
+    }
+  ]
+}
