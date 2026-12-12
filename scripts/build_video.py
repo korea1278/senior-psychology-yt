@@ -112,6 +112,7 @@ class SceneJob:
     audio_mp3: Path | None = None
     audio_wav: Path | None = None    # lead-in/tail 포함, 프레임 길이에 정확히 맞춘 PCM
     speech_sec: float = 0.0          # 순수 음성 길이
+    speech_env: list[float] = field(default_factory=list)  # 프레임별 음성 세기 0~1 (말하기 모션용)
     alignment: dict | None = None    # {"characters": [...], "character_start_times_seconds": [...], ...}
     frames: int = 0
     duration: float = 0.0            # 씬 전체 길이 (= frames / fps)
@@ -438,6 +439,53 @@ def finalize_scene_audio(j: SceneJob, work: Path, lead: float, fps: int) -> None
 
 
 # ---------------------------------------------------------------------------
+# 2-a) 말하기 모션용 음성 세기(RMS) 엔벨로프
+# ---------------------------------------------------------------------------
+def _smooth_envelope(raw: list[float], attack: float = 0.55, release: float = 0.22) -> list[float]:
+    """빠르게 올라가고 천천히 내려가는 1차 필터 → 음절마다 '툭툭' 들썩이는 리듬"""
+    out, v = [], 0.0
+    for x in raw:
+        k = attack if x > v else release
+        v += (x - v) * k
+        out.append(v)
+    return out
+
+
+def speech_envelope(j: SceneJob, lead: float, fps: int) -> list[float]:
+    """씬 WAV 를 프레임 단위(1/fps 초)로 잘라 RMS → dB → 0~1 로 정규화.
+    무음(--no-tts) 모드에서는 글자 타임스탬프로 음절 리듬을 흉내 낸 엔벨로프를 만든다."""
+    spf = SAMPLE_RATE / fps
+    raw: list[float] = []
+    if j.audio_mp3 is not None and j.audio_wav is not None:
+        import numpy as np
+
+        with wave.open(str(j.audio_wav), "rb") as r:
+            pcm = np.frombuffer(r.readframes(r.getnframes()), dtype=np.int16).astype(np.float32)
+        mono = pcm.reshape(-1, 2).mean(axis=1) / 32768.0
+        for f in range(j.frames):
+            a, b = int(round(f * spf)), int(round((f + 1) * spf))
+            seg = mono[a:b]
+            rms = float(np.sqrt(np.mean(seg * seg))) if seg.size else 0.0
+            db = 20 * math.log10(max(rms, 1e-6))
+            raw.append(min(1.0, max(0.0, (db + 42.0) / 30.0)))   # -42dB → 0, -12dB → 1
+    else:
+        raw = [0.0] * j.frames
+        text, starts, _ = compact_alignment(j.alignment or {})
+        for k, st in enumerate(starts):
+            if not text[k].isalnum():
+                continue
+            f0 = int((lead + st) * fps)
+            for d, amp in enumerate((0.75, 1.0, 0.7, 0.4)):
+                if 0 <= f0 + d < j.frames:
+                    raw[f0 + d] = max(raw[f0 + d], amp * (0.8 + 0.2 * ((k * 7) % 5) / 4))
+    env = _smooth_envelope(raw)
+    peak = max(env) if env else 0.0
+    if peak > 0:
+        env = [min(1.0, v / peak * 1.05) for v in env]
+    return [round(v, 3) for v in env]
+
+
+# ---------------------------------------------------------------------------
 # 2-b) 배지 등장 시각 / 자막 시각 계산 (타임스탬프 기반)
 # ---------------------------------------------------------------------------
 def compact_alignment(align: dict) -> tuple[str, list[float], list[float]]:
@@ -650,6 +698,8 @@ def scene_payload(j: SceneJob, prev_scene: dict | None, char_urls: dict[str, str
     s["scene_index"] = j.index
     s["scene_total"] = total
     s["badge_color_offset"] = 0
+    s["speech_env"] = j.speech_env
+    s["fps"] = j.frames / j.duration if j.duration else 30
     if prev_scene is not None:
         ps = prev_scene
         s.setdefault("prev_bg_color", ps.get("bg_color"))
@@ -874,6 +924,7 @@ def build_episode(scenes_path: Path, args) -> Path:
         j.scene["lead_in"] = lead
         j.badge_times = compute_badge_times(j, lead)
         finalize_scene_audio(j, work, lead, args.fps)
+        j.speech_env = speech_envelope(j, lead, args.fps)
     total = cursor
     log(f"총 길이 {total:.2f}초 ({int(total // 60)}분 {total % 60:.1f}초), 총 {sum(j.frames for j in jobs)} frames")
 
@@ -905,6 +956,7 @@ def build_episode(scenes_path: Path, args) -> Path:
         "scene": j.index + 1, "start": round(j.start, 3), "duration": round(j.duration, 3),
         "speech_sec": round(j.speech_sec, 3), "frames": j.frames, "badge_times": j.badge_times,
         "visual_type": j.scene.get("visual_type"), "character_pose": j.scene.get("character_pose"),
+        "speech_env_mean": round(sum(j.speech_env) / max(len(j.speech_env), 1), 3),
     } for j in jobs]
     (work / "timeline.json").write_text(json.dumps({"total_sec": round(total, 3), "scenes": timeline}, ensure_ascii=False, indent=2), encoding="utf-8")
 

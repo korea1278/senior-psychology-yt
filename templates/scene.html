@@ -863,6 +863,8 @@
    * 씬 상태
    * ===================================================================== */
   const S = {
+    env: [],
+    envFps: 30,
     ready: false,
     scene: null,
     theme: null,
@@ -990,6 +992,10 @@
       if (isFinite(g) && g >= 0) return g;
       return clamp(dur * (0.28 + 0.5 * (n === 1 ? 0 : i / (n - 1))), 1.2, Math.max(1.2, dur - 1.2));
     });
+    // 말하기 모션: 프레임별 음성 세기(0~1). build_video.py 가 RMS 로 계산해 speech_env 로 넘겨줌
+    S.env = Array.isArray(scene.speech_env) ? scene.speech_env.map(Number) : [];
+    S.envFps = Number(scene.fps) || 30;
+
     // 너무 붙어 있으면 최소 0.45초 간격 확보
     for (let i = 1; i < S.badgeTimes.length; i++) S.badgeTimes[i] = Math.max(S.badgeTimes[i], S.badgeTimes[i - 1] + 0.45);
 
@@ -1013,6 +1019,24 @@
       wrap.querySelectorAll(".badge").forEach(b => { b.style.fontSize = s + "px"; b.style.paddingLeft = (s * 0.75) + "px"; b.style.paddingRight = (s * 0.88) + "px"; });
       if (wrap.scrollWidth <= maxW) return;
     }
+  }
+
+  // 시각 t 의 음성 세기: 프레임 사이를 선형 보간. fast = 즉시 반응, slow = 약 0.25초 평균(끄덕임 기준선)
+  function envAt(t) {
+    const e = S.env;
+    if (!e.length) return 0;
+    const x = t * S.envFps;
+    const i = Math.floor(x);
+    if (i < 0) return e[0];
+    if (i >= e.length - 1) return e[e.length - 1];
+    return lerp(e[i], e[i + 1], x - i);
+  }
+  function speechAt(t) {
+    if (!S.env.length) return { fast: 0, slow: 0 };
+    const fast = envAt(t);
+    let slow = 0;
+    for (let k = 1; k <= 8; k++) slow += envAt(t - k / S.envFps);
+    return { fast, slow: slow / 8 };
   }
 
   /* =====================================================================
@@ -1057,8 +1081,15 @@
     } else {
       img.style.opacity = 1; prevImg.style.opacity = 0;
     }
+    // 말하기 모션 (audio-reactive): 목소리가 클수록 위로 살짝 들썩 + 세로로 늘었다 줄었다 + 고개 끄덕임
+    const talk = speechAt(t);
+    const nod = talk.fast - talk.slow;               // 음절이 시작될 때 +, 잦아들 때 − → 끄덕이는 리듬
+    ty -= 16 * talk.fast;
+    rot += 2.2 * nod * (S.side === "left" ? 1 : -1);
+    const sy = 1 + 0.03 * talk.fast;
+    const sx = 1 - 0.01 * talk.fast;
     cw.style.opacity = op;
-    cw.style.transform = `translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+    cw.style.transform = `translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${(sc * sx).toFixed(4)}, ${(sc * sy).toFixed(4)})`;
 
     // 3) 카드: 등장 또는 내용만 교체
     const card = $("card");

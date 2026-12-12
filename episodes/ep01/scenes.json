@@ -1,0 +1,67 @@
+{
+  "episode": "ep01",
+  "title": "[테스트] 나이 들수록 자식에게 서운함이 커지는 진짜 이유",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "section": "hook",
+      "narration": "자식이 전화 한 통 없으면 유난히 서운하시죠? 나이가 들수록 이 서운함이 더 커지는 데에는 분명한 이유가 있습니다. 오늘 그 진짜 이유를 알려 드릴게요.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "나이 들수록 커지는 서운함",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "자식에게 서운함이\n커지는 진짜 이유"
+      },
+      "badges": ["전화 한 통", "진짜 이유"]
+    },
+    {
+      "id": 2,
+      "section": "authority",
+      "narration": "서던캘리포니아대학교 연구팀은 부모가 자식과의 관계를 자식보다 더 가깝게 느낀다는 사실을 밝혔습니다. 마음을 쏟은 만큼 기대가 커지고, 그 기대가 서운함이 됩니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "연구 결과",
+      "card_title": "서운함이 생기는 과정",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "source": "서던캘리포니아대학교 세대 간 관계 연구",
+        "steps": [
+          { "title": "마음을 쏟음", "desc": "부모가 더 가깝게 느낌" },
+          { "title": "기대가 커짐", "desc": "연락을 기다림" },
+          { "title": "서운함", "desc": "기대만큼 실망" }
+        ]
+      },
+      "badges": ["서던캘리포니아대학교", "기대가 커지고", "서운함"]
+    },
+    {
+      "id": 3,
+      "section": "cta",
+      "narration": "그래서 왜 연락을 안 하니 대신, 네 목소리 들으니 좋다고 말해 보세요. 서운함 대신 반가움을 전하면 자식은 더 자주 전화하고 싶어집니다.",
+      "bg_color": "mint",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "실전 대화법",
+      "card_title": "서운함 대신 반가움을",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": { "label": "이렇게 말하면", "tone": "bad", "lines": ["왜 연락을 안 하니?"] },
+        "b": { "label": "이렇게 바꾸면", "tone": "good", "lines": ["네 목소리 들으니 좋다."] }
+      },
+      "badges": ["반가움을 전하면", "더 자주"]
+    }
+  ]
+}
