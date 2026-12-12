@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail 1280x720</title>
+<!--
+  유튜브 썸네일 템플릿 (1280x720)
+  - build_video.py 가 Playwright 로 열고 window.setupThumbnail(scenes.json 의 "thumbnail" 객체) 를 호출한 뒤 스크린샷 → thumbnail.png
+  - 브라우저 미리보기: templates/thumbnail.html?scenes=../episodes/ep01/scenes.json
+  - 재생 시간 숫자(예: 14:32)는 어디에도 그리지 않습니다. 유튜브가 오른쪽 아래에 직접 붙이므로 그 자리는 비워 둡니다.
+-->
+<style>
+  html, body { margin: 0; padding: 0; background: #000000; }
+  #thumb {
+    position: relative;
+    width: 1280px; height: 720px;
+    overflow: hidden;
+    background: #000000;
+    font-family: "Noto Sans CJK KR Black", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 900;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 좌측 65%: 4단 타이포 ---------- */
+  #copy {
+    position: absolute;
+    left: 44px; top: 0; bottom: 0;
+    width: 788px;                 /* 1280 × 0.65 = 832 - 좌측 여백 44 */
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 6px;
+  }
+  .row { white-space: nowrap; line-height: 1.0; letter-spacing: -0.035em; }
+
+  /* 1행: 노란 박스 + 검정 글씨 */
+  #r1 { align-self: flex-start; }
+  #r1 span {
+    display: inline-block;
+    background: #FFD400; color: #000000;
+    padding: 10px 22px 12px;
+    border-radius: 6px;
+  }
+  /* 2·3행: 초대형 흰 글씨 */
+  #r2, #r3 { color: #FFFFFF; }
+  /* 4행: 노란 둥근 배지 + 흰 외곽선 빨간 글씨 */
+  #r4 { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+  #badge {
+    flex: none;
+    background: #FFD400; color: #000000;
+    border-radius: 999px;
+    padding: 10px 24px 12px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  #red { position: relative; display: inline-block; line-height: 1.0; letter-spacing: -0.03em; }
+  #red .stroke, #red .fill { white-space: nowrap; }
+  #red .stroke {
+    position: absolute; left: 0; top: 0;
+    color: #FFFFFF;
+    -webkit-text-stroke: 14px #FFFFFF;      /* 글자 바깥 흰 외곽선 (빨간 글자를 위에 겹쳐 바깥쪽 7px 만 보임) */
+  }
+  #red .fill { position: relative; color: #FF2424; }
+
+  /* ---------- 우측 상단: 크림색 원형 아이콘 프레임 ---------- */
+  #iconFrame {
+    position: absolute;
+    right: 34px; top: 30px;
+    width: 236px; height: 236px;
+    border-radius: 50%;
+    background: #F5EFE6;
+    box-shadow: 0 0 0 8px #000000, 0 0 0 14px #FFD400;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #icon { width: 176px; height: 176px; overflow: visible; }
+
+  /* ---------- 우측 하단: 부엉이 상담가 (scene.html 과 같은 리그) ---------- */
+  #owlWrap {
+    position: absolute;
+    right: 6px; bottom: -36px;
+    width: 452px; height: 510px;
+  }
+  #owl {
+    width: 100%; height: 100%; overflow: visible;
+    filter: url(#stickerOutline);
+  }
+  #owl.flip { transform: scaleX(-1); }
+</style>
+</head>
+<body>
+<div id="thumb">
+  <svg width="0" height="0" style="position:absolute">
+    <!-- 검정 배경에서 부엉이 실루엣이 묻히지 않게 흰색 스티커 외곽선 -->
+    <filter id="stickerOutline" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grow"/>
+      <feFlood flood-color="#FFFFFF"/>
+      <feComposite in2="grow" operator="in" result="outline"/>
+      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </svg>
+
+  <div id="copy">
+    <div class="row" id="r1"><span></span></div>
+    <div class="row" id="r2"></div>
+    <div class="row" id="r3"></div>
+    <div class="row" id="r4">
+      <div id="badge"></div>
+      <div id="red"><span class="stroke"></span><span class="fill"></span></div>
+    </div>
+  </div>
+
+  <div id="iconFrame"><svg id="icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+  <div id="owlWrap">
+    <svg id="owl" viewBox="-60 0 720 812" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+</div>
+
+<script src="owl_rig.js"></script>
+<script>
+(function () {
+  "use strict";
+  const ICONS = ["teacup", "hourglass", "heart", "brain", "clock", "letter"];
+  const LINE = "#4A3525", LW = 7;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- 2D 벡터 아이콘 (viewBox 0 0 200 200, 굵은 갈색 외곽선 플랫 스타일) ---------- */
+  const ICON_SVG = {
+    teacup: `
+      <g stroke="${LINE}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 72 44 C 62 34 82 26 72 14" fill="none" stroke="#B8A58E" stroke-width="6"/>
+        <path d="M 100 48 C 90 36 110 28 100 14" fill="none" stroke="#B8A58E" stroke-width="6"/>
+        <path d="M 128 44 C 118 34 138 26 128 14" fill="none" stroke="#B8A58E" stroke-width="6"/>
+        <ellipse cx="100" cy="164" rx="78" ry="16" fill="#E8C9A0"/>
+        <path d="M 148 92 C 186 88 188 136 148 134" fill="none" stroke-width="14"/>
+        <path d="M 40 70 L 160 70 C 160 120 140 152 100 154 C 60 152 40 120 40 70 Z" fill="#FFFFFF"/>
+        <ellipse cx="100" cy="72" rx="60" ry="10" fill="#B76E3C"/>
+        <path d="M 52 104 C 72 116 128 116 148 104" fill="none" stroke="#E2553F" stroke-width="10"/>
+      </g>`,
+    hourglass: `
+      <g stroke="${LINE}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 60 34 L 140 34 C 140 74 112 88 104 100 C 112 112 140 126 140 166 L 60 166 C 60 126 88 112 96 100 C 88 88 60 74 60 34 Z" fill="#FFFFFF"/>
+        <path d="M 76 60 L 124 60 C 118 76 104 84 100 94 C 96 84 82 76 76 60 Z" fill="#F2B544" stroke-width="0"/>
+        <path d="M 70 156 C 74 132 92 126 100 118 C 108 126 126 132 130 156 Z" fill="#F2B544" stroke-width="0"/>
+        <path d="M 100 98 L 100 140" stroke="#F2B544" stroke-width="4" stroke-dasharray="2 8"/>
+        <rect x="44" y="20" width="112" height="18" rx="9" fill="#B76E3C"/>
+        <rect x="44" y="162" width="112" height="18" rx="9" fill="#B76E3C"/>
+      </g>`,
+    heart: `
+      <g stroke="${LINE}" stroke-width="${LW}" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 100 172 C 60 142 22 112 22 72 C 22 44 44 26 68 26 C 84 26 96 36 100 48 C 104 36 116 26 132 26 C 156 26 178 44 178 72 C 178 112 140 142 100 172 Z" fill="#FF5A6E"/>
+        <path d="M 52 60 C 56 48 66 42 76 42" fill="none" stroke="#FFFFFF" stroke-width="9" opacity="0.85"/>
+      </g>`,
+    brain: `
+      <g stroke="${LINE}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 100 34 C 86 22 60 24 54 42 C 34 42 22 62 30 80 C 16 92 18 118 36 126 C 34 148 54 164 76 156 C 84 170 100 170 100 170 Z" fill="#F7A9B8"/>
+        <path d="M 100 34 C 114 22 140 24 146 42 C 166 42 178 62 170 80 C 184 92 182 118 164 126 C 166 148 146 164 124 156 C 116 170 100 170 100 170 Z" fill="#F7A9B8"/>
+        <path d="M 100 34 L 100 170" fill="none"/>
+        <path d="M 54 42 C 62 54 74 56 80 52 M 30 80 C 44 84 54 78 58 70 M 36 126 C 48 120 54 108 50 98 M 76 156 C 74 142 80 132 90 130 M 66 100 C 76 92 88 96 90 106" fill="none" stroke-width="5"/>
+        <path d="M 146 42 C 138 54 126 56 120 52 M 170 80 C 156 84 146 78 142 70 M 164 126 C 152 120 146 108 150 98 M 124 156 C 126 142 120 132 110 130 M 134 100 C 124 92 112 96 110 106" fill="none" stroke-width="5"/>
+      </g>`,
+    clock: `
+      <g stroke="${LINE}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="100" cy="104" r="74" fill="#FFFFFF"/>
+        <circle cx="100" cy="104" r="62" fill="none" stroke="#E8C9A0" stroke-width="5"/>
+        <path d="M 100 50 L 100 60 M 154 104 L 144 104 M 100 158 L 100 148 M 46 104 L 56 104" fill="none" stroke-width="6"/>
+        <path d="M 100 104 L 100 66" fill="none" stroke-width="9"/>
+        <path d="M 100 104 L 130 120" fill="none" stroke="#E2553F" stroke-width="8"/>
+        <circle cx="100" cy="104" r="8" fill="${LINE}"/>
+        <path d="M 46 40 L 66 26 M 154 40 L 134 26" fill="none" stroke-width="9"/>
+      </g>`,
+    letter: `
+      <g stroke="${LINE}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="48" width="152" height="108" rx="12" fill="#FFFFFF"/>
+        <path d="M 30 56 L 100 112 L 170 56" fill="none"/>
+        <path d="M 30 150 L 82 100 M 170 150 L 118 100" fill="none" stroke-width="5"/>
+        <path d="M 100 132 C 88 122 80 116 80 108 C 80 100 88 96 94 98 C 97 99 99 101 100 104 C 101 101 103 99 106 98 C 112 96 120 100 120 108 C 120 116 112 122 100 132 Z" fill="#FF5A6E" stroke-width="5"/>
+      </g>`
+  };
+
+  /* ---------- 글자 크기 자동 맞춤: 지정 폭을 넘지 않는 가장 큰 크기 ---------- */
+  function fit(elm, maxW, maxSize, minSize, measureEl) {
+    const m = measureEl || elm;
+    let size = maxSize;
+    elm.style.fontSize = size + "px";
+    while (size > minSize && m.getBoundingClientRect().width > maxW) {
+      size -= 2;
+      elm.style.fontSize = size + "px";
+    }
+    return size;
+  }
+
+  function setupThumbnail(data) {
+    data = data || {};
+    const txt = k => String(data[k] == null ? "" : data[k]).trim();
+    const W = 788;   // 좌측 65% 영역 폭
+    const warnings = [];
+
+    // 1행
+    const r1 = $("r1").firstElementChild;
+    r1.textContent = txt("top_highlight");
+    r1.style.display = r1.textContent ? "inline-block" : "none";
+    const s1 = fit(r1, W, 74, 40);
+    // 2·3행 (초대형, 둘이 같은 크기로 맞춰 줄 정렬이 반듯하게)
+    $("r2").textContent = txt("line2_white");
+    $("r3").textContent = txt("line3_white");
+    const span = e => { const s = document.createElement("span"); s.textContent = e.textContent; e.textContent = ""; e.appendChild(s); return s; };
+    const m2 = span($("r2")), m3 = span($("r3"));
+    let s23 = 132;
+    for (; s23 > 56; s23 -= 2) {
+      $("r2").style.fontSize = $("r3").style.fontSize = s23 + "px";
+      if (m2.getBoundingClientRect().width <= W && m3.getBoundingClientRect().width <= W) break;
+    }
+    // 4행: 배지 + 빨간 키워드
+    const badge = $("badge");
+    badge.textContent = txt("bottom_badge");
+    badge.style.display = badge.textContent ? "block" : "none";
+    badge.style.fontSize = "40px";
+    const red = txt("bottom_red");
+    const redBox = $("red");
+    redBox.querySelector(".stroke").textContent = red;
+    redBox.querySelector(".fill").textContent = red;
+    const gap = badge.textContent ? 18 : 0;
+    const redMax = () => W - (badge.textContent ? badge.getBoundingClientRect().width + gap : 0);
+    let s4 = 128;
+    for (; s4 > 48; s4 -= 2) {
+      redBox.style.fontSize = s4 + "px";
+      badge.style.fontSize = Math.max(34, Math.round(s4 * 0.4)) + "px";   // 배지는 빨간 키워드 크기에 비례
+      if (redBox.getBoundingClientRect().width <= redMax()) break;
+    }
+    if (s4 <= 48) { // 배지가 너무 길면 배지도 줄임
+      for (let b = 32; b >= 26 && redBox.getBoundingClientRect().width > redMax(); b -= 2) badge.style.fontSize = b + "px";
+    }
+
+    // 세로 공간 넘침 방지
+    const copy = $("copy");
+    const totalH = () => [...copy.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + 6 * 3;
+    let guard = 0;
+    while (totalH() > 680 && guard++ < 30) {
+      s23 -= 2; $("r2").style.fontSize = $("r3").style.fontSize = s23 + "px";
+      s4 -= 2; redBox.style.fontSize = s4 + "px";
+    }
+
+    // 아이콘
+    let icon = txt("icon_type") || "teacup";
+    if (!ICON_SVG[icon]) { warnings.push(`icon_type '${icon}' 없음 → teacup`); icon = "teacup"; }
+    $("icon").innerHTML = ICON_SVG[icon];
+
+    // 부엉이 (영상과 같은 리그, 카피 쪽(왼쪽)을 바라보도록 좌우 반전)
+    let pose = txt("owl_pose") || "empathy";
+    if (!window.OwlRig.POSES.includes(pose)) { warnings.push(`owl_pose '${pose}' 없음 → empathy`); pose = "empathy"; }
+    const owl = $("owl");
+    owl.setAttribute("class", data.owl_flip === false ? "" : "flip");
+    const rig = window.OwlRig.buildOwl(owl, pose);
+    window.OwlRig.updateOwl(rig, 1.0, Number(data.owl_mouth) || 0);   // t=1.0: 깜빡임 없는 눈 뜬 상태
+
+    const overflow = [...copy.querySelectorAll(".row")].some(r => r.getBoundingClientRect().right > 44 + W + 2);
+    return { ok: true, sizes: { r1: s1, r23: s23, r4: s4 }, overflow, warnings };
+  }
+
+  window.setupThumbnail = setupThumbnail;
+
+  // 브라우저 미리보기: ?scenes=../episodes/ep01/scenes.json
+  const q = new URLSearchParams(location.search);
+  if (q.get("scenes")) {
+    fetch(q.get("scenes")).then(r => r.json()).then(d => document.fonts.ready.then(() => setupThumbnail(d.thumbnail || {})));
+  }
+})();
+</script>
+</body>
+</html>

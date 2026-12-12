@@ -1,7 +1,7 @@
 name: Render Episode Video
 
 # episodes/<에피소드>/scenes.json 을 push 하면 자동으로 1080p MP4 를 렌더링해서
-# Actions 실행 화면 하단 "Artifacts" 에서 final_video.mp4 를 내려받을 수 있게 합니다.
+# Actions 실행 화면 하단 "Artifacts" 에서 final_video.mp4 + thumbnail.png 를 한 번에 내려받을 수 있게 합니다.
 # 수동 실행: Actions → Render Episode Video → Run workflow → 에피소드 폴더(예: episodes/ep01) 입력
 
 on:
@@ -110,7 +110,8 @@ jobs:
       - name: Install FFmpeg + Korean fonts
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-nanum fonts-noto-cjk fontconfig
+          # fonts-noto-cjk-extra: 썸네일용 Noto Sans CJK KR Black(가장 굵은 고딕)
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-nanum fonts-noto-cjk fonts-noto-cjk-extra fontconfig
           sudo fc-cache -f
           ffmpeg -version | head -n 1
           fc-list | grep -E "Noto Sans CJK KR|NanumGothic" | head -n 5
@@ -147,11 +148,14 @@ jobs:
           python scripts/build_video.py "$SCENES_PATH" --workers 3 "${extra[@]}"
           ls -lh "build/${{ matrix.episode.name }}/"
 
-      - name: Upload final_video.mp4
+      # 영상 + 썸네일을 한 묶음(zip 하나)으로 다운로드
+      - name: Upload final_video.mp4 + thumbnail.png
         uses: actions/upload-artifact@v4
         with:
           name: final_video-${{ matrix.episode.name }}
-          path: build/${{ matrix.episode.name }}/final_video.mp4
+          path: |
+            build/${{ matrix.episode.name }}/final_video.mp4
+            build/${{ matrix.episode.name }}/thumbnail.png
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
