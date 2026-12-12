@@ -87,8 +87,8 @@
     bottom: -12px;
     width: 720px; height: 812px;
   }
-  #charWrap.left  { left: 6px; }
-  #charWrap.right { right: 6px; }
+  #charWrap.left  { left: -24px; }
+  #charWrap.right { right: -24px; }
   .owl {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
@@ -865,26 +865,26 @@
     hand: "#9C6A42", button: "#8A5B38", bulb: "#FFD45A", bulbGlow: "#FFE89A"
   };
   const OWL_LW = 6;
-  const SL = [150, 500], SR = [450, 500];   // 어깨
-  const REST_L = [SL, [96, 640], [104, 812]];
-  const REST_R = [SR, [504, 640], [496, 812]];
+  const SL = [154, 508], SR = [446, 508];   // 어깨 (가디건 몸통 안쪽에서 시작해 자연스럽게 이어짐)
+  const REST_L = [SL, [98, 650], [112, 822]];
+  const REST_R = [SR, [502, 650], [488, 822]];
 
-  // 포즈 정의: 오른쪽(카드 쪽) 팔/왼팔, 손 모양·각도, 고개 기울기, 눈썹(inner/outer 오프셋), 시선, 기본 눈꺼풀
+  // 포즈 정의: 오른쪽(카드 쪽) 팔/왼팔 [어깨, 팔꿈치 쪽 곡선 기준점, 손목], 손 모양·각도, 고개 기울기, 눈썹, 시선, 기본 눈꺼풀
   const OWL_POSES = {
     default:   { R: { pts: REST_R }, L: { pts: REST_L }, tilt: 0,  brow: [0, 0, 0, 0],      gaze: [0, 0],  lid: 0 },
-    explain:   { R: { pts: [SR, [540, 612], [598, 548]], hand: "open", ang: 62 }, L: { pts: REST_L },
+    explain:   { R: { pts: [SR, [540, 664], [572, 596]], hand: "open", ang: 52 }, L: { pts: REST_L },
                  tilt: 3,  brow: [-5, -3, -5, -3],  gaze: [8, 0],  lid: 0 },
-    point_one: { R: { pts: [SR, [562, 566], [548, 420]], hand: "point", ang: -6 }, L: { pts: REST_L },
+    point_one: { R: { pts: [SR, [584, 612], [556, 440]], hand: "point", ang: -6 }, L: { pts: REST_L },
                  tilt: -2, brow: [-7, -2, -7, -2],  gaze: [5, -5], lid: 0 },
-    think:     { R: { pts: [SR, [430, 650], [340, 528]], hand: "fist", ang: -32 }, L: { pts: REST_L },
+    think:     { R: { pts: [SR, [470, 720], [356, 552]], hand: "fist", ang: -24 }, L: { pts: REST_L },
                  tilt: -6, brow: [2, 2, -12, -8],   gaze: [7, -10], lid: 0.12 },
-    empathy:   { R: { pts: [SR, [455, 660], [352, 612]], hand: "open", ang: -72 }, L: { pts: REST_L },
+    empathy:   { R: { pts: [SR, [486, 720], [372, 640]], hand: "open", ang: -64 }, L: { pts: REST_L },
                  tilt: -7, brow: [-13, 6, -13, 6],  gaze: [0, 4],  lid: 0.28 },
-    warning:   { R: { pts: [SR, [572, 606], [584, 448]], hand: "open", ang: 2 }, L: { pts: REST_L },
+    warning:   { R: { pts: [SR, [600, 660], [590, 474]], hand: "open", ang: 4 }, L: { pts: REST_L },
                  tilt: 0,  brow: [12, -6, 12, -6],  gaze: [0, 0],  lid: 0.16 },
-    idea:      { R: { pts: [SR, [574, 506], [560, 340]], hand: "point", ang: 0 }, L: { pts: REST_L },
+    idea:      { R: { pts: [SR, [604, 560], [568, 372]], hand: "point", ang: 2 }, L: { pts: REST_L },
                  tilt: -3, brow: [-12, -12, -12, -12], gaze: [3, -8], lid: 0, bulb: true },
-    greet:     { R: { pts: [SR, [584, 566], [590, 418]], hand: "open", ang: 8, wave: true }, L: { pts: REST_L },
+    greet:     { R: { pts: [SR, [610, 620], [598, 452]], hand: "open", ang: 10, wave: true }, L: { pts: REST_L },
                  tilt: 2,  brow: [-8, -6, -8, -6],  gaze: [0, 0],  lid: 0 }
   };
 
@@ -892,58 +892,83 @@
     return el("path", Object.assign({ d, fill: fill || "none", stroke: stroke || "none", "stroke-width": sw || 0,
       "stroke-linejoin": "round", "stroke-linecap": "round" }, extra || {}), parent);
   }
-  function capsule(parent, x, y, w, len, rot, fill) {
-    // (x,y) 에서 위(-y)로 len 만큼 뻗은 둥근 막대, rot 도 회전
-    return el("rect", { x: x - w / 2, y: y - len, width: w, height: len + w / 2, rx: w / 2, ry: w / 2,
-      fill, stroke: OWL_C.line, "stroke-width": 5, transform: `rotate(${rot} ${x} ${y})` }, parent);
-  }
+
+  // 둥근 날개 손 (손목 = 원점, 손끝 = -y 방향). 엄지는 +x 쪽
   function owlHand(parent, type) {
     const g = el("g", {}, parent);
-    const C = OWL_C;
-    if (type === "open") {
-      [-27, -9, 9, 27].forEach((a, i) => capsule(g, 0, -22, 17, [52, 60, 60, 52][i], a, C.hand));
-      capsule(g, -14, -12, 16, 32, -70, C.hand);
-      el("circle", { cx: 0, cy: -22, r: 24, fill: C.hand, stroke: C.line, "stroke-width": 5 }, g);
-      owlPath(g, "M -10 -16 Q 0 -8 10 -16", "none", "#7E5233", 3);
-    } else if (type === "point") {
-      capsule(g, 4, -40, 17, 48, 0, C.hand);
-      capsule(g, -18, -18, 16, 24, -70, C.hand);
-      el("circle", { cx: 0, cy: -24, r: 27, fill: C.hand, stroke: C.line, "stroke-width": 5 }, g);
-      owlPath(g, "M -16 -34 Q -6 -28 4 -34 M -14 -22 Q -4 -16 6 -22", "none", "#7E5233", 3);
+    const C = OWL_C, lw = 5;
+    const grain = "#7A4E30";
+    if (type === "point") {
+      // 말아 쥔 손 + 통통하고 둥근 검지 하나
+      owlPath(g, "M -26 -2 C -34 -20 -32 -46 -16 -54 C -10 -57 -5 -56 -2 -53 " +
+                 "C -5 -74 -4 -96 8 -99 C 20 -101 22 -78 18 -54 " +
+                 "C 28 -52 34 -40 32 -28 C 42 -30 50 -20 44 -10 C 38 0 20 10 4 10 C -10 10 -22 6 -26 -2 Z",
+        C.hand, C.line, lw);
+      owlPath(g, "M -20 -40 C -12 -36 -6 -37 -2 -42 M -22 -26 C -14 -21 -6 -22 0 -27 M 8 -72 C 10 -66 10 -62 8 -58",
+        "none", grain, 3);
+    } else if (type === "fist") {
+      owlPath(g, "M -26 -2 C -34 -24 -28 -58 0 -60 C 28 -62 36 -30 30 -14 C 40 -18 48 -8 42 0 " +
+                 "C 34 10 14 12 0 12 C -14 12 -22 6 -26 -2 Z", C.hand, C.line, lw);
+      owlPath(g, "M -12 -56 C -8 -48 -8 -42 -12 -36 M 4 -58 C 8 -50 8 -44 4 -38 M 18 -52 C 21 -46 21 -42 18 -37",
+        "none", grain, 3);
     } else {
-      [-15, 0, 15].forEach(x => el("circle", { cx: x, cy: -44, r: 11, fill: C.hand, stroke: C.line, "stroke-width": 5 }, g));
-      el("circle", { cx: 0, cy: -26, r: 27, fill: C.hand, stroke: C.line, "stroke-width": 5 }, g);
-      owlPath(g, "M -14 -36 Q 0 -30 14 -36", "none", "#7E5233", 3);
+      // 펼친 손: 하나로 둥글게 이어진 손바닥 실루엣 + 부드러운 엄지
+      owlPath(g, "M -24 -2 C -34 -22 -36 -56 -26 -74 C -18 -90 14 -92 24 -76 " +
+                 "C 30 -64 30 -40 27 -26 C 36 -34 48 -38 54 -30 C 60 -22 50 -6 36 4 " +
+                 "C 22 12 -16 12 -24 -2 Z", C.hand, C.line, lw);
+      owlPath(g, "M -12 -80 C -13 -72 -13 -66 -11 -60 M 2 -84 C 1 -76 1 -70 3 -63 M 15 -79 C 14 -72 14 -67 16 -61",
+        "none", grain, 3);
     }
     return g;
   }
+
   function owlArm(parent, spec) {
     const C = OWL_C;
-    const pts = spec.pts;
-    const d = pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+    const [S, E, Wr] = spec.pts;
+    // 어깨 → 손목을 잇는 부드러운 곡선 (E 를 조절점으로 하는 2차 곡선을 3차 베지어로)
+    const P1 = [S[0] + (E[0] - S[0]) * 2 / 3, S[1] + (E[1] - S[1]) * 2 / 3];
+    const P2 = [Wr[0] + (E[0] - Wr[0]) * 2 / 3, Wr[1] + (E[1] - Wr[1]) * 2 / 3];
+    const bez = (t) => {
+      const u = 1 - t;
+      return [u * u * u * S[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * Wr[0],
+              u * u * u * S[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * Wr[1]];
+    };
+    // 손목 쪽 진행 방향
+    const pre = bez(0.97);
+    let ex = Wr[0] - pre[0], ey = Wr[1] - pre[1];
+    const el_ = Math.hypot(ex, ey) || 1;
+    const dirEnd = [ex / el_, ey / el_];
     const g = el("g", {}, parent);
-    owlPath(g, d, "none", C.line, 64);
-    owlPath(g, d, "none", C.cardigan, 52);
-    // 소매 니트 결
-    const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
-    // 팔꿈치 주름
-    owlPath(g, `M ${pts[1][0] - 12} ${pts[1][1] - 4} Q ${pts[1][0]} ${pts[1][1] + 6} ${pts[1][0] + 12} ${pts[1][1] - 4}`, "none", C.cardiganDark, 4);
-    // 소매 끝 시보리
-    const cx0 = b[0] - ux * 26, cy0 = b[1] - uy * 26;
-    owlPath(g, `M ${cx0} ${cy0} L ${b[0] - ux * 2} ${b[1] - uy * 2}`, "none", C.line, 62, { "stroke-linecap": "butt" });
-    owlPath(g, `M ${cx0 + ux * 1} ${cy0 + uy * 1} L ${b[0] - ux * 3} ${b[1] - uy * 3}`, "none", C.cardiganDark, 50, { "stroke-linecap": "butt" });
-    for (let k = -2; k <= 2; k++) {
-      const px = -uy, py = ux;
-      owlPath(g, `M ${cx0 + px * k * 9} ${cy0 + py * k * 9} L ${b[0] - ux * 4 + px * k * 9} ${b[1] - uy * 4 + py * k * 9}`, "none", "#B8935F", 2);
-    }
+    // 소매: 어깨→손목 3차 베지어 곡선(C)을 두껍게 — 진한 갈색 윤곽 위에 가디건 색을 덧그려 통통한 소매
+    const dC = `M ${S[0]} ${S[1]} C ${P1[0].toFixed(1)} ${P1[1].toFixed(1)} ${P2[0].toFixed(1)} ${P2[1].toFixed(1)} ${Wr[0]} ${Wr[1]}`;
+    owlPath(g, dC, "none", C.line, 64 + OWL_LW * 2);
+    owlPath(g, dC, "none", C.cardigan, 64);
+    // 어깨 쪽은 몸통과 하나로 이어지도록 윤곽 없이 덮기
+    const s1 = bez(0.08);
+    el("circle", { cx: S[0], cy: S[1], r: 36, fill: C.cardigan }, g);
+    el("circle", { cx: s1[0], cy: s1[1], r: 32, fill: C.cardigan }, g);
+    // 소매 안쪽 부드러운 니트 결 한 줄
+    const q0 = bez(0.3), q1 = bez(0.55), q2 = bez(0.8);
+    owlPath(g, `M ${q0[0].toFixed(1)} ${q0[1].toFixed(1)} Q ${q1[0].toFixed(1)} ${q1[1].toFixed(1)} ${q2[0].toFixed(1)} ${q2[1].toFixed(1)}`,
+      "none", C.cardiganDark, 3, { opacity: 0.55 });
+
+    // 둥근 니트 시보리(커프스): 소매 끝을 포근하게 감싸는 둥근 밴드
+    const [ux, uy] = dirEnd;
+    const ang = Math.atan2(uy, ux) * 180 / Math.PI;
+    const cuffC = [Wr[0] - ux * 6, Wr[1] - uy * 6];
+    const cuff = el("g", { transform: `translate(${cuffC[0].toFixed(1)} ${cuffC[1].toFixed(1)}) rotate(${(ang - 90).toFixed(2)})` }, g);
+    el("rect", { x: -34, y: -14, width: 68, height: 30, rx: 15, ry: 15, fill: C.cardiganDark, stroke: C.line, "stroke-width": 5 }, cuff);
+    [-20, -10, 0, 10, 20].forEach(x => owlPath(cuff, `M ${x} -8 C ${x + 1} -1 ${x + 1} 5 ${x} 10`, "none", "#B8935F", 2.5));
+
     let hand = null;
     if (spec.hand) {
-      const ang = spec.ang != null ? spec.ang : Math.atan2(uy, ux) * 180 / Math.PI + 90;
-      hand = el("g", { transform: `translate(${b[0] + ux * 4} ${b[1] + uy * 4}) rotate(${ang})` }, g);
-      owlHand(el("g", { transform: "scale(1.55)" }, hand), spec.hand);
-      hand.__base = { x: b[0] + ux * 4, y: b[1] + uy * 4, ang };
+      const hx = Wr[0] + ux * 12, hy = Wr[1] + uy * 12;
+      const a = spec.ang != null ? spec.ang : ang + 90;
+      hand = el("g", { transform: `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${a})` }, g);
+      owlHand(el("g", { transform: "scale(1.22)" }, hand), spec.hand);
+      hand.__base = { x: hx, y: hy, ang: a };
+      // 커프스가 손목 위에 오도록 다시 맨 앞으로
+      g.appendChild(cuff);
     }
     return { g, hand, wave: !!spec.wave };
   }
