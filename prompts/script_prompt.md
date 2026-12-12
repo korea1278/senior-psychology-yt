@@ -84,6 +84,15 @@
 5. scenes.json 스키마 (렌더러가 읽는 형식 — 필드명·값을 정확히 지킬 것)
 ────────────────────────────────────────
 {
+  "thumbnail": {                               // 반드시 맨 위에 둔다 → thumbnail.png 자동 생성 (아래 5-1 규칙)
+    "top_highlight": "자식에게 서운한 진짜 이유?", // 1행: 노란 박스 + 검정 글씨
+    "line2_white": "60~70대 부모가 놓친",        // 2행: 초대형 흰 글씨
+    "line3_white": "결정적 대화 습관",            // 3행: 초대형 흰 글씨
+    "bottom_badge": "하버드·예일대",              // 4행 왼쪽: 노란 둥근 배지
+    "bottom_red": "'단 한 마디'",                // 4행 오른쪽: 흰 외곽선 초대형 빨간 글씨
+    "icon_type": "teacup",                     // teacup | hourglass | heart | brain | clock | letter
+    "owl_pose": "empathy"                      // 아래 character_pose 8종 중 하나
+  },
   "episode": "ep01",
   "title": "영상 제목",
   "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 0.95 },
@@ -104,6 +113,31 @@
     }
   ]
 }
+
+────────────────────────────────────────
+5-1. 썸네일("thumbnail" 객체) 카피 규칙 — scenes.json 최상단에 반드시 포함
+────────────────────────────────────────
+  화면 구성(1280x720, 템플릿 templates/thumbnail.html): 순수 검정 배경, 왼쪽 65% 에 4단 대형 타이포,
+  오른쪽 위 크림색 원 안에 아이콘, 오른쪽 아래 부엉이 상담가. 글자 크기는 줄 길이에 맞춰 자동으로 줄어든다.
+
+  T1. 7개 필드(top_highlight, line2_white, line3_white, bottom_badge, bottom_red, icon_type, owl_pose)를 모두 채운다.
+  T2. 각 줄은 6~10자 이내의 강렬한 후킹 카피. 모바일 작은 화면에서도 한눈에 읽혀야 한다. 짧을수록 글자가 커진다.
+  T3. 특수기호: 장식용 기호(★ ◆ ▶ ♥ ! !! … 【】 등)는 절대 금지.
+      가독성을 높이는 4가지만 쓴다 → 작은따옴표(' '), 물음표(?), 가운뎃점(·), 물결(~).
+      한 썸네일 전체에서 총 2~3개 이내(작은따옴표 한 쌍은 1개로 센다).
+  T4. 1행(top_highlight) 또는 2행(line2_white)에는 연령 범위(60~70대)나 질문형(~한 진짜 이유?)을 넣어 "내 이야기"로 느끼게 한다.
+  T5. 4행 배지(bottom_badge)는 가운뎃점으로 출처를 묶는다(예: 하버드·예일대).
+      배지에 적는 기관은 반드시 이번 영상 narration 에 실제로 인용된 기관이어야 한다(V2 와 같은 원칙, 렌더러가 자동 검사).
+  T6. 4행 빨간 핵심 키워드(bottom_red)는 작은따옴표로 감싼다(예: '단 한 마디', '이 습관').
+  T7. 썸네일에 재생 시간 숫자(예: 14:32)는 절대 넣지 않는다. 유튜브가 오른쪽 아래에 직접 표시한다.
+  T8. icon_type 은 주제에 맞게 고른다: teacup(대화·관계), hourglass(노화·시간), heart(사랑·서운함),
+      brain(뇌·기억·심리), clock(습관·루틴), letter(편지·연락·자식 소식).
+      owl_pose 는 보통 empathy(공감)·think(질문)·point_one(핵심 하나)·warning(주의) 중에서 고른다.
+
+  좋은 예: { "top_highlight": "60~70대 필수", "line2_white": "자식이 떠나는", "line3_white": "진짜 이유?",
+            "bottom_badge": "하버드·코넬대", "bottom_red": "'이 습관'", "icon_type": "heart", "owl_pose": "empathy" }
+            → 기호: ~ ? · ' ' (하버드·코넬대가 narration 에 나올 때만)
+  나쁜 예: "★자식이 떠나는 이유!!★" (장식 기호), "14분 순삭" (재생 시간), "서울대 연구"(narration 에 없는 기관)
 
 [bg_color 팔레트 — 구간이 바뀔 때만 색을 바꾼다]
   hook: peach / authority: sky / law1: mint / law2: lavender / law3: butter / summary: sage / cta: rose
@@ -163,7 +197,7 @@
 ────────────────────────────────────────
 7. 출력 형식 (아래 순서 그대로, 다른 말 없이)
 ────────────────────────────────────────
-[A] 제목 후보 5개 (25자 이내) + 썸네일 문구 3개 (12자 이내)
+[A] 제목 후보 5개 (25자 이내) + 썸네일 카피 후보 2세트 (5-1 규칙, 고른 1세트를 [C] 의 "thumbnail" 에 넣는다)
 
 [B] 대본 전문
    - 씬 번호와 구간을 표시: "#1 (hook) 문장..." 형식.
@@ -172,7 +206,7 @@
 
 [C] scenes.json
    - ```json 코드블록 하나에 완전한 JSON 만 넣는다. 주석(//) 금지, 끝 쉼표 금지, 큰따옴표만 사용.
-   - 위 5번 스키마의 필드명과 값만 사용한다.
+   - 위 5번 스키마의 필드명과 값만 사용한다. 맨 위에 "thumbnail" 객체를 반드시 넣는다.
 
 [D] 검증표
    | 씬 | narration 글자 수 | 배지 | 차트 수치 | V1 | V2 | V3 | V4 |
@@ -202,6 +236,10 @@ AI 가 한 번에 다 출력하지 못하면 이어서 아래처럼 요청하세
 python3 -m http.server 8000
 # 브라우저에서 특정 씬 미리보기 (i 는 0부터)
 http://localhost:8000/templates/scene.html?scenes=../episodes/ep01/scenes.json&i=0
+
+# 썸네일 미리보기 (브라우저) / 썸네일만 PNG 로 만들기
+http://localhost:8000/templates/thumbnail.html?scenes=../episodes/ep01/scenes.json
+python3 scripts/build_video.py episodes/ep01 --thumbnail-only
 
 # ElevenLabs 호출 없이 앞 3개 씬만 무음 테스트 렌더링
 python3 scripts/build_video.py episodes/ep01/scenes.json --no-tts --only 1-3

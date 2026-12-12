@@ -14,11 +14,13 @@ scenes.json → 1080p/30fps MP4 자동 렌더링 파이프라인
      프레임을 캡처 → FFmpeg 로 씬별 클립(mp4) 생성 (여러 씬 병렬 렌더링)
   5) 씬 클립 이어붙이기 + 나레이션 트랙 + 배경음악(볼륨 0.08, 무한 루프) 믹싱 → final_video.mp4
   6) 덤: subtitles.srt (자막), chapters.txt (유튜브 챕터), timeline.json
+  +) 썸네일: scenes.json 최상단 "thumbnail" 객체 → templates/thumbnail.html (1280x720) → thumbnail.png
 
 사용 예:
   python scripts/build_video.py episodes/ep01/scenes.json
   python scripts/build_video.py episodes/ep01               # 폴더를 줘도 됨
   python scripts/build_video.py episodes/ep01/scenes.json --no-tts --only 1-3   # API 호출 없이 무음 테스트
+  python scripts/build_video.py episodes/ep01 --thumbnail-only                  # 썸네일만 빠르게
 
 환경 변수:
   ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID   (없으면 --no-tts 와 같이 무음으로 진행)
@@ -50,6 +52,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "templates" / "scene.html"
+OWL_RIG = ROOT / "templates" / "owl_rig.js"
+THUMB_TEMPLATE = ROOT / "templates" / "thumbnail.html"
 DEFAULT_BGM = ROOT / "assets" / "bgm" / "calm_bg.mp3"
 
 POSES = ["default", "explain", "point_one", "think", "empathy", "warning", "idea", "greet"]
@@ -61,6 +65,12 @@ VISUAL_ALIASES = {
     "summary": "summary_card", "key_summary": "summary_card", "headline": "summary_card", "title_card": "summary_card",
     "steps": "step_flow", "flow": "step_flow", "step_arrow": "step_flow", "process": "step_flow",
 }
+
+# 썸네일 ("thumbnail" 객체, scenes.json 최상단)
+THUMB_FIELDS = ["top_highlight", "line2_white", "line3_white", "bottom_badge", "bottom_red", "icon_type", "owl_pose"]
+THUMB_TEXT_FIELDS = THUMB_FIELDS[:5]
+THUMB_ICONS = ["teacup", "hourglass", "heart", "brain", "clock", "letter"]
+THUMB_ALLOWED_MARKS = set("'‘’?·~")   # 가독성용 기호 4종만 허용 (작은따옴표, 물음표, 가운뎃점, 물결)
 
 SAMPLE_RATE = 44100
 ELEVEN_MODEL = "eleven_multilingual_v2"
@@ -686,6 +696,7 @@ def clip_signature(payload: dict, frames: int, fps: int, fmt: str, quality: int,
     h = hashlib.sha256()
     h.update(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode())
     h.update(TEMPLATE.read_bytes())
+    h.update(OWL_RIG.read_bytes())
     h.update(f"{frames}|{fps}|{fmt}|{quality}|{crf}".encode())
     return h.hexdigest()
 
@@ -848,7 +859,102 @@ def parse_only(spec: str | None, n: int) -> list[int]:
     return sorted(i for i in picked if 0 <= i < n)
 
 
-def build_episode(scenes_path: Path, args) -> Path:
+# ---------------------------------------------------------------------------
+# 썸네일 (templates/thumbnail.html → thumbnail.png, 1280x720)
+# ---------------------------------------------------------------------------
+def check_thumbnail(thumb: dict, scenes: list[dict]) -> list[str]:
+    """썸네일 카피 규칙 검사. 렌더링은 막지 않고 경고만 냅니다."""
+    issues: list[str] = []
+    for k in THUMB_FIELDS:
+        if not str(thumb.get(k, "")).strip():
+            issues.append(f"thumbnail.{k} 가 비어 있습니다.")
+    icon = str(thumb.get("icon_type", "")).strip()
+    if icon and icon not in THUMB_ICONS:
+        issues.append(f"thumbnail.icon_type '{icon}' 는 없는 아이콘 → teacup (가능: {', '.join(THUMB_ICONS)})")
+    pose = str(thumb.get("owl_pose", "")).strip()
+    if pose and pose not in POSES:
+        issues.append(f"thumbnail.owl_pose '{pose}' 는 없는 포즈 → empathy (가능: {', '.join(POSES)})")
+
+    marks = 0
+    for k in THUMB_TEXT_FIELDS:
+        text = str(thumb.get(k, ""))
+        bad = sorted({ch for ch in text if not (ch.isalnum() or ch.isspace() or ch in THUMB_ALLOWED_MARKS)})
+        if bad:
+            issues.append(f"thumbnail.{k}: 허용되지 않는 기호 {' '.join(bad)} (쓸 수 있는 기호는 ' ? · ~ 뿐)")
+        if re.search(r"\d{1,2}\s*:\s*\d{2}", text):
+            issues.append(f"thumbnail.{k}: 재생 시간처럼 보이는 숫자('{text}')는 넣지 않습니다.")
+        quotes = sum(text.count(q) for q in "'‘’")
+        marks += (quotes + 1) // 2 + sum(text.count(c) for c in "?·~")   # 따옴표 한 쌍 = 1개
+    if marks > 3:
+        issues.append(f"thumbnail: 기호가 {marks}개입니다 (규칙: 한 썸네일당 2~3개, 따옴표 한 쌍은 1개로 셈)")
+
+    # 배지에 적은 기관(예: 하버드·예일대)이 실제 나레이션에 나오는지 확인
+    narr = compact(" ".join(str(s.get("narration", "")) for s in scenes))
+    for part in re.split(r"[·,/]", str(thumb.get("bottom_badge", ""))):
+        name = compact(part)
+        name = re.sub(r"(대학교|대학|대)$", "", name) if len(name) > 2 else name
+        if name and name not in narr:
+            issues.append(f"thumbnail.bottom_badge: '{part.strip()}' 가 나레이션에 나오지 않습니다 (영상 내용과 다른 출처 표기)")
+    return issues
+
+
+async def _render_thumbnail(thumb: dict, work: Path, out: Path) -> dict:
+    from playwright.async_api import async_playwright
+
+    srv, base = start_server(work)
+    try:
+        async with async_playwright() as pw:
+            kw: dict[str, Any] = {"args": ["--force-color-profile=srgb", "--font-render-hinting=none", "--no-sandbox"]}
+            if os.environ.get("CHROMIUM_PATH"):
+                kw["executable_path"] = os.environ["CHROMIUM_PATH"]
+            browser = await pw.chromium.launch(**kw)
+            page = await browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+            errors: list[str] = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            await page.goto(f"{base}/templates/thumbnail.html", wait_until="load")
+            await page.evaluate("document.fonts.ready.then(() => true)")
+            info = await page.evaluate("d => window.setupThumbnail(d)", thumb)
+            await page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            await page.locator("#thumb").screenshot(path=str(out), type="png")
+            await browser.close()
+            if errors:
+                info = dict(info or {}, errors=errors)
+            return info or {}
+    finally:
+        srv.shutdown()
+
+
+def build_thumbnail(doc: dict, scenes: list[dict], work: Path, required: bool = False) -> Path | None:
+    thumb = doc.get("thumbnail")
+    if not isinstance(thumb, dict) or not thumb:
+        msg = "scenes.json 최상단에 \"thumbnail\" 객체가 없어 썸네일을 건너뜁니다."
+        if required:
+            fail(msg)
+        warn(msg)
+        return None
+    for msg in check_thumbnail(thumb, scenes):
+        warn(f"[썸네일 검사] {msg}")
+    if not THUMB_TEMPLATE.exists():
+        fail(f"썸네일 템플릿이 없습니다: {THUMB_TEMPLATE}")
+    out = work / "thumbnail.png"
+    try:
+        info = asyncio.run(_render_thumbnail(thumb, work, out))
+    except Exception as e:  # 썸네일 실패가 영상 렌더링까지 막지 않도록
+        if required:
+            raise
+        warn(f"썸네일 렌더링 실패: {e}")
+        return None
+    for w in info.get("warnings", []):
+        warn(f"[썸네일] {w}")
+    for e in info.get("errors", []):
+        warn(f"[썸네일 pageerror] {e}")
+    if info.get("overflow"):
+        warn("[썸네일] 카피가 좌측 65% 영역을 넘칩니다. 줄을 더 짧게 써 주세요.")
+    log(f"썸네일 완료: {out} (글자 크기 {info.get('sizes')})")
+    return out
+
+
+def build_episode(scenes_path: Path, args) -> Path | None:
     t_start = time.time()
     doc, scenes = load_scenes(scenes_path)
     ep_name = scenes_path.parent.name
@@ -868,6 +974,11 @@ def build_episode(scenes_path: Path, args) -> Path:
         fail(f"나레이션 ↔ 화면 불일치 {len(issues)}건 (--strict)")
     if not issues:
         log("일치 검사 통과: 배지·차트 수치가 모두 나레이션에 있습니다.")
+
+    # 1-2) 썸네일 (TTS 없이 바로 만들 수 있으므로 먼저)
+    thumb_path = build_thumbnail(doc, scenes, work, required=args.thumbnail_only)
+    if args.thumbnail_only:
+        return thumb_path
 
     # 이전/다음 나레이션(TTS 문맥용)을 원본 순서 기준으로 기록
     for i, s in enumerate(scenes):
@@ -932,6 +1043,7 @@ def build_episode(scenes_path: Path, args) -> Path:
     if IN_GHA and os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fsum:
             fsum.write(f"### 🎬 {ep_name}\n\n- 씬 {len(jobs)}개, 길이 {int(real // 60)}분 {real % 60:.1f}초\n"
+                       f"- 썸네일: {'thumbnail.png 생성' if thumb_path else '없음'}\n"
                        f"- 일치 검사 경고 {len(issues)}건\n- TTS: {'무음(테스트)' if args.no_tts or not os.environ.get('ELEVENLABS_API_KEY') else 'ElevenLabs'}\n\n")
             if chapters:
                 fsum.write("```\n" + chapters + "\n```\n\n")
@@ -977,9 +1089,10 @@ def main() -> None:
     ap.add_argument("--bgm", default=str(DEFAULT_BGM))
     ap.add_argument("--bgm-volume", type=float, default=0.08)
     ap.add_argument("--tts-cache", default=str(ROOT / ".tts_cache"))
+    ap.add_argument("--thumbnail-only", action="store_true", help="영상 없이 thumbnail.png 만 빠르게 생성 (TTS 호출 없음)")
     args = ap.parse_args()
 
-    for tool in ("ffmpeg", "ffprobe"):
+    for tool in ([] if args.thumbnail_only else ["ffmpeg", "ffprobe"]):
         if not shutil.which(tool):
             fail(f"{tool} 가 설치되어 있지 않습니다.")
     if not TEMPLATE.exists():
@@ -987,7 +1100,7 @@ def main() -> None:
 
     outputs = [build_episode(resolve_scenes_path(p), args) for p in args.scenes]
     gh_out = os.environ.get("GITHUB_OUTPUT")
-    if gh_out:
+    if gh_out and not args.thumbnail_only:
         with open(gh_out, "a", encoding="utf-8") as f:
             f.write(f"video={outputs[0]}\n")
             f.write(f"work_dir={outputs[0].parent}\n")
