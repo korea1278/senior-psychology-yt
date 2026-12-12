@@ -1,0 +1,1895 @@
+{
+  "thumbnail": {
+    "top_highlight": "은퇴 후 멀어진 진짜 이유",
+    "line2_white": "60대 부부가",
+    "line3_white": "매일 놓치는 말",
+    "bottom_badge": "코넬·버클리대",
+    "bottom_red": "'두 마디'",
+    "icon_type": "teacup",
+    "owl_pose": "think"
+  },
+  "episode": "ep02",
+  "title": "은퇴 후 부부 사이가 더 멀어지는 진짜 이유와 다시 가까워지는 세 가지 대화법",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "section": "hook",
+      "narration": "안녕하세요, 황혼의 대화법입니다. 오늘은 평생을 함께 걸어온 부부, 바로 여러분과 배우자의 이야기입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "황혼의 대화법",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "평생을 함께 걸어온\n부부의 이야기"
+      },
+      "badges": [
+        "황혼의 대화법",
+        "배우자"
+      ]
+    },
+    {
+      "id": 2,
+      "section": "hook",
+      "narration": "지난해 우리나라에서 결혼 30년이 넘은 부부의 이혼이 15,628건으로, 결혼 4년 이하 신혼부부의 14,392건보다 많았습니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "신혼보다 많아진 황혼 이혼",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "건",
+        "source": "국가데이터처 이혼통계",
+        "bars": [
+          {
+            "label": "30년 넘은 부부",
+            "value": 15628,
+            "highlight": true
+          },
+          {
+            "label": "4년 이하 신혼부부",
+            "value": 14392
+          }
+        ]
+      },
+      "badges": [
+        "30년",
+        "15,628건"
+      ]
+    },
+    {
+      "id": 3,
+      "section": "hook",
+      "narration": "이런 역전이 일어난 것은 처음입니다. 오랜 세월을 함께 견딘 부부가, 오히려 더 많이 갈라서고 있는 것이지요.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "처음 일어난 역전",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "오래된 부부가\n신혼보다 더 많이 헤어졌습니다"
+      },
+      "badges": [
+        "처음",
+        "갈라서고"
+      ]
+    },
+    {
+      "id": 4,
+      "section": "hook",
+      "narration": "그리고 많은 부부가 입을 모아 말하는 시기가 있습니다. 바로 남편이나 아내가 일을 그만두고, 하루 종일 함께 있게 된 때입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "언제 멀어질까",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "일을 그만두고\n하루 종일 함께 있게 된 때"
+      },
+      "badges": [
+        "하루 종일"
+      ]
+    },
+    {
+      "id": 5,
+      "section": "hook",
+      "narration": "함께 있는 시간이 늘었는데 왜 더 멀어질까요? 우리 부부는 정이 없어서라고 생각하셨다면, 오늘 이야기는 바로 그런 분들을 위한 것입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "정이 없어서일까요",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "정이 없어서가\n아닙니다"
+      },
+      "badges": [
+        "정이 없어서"
+      ]
+    },
+    {
+      "id": 6,
+      "section": "hook",
+      "narration": "오늘 끝까지 보시면 세 가지를 얻어 가십니다. 멀어지는 진짜 이유, 다툼이 몸에 남기는 흔적, 그리고 다시 가까워지는 말입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "오늘 얻어 갈 세 가지",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "진짜 이유",
+            "desc": "멀어지는 까닭"
+          },
+          {
+            "title": "다툼의 흔적",
+            "desc": "몸에 남는 상처"
+          },
+          {
+            "title": "가까워지는 말",
+            "desc": "오늘 바로 쓰는 말"
+          }
+        ]
+      },
+      "badges": [
+        "세 가지",
+        "가까워지는 말"
+      ]
+    },
+    {
+      "id": 7,
+      "section": "authority",
+      "narration": "먼저 숫자로 확인해 보겠습니다. 결혼 30년이 넘은 부부의 이혼은 1990년 368건이었는데, 2015년 10,431건, 지난해에는 15,628건이 되었습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "30년 넘은 부부의 이혼",
+      "visual_type": "line_chart",
+      "visual_data": {
+        "unit": "건",
+        "source": "국가데이터처 이혼통계",
+        "x_labels": [
+          "1990년",
+          "2015년",
+          "지난해"
+        ],
+        "series": [
+          {
+            "name": "30년 넘은 부부 이혼",
+            "values": [
+              368,
+              10431,
+              15628
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "1990년 368건",
+        "15,628건"
+      ]
+    },
+    {
+      "id": 8,
+      "section": "authority",
+      "narration": "결혼 20년이 넘은 부부의 이혼이 전체에서 차지하는 비율도, 2015년 29.9%에서 지난해 36.6%로 높아졌습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "20년 넘은 부부 이혼 비율",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "국가데이터처 이혼통계",
+        "bars": [
+          {
+            "label": "2015년",
+            "value": 29.9
+          },
+          {
+            "label": "지난해",
+            "value": 36.6,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "2015년 29.9%",
+        "36.6%"
+      ]
+    },
+    {
+      "id": 9,
+      "section": "authority",
+      "narration": "생각도 달라졌습니다. 65세 이상 어르신 중 이혼해서는 안 된다고 답한 분은 2014년 68.9%, 2024년 49.8%, 올해는 46.1%였습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "이혼은 안 된다는 생각",
+      "visual_type": "line_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "국가데이터처 사회조사",
+        "x_labels": [
+          "2014년",
+          "2024년",
+          "올해"
+        ],
+        "series": [
+          {
+            "name": "65세 이상",
+            "values": [
+              68.9,
+              49.8,
+              46.1
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "68.9%",
+        "46.1%"
+      ]
+    },
+    {
+      "id": 10,
+      "section": "authority",
+      "narration": "그렇다면 왜 하필 일을 그만둔 뒤에 부부 사이가 흔들릴까요? 미국 코넬대학교 연구팀이 바로 이 질문을 파고들었습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "think",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "왜 하필 은퇴 뒤일까",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "왜 하필\n일을 그만둔 뒤일까요?"
+      },
+      "badges": [
+        "코넬대학교"
+      ]
+    },
+    {
+      "id": 11,
+      "section": "authority",
+      "narration": "연구팀은 50세에서 74세 사이의 결혼한 남녀 534명을, 1994년부터 1997년까지 조사했습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "코넬대학교 은퇴 부부 연구",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "50세부터 74세"
+          },
+          {
+            "title": "인원",
+            "desc": "결혼한 남녀 534명"
+          },
+          {
+            "title": "기간",
+            "desc": "1994년부터 1997년"
+          }
+        ]
+      },
+      "badges": [
+        "534명"
+      ]
+    },
+    {
+      "id": 12,
+      "section": "authority",
+      "narration": "그 결과, 막 은퇴한 사람은 아직 일하는 사람이나 은퇴한 지 2년이 넘은 사람보다 부부 갈등을 더 많이 겪었습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "은퇴 직후가 고비",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "아직 일하는 사람",
+            "desc": "갈등 보통"
+          },
+          {
+            "title": "막 은퇴한 사람",
+            "desc": "갈등이 가장 많음"
+          },
+          {
+            "title": "은퇴 2년이 넘은 사람",
+            "desc": "갈등이 줄어듦"
+          }
+        ]
+      },
+      "badges": [
+        "막 은퇴한",
+        "부부 갈등"
+      ]
+    },
+    {
+      "id": 13,
+      "section": "authority",
+      "narration": "특히 한 사람만 은퇴하고 다른 사람은 계속 일할 때, 그중에서도 남편이 은퇴하고 아내가 일할 때 결혼 만족도가 가장 낮았습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "한 사람만 은퇴했을 때",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "남편",
+          "tone": "bad",
+          "lines": [
+            "은퇴하고 집에 있음"
+          ]
+        },
+        "b": {
+          "label": "아내",
+          "tone": "good",
+          "lines": [
+            "계속 일하러 나감"
+          ]
+        }
+      },
+      "badges": [
+        "한 사람만",
+        "만족도"
+      ]
+    },
+    {
+      "id": 14,
+      "section": "authority",
+      "narration": "일본에도 은퇴 남편 증후군이라는 말이 있습니다. 이탈리아 파도바대학교 연구팀이 일본의 부부들을 분석해, 이것을 숫자로 확인했습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "은퇴 남편 증후군",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "남편이 집에 있게 된\n일본의 아내들"
+      },
+      "badges": [
+        "은퇴 남편 증후군",
+        "파도바대학교"
+      ]
+    },
+    {
+      "id": 15,
+      "section": "authority",
+      "narration": "남편이 은퇴해 집에 있는 기간이 1년 늘 때마다, 아내가 우울이나 스트레스, 잠 못 드는 증상을 겪을 가능성이 적게는 5.8, 많게는 13.7%포인트 높아졌습니다. 남편도 비슷한 증상을 보였습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "남편 은퇴 1년마다",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%포인트",
+        "source": "파도바대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "적게 본 분석",
+            "value": 5.8
+          },
+          {
+            "label": "많게 본 분석",
+            "value": 13.7,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "1년",
+        "많게는 13.7"
+      ]
+    },
+    {
+      "id": 16,
+      "section": "authority",
+      "narration": "오늘은 그 해법을 세 가지 법칙으로 풀어 보겠습니다. 오늘 저녁 배우자에게 건네는 말 한마디가 분명 달라지실 겁니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "세 가지 법칙",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "다시 가까워지는\n세 가지 법칙"
+      },
+      "badges": [
+        "세 가지 법칙"
+      ]
+    },
+    {
+      "id": 17,
+      "section": "law1",
+      "narration": "첫 번째 법칙은, 함께하려면 먼저 각자의 자리가 필요하다는 것입니다. 이름하여 따로 또 같이의 법칙입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "따로 또 같이",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "함께하려면\n먼저 각자의 자리가 필요합니다"
+      },
+      "badges": [
+        "각자의 자리",
+        "따로 또 같이"
+      ]
+    },
+    {
+      "id": 18,
+      "section": "law1",
+      "narration": "왜 그럴까요? 수십 년 동안 낮에는 밖에, 저녁에는 집에 있던 하루의 틀이, 하루아침에 사라지기 때문입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "사라진 하루의 틀",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "예전",
+            "desc": "낮에는 밖, 저녁엔 집"
+          },
+          {
+            "title": "은퇴 뒤",
+            "desc": "하루 종일 집"
+          }
+        ]
+      },
+      "badges": [
+        "하루의 틀",
+        "사라지기"
+      ]
+    },
+    {
+      "id": 19,
+      "section": "law1",
+      "narration": "집은 오랫동안 한 사람이 주로 꾸려 온 공간이었습니다. 그곳에 다른 한 사람이 하루 종일 머물면, 서로의 영역이 부딪히기 시작합니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "부딪히는 영역",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "하루 종일 함께 있으면\n영역이 부딪힙니다"
+      },
+      "badges": [
+        "영역"
+      ]
+    },
+    {
+      "id": 20,
+      "section": "law1",
+      "narration": "점심은 뭐 먹지, 어디 가는데, 언제 와. 무심코 던지는 이 질문들이, 상대에게는 감시받는 느낌으로 다가올 수 있습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "무심코 던지는 질문",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "어디 가는데?\n언제 와?"
+      },
+      "badges": [
+        "감시받는 느낌"
+      ]
+    },
+    {
+      "id": 21,
+      "section": "law1",
+      "narration": "미국 로체스터대학교의 데시 교수와 라이언 교수는, 스스로 선택하고 있다는 느낌, 곧 자율성이 사람의 기본 욕구라고 밝혔습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "자율성이라는 욕구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "자율성\n스스로 선택한다는 느낌"
+      },
+      "badges": [
+        "로체스터대학교",
+        "자율성"
+      ]
+    },
+    {
+      "id": 22,
+      "section": "law1",
+      "narration": "파도바대학교 연구에서는 일을 하는 아내에게서 증상이 더 크게 나타났습니다. 자기만의 생활 리듬이 있던 사람일수록 변화가 더 크게 느껴질 수 있다는 뜻입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "생활 리듬이 흔들릴 때",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "일하는 아내",
+            "desc": "자기 생활 리듬"
+          },
+          {
+            "title": "남편 은퇴",
+            "desc": "리듬이 흔들림"
+          },
+          {
+            "title": "더 큰 증상",
+            "desc": "변화가 크게 느껴짐"
+          }
+        ]
+      },
+      "badges": [
+        "일을 하는 아내",
+        "생활 리듬"
+      ]
+    },
+    {
+      "id": 23,
+      "section": "law1",
+      "narration": "실천은 이렇게 해 보세요. 하루를 따로 하는 시간, 함께 하는 시간, 서로 돕는 일로 나누어 미리 이야기해 두는 것입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "하루를 셋으로 나누기",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "따로 하는 시간",
+            "desc": "각자의 취미와 약속"
+          },
+          {
+            "title": "함께 하는 시간",
+            "desc": "산책과 식사 한 끼"
+          },
+          {
+            "title": "서로 돕는 일",
+            "desc": "집안일 나누기"
+          }
+        ]
+      },
+      "badges": [
+        "따로",
+        "함께",
+        "서로 돕는 일"
+      ]
+    },
+    {
+      "id": 24,
+      "section": "law1",
+      "narration": "예를 들어 오전에는 각자 하고 싶은 일을 하고, 저녁 산책은 함께 하고, 설거지는 번갈아 하기로 정하는 식입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "이렇게 정해 보세요",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "오전은 각자\n산책은 함께",
+        "points": [
+          "설거지는 번갈아"
+        ]
+      },
+      "badges": [
+        "오전",
+        "저녁 산책",
+        "번갈아"
+      ]
+    },
+    {
+      "id": 25,
+      "section": "law1",
+      "narration": "말도 바꿔 볼까요? 어디 가는데, 언제 와, 이 말 대신 잘 다녀와요, 재미있게 보내고 와요, 하고 말해 보세요.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "확인 대신 응원",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "어디 가는데?",
+            "언제 와?"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "잘 다녀와요.",
+            "재미있게 보내고 와요."
+          ]
+        }
+      },
+      "badges": [
+        "잘 다녀와요"
+      ]
+    },
+    {
+      "id": 26,
+      "section": "law1",
+      "narration": "앞의 말은 확인이고, 뒤의 말은 응원입니다. 응원을 받은 사람은 밖에서 있었던 일을 스스로 꺼내 놓고 싶어집니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "응원의 힘",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "확인보다\n응원"
+      },
+      "badges": [
+        "확인",
+        "응원"
+      ]
+    },
+    {
+      "id": 27,
+      "section": "law1",
+      "narration": "집안일도 마찬가지입니다. 그것도 못 해요? 하고 핀잔하는 대신, 이건 당신이 맡아 줄래요? 하고 부탁해 보세요.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "핀잔 대신 부탁",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "그것도 못 해요?"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "이건 당신이",
+            "맡아 줄래요?"
+          ]
+        }
+      },
+      "badges": [
+        "핀잔",
+        "부탁"
+      ]
+    },
+    {
+      "id": 28,
+      "section": "law1",
+      "narration": "혼자만의 시간이 필요할 때는, 나 좀 내버려 둬요, 이 말 대신 나 한 시간만 쉬고 올게요, 당신이 싫어서가 아니에요, 하고 말해 보세요.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "쉼이 필요할 때",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "나 좀 내버려 둬요."
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "나 한 시간만 쉬고 올게요.",
+            "당신이 싫어서가 아니에요."
+          ]
+        }
+      },
+      "badges": [
+        "혼자만의 시간"
+      ]
+    },
+    {
+      "id": 29,
+      "section": "law1",
+      "narration": "기억해 주세요. 붙어 있는 시간이 길다고 가까운 것이 아닙니다. 각자의 자리가 있어야 함께하는 시간이 반가워집니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "첫 번째 법칙 정리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "각자의 자리가 있어야\n함께가 반가워집니다"
+      },
+      "badges": [
+        "각자의 자리"
+      ]
+    },
+    {
+      "id": 30,
+      "section": "law1",
+      "narration": "첫 번째 법칙의 실천은 이렇습니다. 하루를 나누어 정하고, 확인 대신 응원하고, 쉼이 필요하면 이유와 함께 말하는 것입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "오늘부터 실천",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "하루 나누기",
+            "desc": "따로, 함께, 돕는 일"
+          },
+          {
+            "title": "응원하기",
+            "desc": "잘 다녀와요"
+          },
+          {
+            "title": "이유 말하기",
+            "desc": "당신이 싫어서가 아니에요"
+          }
+        ]
+      },
+      "badges": [
+        "하루를 나누어",
+        "응원"
+      ]
+    },
+    {
+      "id": 31,
+      "section": "law2",
+      "narration": "두 번째 법칙은, 부부의 다툼은 마음만이 아니라 몸에도 상처를 남긴다는 것입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "다툼은 몸에 남는다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "부부 다툼은\n몸에도 상처를 남깁니다"
+      },
+      "badges": [
+        "몸에도 상처"
+      ]
+    },
+    {
+      "id": 32,
+      "section": "law2",
+      "narration": "미국 오하이오주립대학교 연구팀은 결혼한 부부 42쌍을, 24시간씩 두 번에 걸쳐 연구실에 머물게 하며 실험했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "오하이오주립대학교 실험",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "참여",
+            "desc": "결혼한 부부 42쌍"
+          },
+          {
+            "title": "연구실",
+            "desc": "24시간씩 두 번"
+          }
+        ]
+      },
+      "badges": [
+        "오하이오주립대학교",
+        "42쌍"
+      ]
+    },
+    {
+      "id": 33,
+      "section": "law2",
+      "narration": "연구팀은 팔에 아주 작은 물집을 만든 뒤, 한 번은 서로 돕는 이야기를, 한 번은 갈등이 있는 주제로 30분 동안 대화하게 하고, 상처가 아무는 속도를 쟀습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "실험은 이렇게",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "작은 물집",
+            "desc": "팔에 만들기"
+          },
+          {
+            "title": "다정한 대화",
+            "desc": "서로 돕는 이야기"
+          },
+          {
+            "title": "갈등 대화",
+            "desc": "30분 동안"
+          }
+        ]
+      },
+      "badges": [
+        "작은 물집",
+        "30분"
+      ]
+    },
+    {
+      "id": 34,
+      "section": "law2",
+      "narration": "다툼이 적은 부부의 회복 속도를 100이라고 하면, 서로 적대적으로 대화한 부부는 60에 그쳤습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "적대적인 부부의 회복 속도",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "",
+        "source": "오하이오주립대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "다툼이 적은 부부",
+            "value": 100
+          },
+          {
+            "label": "적대적인 부부",
+            "value": 60,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "회복 속도",
+        "60"
+      ]
+    },
+    {
+      "id": 35,
+      "section": "law2",
+      "narration": "다툼이 적은 부부를 1로 보면, 적대적인 부부의 혈액 속 염증 물질은 1.5배였습니다. 날 선 말이 몸의 회복력까지 떨어뜨린 것입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "염증 물질 1.5배",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "배",
+        "source": "오하이오주립대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "다툼이 적은 부부",
+            "value": 1
+          },
+          {
+            "label": "적대적인 부부",
+            "value": 1.5,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "염증 물질",
+        "1.5배"
+      ]
+    },
+    {
+      "id": 36,
+      "section": "law2",
+      "narration": "그렇다면 다툴 일이 생겼을 때 어떻게 말해야 할까요? 이번에는 미국 캘리포니아대학교 버클리 연구팀의 연구입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "think",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "다툴 때의 말",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "다툴 일이 생기면\n어떻게 말해야 할까요?"
+      },
+      "badges": [
+        "캘리포니아대학교 버클리"
+      ]
+    },
+    {
+      "id": 37,
+      "section": "law2",
+      "narration": "연구팀은 40대에서 50대 부부 80쌍과, 결혼한 지 35년이 넘은 60대에서 70대 부부 74쌍의 대화를 분석했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "버클리 부부 대화 연구",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "쌍",
+        "source": "캘리포니아대학교 버클리 연구",
+        "bars": [
+          {
+            "label": "40대에서 50대 부부",
+            "value": 80
+          },
+          {
+            "label": "60대에서 70대 부부",
+            "value": 74,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "35년",
+        "74쌍"
+      ]
+    },
+    {
+      "id": 38,
+      "section": "law2",
+      "narration": "부부들은 평소 다투던 주제를 놓고 15분 동안 대화했고, 연구팀은 그 속에서 나와 너, 그리고 우리라는 말을 하나하나 셌습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "나, 너, 그리고 우리",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "다투던 주제",
+            "desc": "15분 대화"
+          },
+          {
+            "title": "말 세기",
+            "desc": "나, 너, 우리"
+          }
+        ]
+      },
+      "badges": [
+        "15분",
+        "우리라는 말"
+      ]
+    },
+    {
+      "id": 39,
+      "section": "law2",
+      "narration": "우리라는 말을 많이 쓴 부부는 대화가 더 부드러웠고, 몸의 스트레스 반응도 더 적었습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "우리라고 말하는 부부",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "우리라고 말하는 부부\n더 부드럽게 다퉜습니다"
+      },
+      "badges": [
+        "우리라는 말",
+        "스트레스 반응"
+      ]
+    },
+    {
+      "id": 40,
+      "section": "law2",
+      "narration": "반대로 나와 너를 많이 쓴 부부는 결혼 만족도가 낮았습니다. 특히 나이 든 아내에게서 이 경향이 뚜렷했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "나와 너를 쓸 때",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "나와 너를 쓴 부부",
+          "tone": "bad",
+          "lines": [
+            "만족도가 낮았습니다"
+          ]
+        },
+        "b": {
+          "label": "우리를 쓴 부부",
+          "tone": "good",
+          "lines": [
+            "대화가 더 부드러웠습니다"
+          ]
+        }
+      },
+      "badges": [
+        "만족도",
+        "나이 든 아내"
+      ]
+    },
+    {
+      "id": 41,
+      "section": "law2",
+      "narration": "흥미롭게도 나이 든 부부가 중년 부부보다 우리라는 말을 더 많이 썼습니다. 세월이 쌓이면 우리가 되는 힘도 함께 자란다는 뜻입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "세월이 만든 우리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "세월이 쌓이면\n우리가 되는 힘도 자랍니다"
+      },
+      "badges": [
+        "중년 부부보다",
+        "우리가 되는 힘"
+      ]
+    },
+    {
+      "id": 42,
+      "section": "law2",
+      "narration": "같은 문제도 이렇게 바꿔 말할 수 있습니다. 당신은 왜 맨날 텔레비전만 봐요? 이 말 대신, 우리 저녁에 뭐 하면 좋을까요?",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "당신 대신 우리",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "당신은 왜 맨날",
+            "텔레비전만 봐요?"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "우리 저녁에",
+            "뭐 하면 좋을까요?"
+          ]
+        }
+      },
+      "badges": [
+        "우리 저녁에"
+      ]
+    },
+    {
+      "id": 43,
+      "section": "law2",
+      "narration": "당신 때문에 돈이 모자라잖아요, 이 말도 우리 이번 달 살림을 같이 한번 볼까요? 하고 바꿀 수 있습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "돈 이야기도 우리로",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "당신 때문에",
+            "돈이 모자라잖아요."
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "우리 이번 달 살림을",
+            "같이 한번 볼까요?"
+          ]
+        }
+      },
+      "badges": [
+        "이번 달 살림"
+      ]
+    },
+    {
+      "id": 44,
+      "section": "law2",
+      "narration": "우리라는 말은 문제를 두 사람 사이에서 꺼내, 두 사람 앞에 함께 놓습니다. 그러면 싸움이 아니라 의논이 됩니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "싸움이 아니라 의논",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "우리라고 말하면\n싸움이 의논이 됩니다"
+      },
+      "badges": [
+        "싸움",
+        "의논"
+      ]
+    },
+    {
+      "id": 45,
+      "section": "law2",
+      "narration": "다툼이 시작되려 할 때는 순서를 기억하세요. 잠깐 숨을 고르고, 우리로 시작하고, 함께 정할 것을 하나만 고르는 것입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "다툼이 시작될 때",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "숨 고르기",
+            "desc": "잠깐 멈추기"
+          },
+          {
+            "title": "우리로 시작",
+            "desc": "우리 어떻게 할까요"
+          },
+          {
+            "title": "하나만 정하기",
+            "desc": "오늘 정할 것 하나"
+          }
+        ]
+      },
+      "badges": [
+        "숨을 고르고",
+        "하나만"
+      ]
+    },
+    {
+      "id": 46,
+      "section": "law2",
+      "narration": "말이 날카로워지면 몸에 상처가 남고, 우리라고 말하면 마음이 가까워집니다. 오늘부터 우리라는 말을 한 번 더 써 보세요.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "두 번째 법칙 정리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "오늘부터\n우리라는 말을 한 번 더"
+      },
+      "badges": [
+        "우리라는 말"
+      ]
+    },
+    {
+      "id": 47,
+      "section": "law3",
+      "narration": "세 번째 법칙, 오늘의 핵심입니다. 부부를 가깝게 만드는 것은 힘들 때의 위로보다, 기쁠 때의 반응이라는 것입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "기쁨에 반응하기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "위로보다\n기쁠 때의 반응"
+      },
+      "badges": [
+        "오늘의 핵심",
+        "기쁠 때의 반응"
+      ]
+    },
+    {
+      "id": 48,
+      "section": "law3",
+      "narration": "미국 캘리포니아대학교 로스앤젤레스의 게이블 교수 연구팀은, 연인 79쌍에게 최근에 있었던 좋은 일과 힘든 일을 서로 이야기하게 했습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "게이블 교수의 실험",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "연인 79쌍\n좋은 일과 힘든 일 나누기"
+      },
+      "badges": [
+        "게이블 교수",
+        "79쌍"
+      ]
+    },
+    {
+      "id": 49,
+      "section": "law3",
+      "narration": "그리고 상대가 어떻게 반응하는지 녹화해 살폈고, 2개월 뒤에 두 사람의 관계가 어떻게 되었는지 다시 확인했습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "2개월 뒤 다시 확인",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "이야기 나누기",
+            "desc": "좋은 일과 힘든 일"
+          },
+          {
+            "title": "반응 살피기",
+            "desc": "녹화해서 관찰"
+          },
+          {
+            "title": "다시 확인",
+            "desc": "2개월 뒤 관계"
+          }
+        ]
+      },
+      "badges": [
+        "녹화",
+        "2개월 뒤"
+      ]
+    },
+    {
+      "id": 50,
+      "section": "law3",
+      "narration": "그 결과, 힘든 일에 대한 반응보다 좋은 일에 대한 반응이, 관계가 이어질지 끝날지를 더 잘 알려 주었습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "관계를 가른 것",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "힘든 일보다\n좋은 일에 대한 반응"
+      },
+      "badges": [
+        "좋은 일에 대한 반응"
+      ]
+    },
+    {
+      "id": 51,
+      "section": "law3",
+      "narration": "게이블 교수는 좋은 소식에 대한 반응을 네 가지로 나누었습니다. 배우자가 텃밭 상추가 잘 자랐다고 말했다고 해 볼까요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "반응의 네 가지",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "무시하기",
+            "desc": "다른 이야기로"
+          },
+          {
+            "title": "깎아내리기",
+            "desc": "기쁨에 찬물"
+          },
+          {
+            "title": "건성 맞장구",
+            "desc": "응, 잘됐네"
+          },
+          {
+            "title": "함께 기뻐하기",
+            "desc": "눈 맞추고 묻기"
+          }
+        ]
+      },
+      "badges": [
+        "네 가지",
+        "텃밭 상추"
+      ]
+    },
+    {
+      "id": 52,
+      "section": "law3",
+      "narration": "첫째는 무시하기, 그나저나 저녁은 뭐예요? 하고 넘기는 것입니다. 둘째는 깎아내리기, 그거 얼마나 한다고, 하고 기쁨에 찬물을 끼얹는 것이지요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "무시와 깎아내리기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "무시하기",
+          "tone": "bad",
+          "lines": [
+            "그나저나 저녁은 뭐예요?"
+          ]
+        },
+        "b": {
+          "label": "깎아내리기",
+          "tone": "bad",
+          "lines": [
+            "그거 얼마나 한다고."
+          ]
+        }
+      },
+      "badges": [
+        "무시하기",
+        "깎아내리기"
+      ]
+    },
+    {
+      "id": 53,
+      "section": "law3",
+      "narration": "셋째, 건성으로 맞장구치기입니다. 응, 잘됐네, 하고 신문에서 눈을 떼지 않는 것이지요. 나쁜 말은 아니지만 마음이 닿지 않습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "셋째, 건성 맞장구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "건성 맞장구\n응, 잘됐네"
+      },
+      "badges": [
+        "건성으로",
+        "마음이 닿지"
+      ]
+    },
+    {
+      "id": 54,
+      "section": "law3",
+      "narration": "넷째, 함께 기뻐하기입니다. 응, 잘됐네, 대신 정말요? 어떻게 키웠어요? 하고 눈을 맞추며 묻는 것입니다. 관계를 살리는 반응은 바로 이것입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "넷째, 함께 기뻐하기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "응, 잘됐네."
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "정말요?",
+            "어떻게 키웠어요?"
+          ]
+        }
+      },
+      "badges": [
+        "함께 기뻐하기",
+        "눈을 맞추며"
+      ]
+    },
+    {
+      "id": 55,
+      "section": "law3",
+      "narration": "좋은 일을 누군가와 나누면 그 기쁨이 한 번 더 커집니다. 그런데 상대가 함께 기뻐해 주면, 이 사람은 내 편이라는 믿음까지 생깁니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "내 편이라는 믿음",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "함께 기뻐해 주는 사람이\n내 편입니다"
+      },
+      "badges": [
+        "내 편"
+      ]
+    },
+    {
+      "id": 56,
+      "section": "law3",
+      "narration": "오래 산 부부일수록 상대의 기쁨에 무뎌지기 쉽습니다. 다 아는 이야기라고 생각하니까요. 하지만 배우자는 여전히 여러분의 반응을 기다립니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "무뎌지기 쉬운 반응",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "배우자는 여전히\n여러분의 반응을 기다립니다"
+      },
+      "badges": [
+        "무뎌지기",
+        "반응을 기다립니다"
+      ]
+    },
+    {
+      "id": 57,
+      "section": "law3",
+      "narration": "남편이 오랜만에 친구를 만나 즐거웠다고 하면, 또 술 마셨어요? 대신 재미있었어요? 누구누구 나왔어요? 하고 물어보세요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "남편의 즐거운 하루",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "또 술 마셨어요?"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "재미있었어요?",
+            "누구누구 나왔어요?"
+          ]
+        }
+      },
+      "badges": [
+        "재미있었어요"
+      ]
+    },
+    {
+      "id": 58,
+      "section": "law3",
+      "narration": "아내가 노래 교실에서 칭찬을 받았다고 하면, 그 나이에 무슨, 대신 역시 당신 목소리가 좋잖아, 한 번 불러 줘요, 하고 말해 보세요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "아내의 기쁜 소식",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "그 나이에 무슨."
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "역시 당신 목소리가 좋잖아.",
+            "한 번 불러 줘요."
+          ]
+        }
+      },
+      "badges": [
+        "노래 교실",
+        "칭찬"
+      ]
+    },
+    {
+      "id": 59,
+      "section": "law3",
+      "narration": "함께 기뻐하는 말에는 순서가 있습니다. 하던 일을 멈추고 눈을 맞추고, 질문을 하나 하고, 내 기쁨도 한마디 보태는 것입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "함께 기뻐하는 순서",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "멈추고 보기",
+            "desc": "눈 맞추기"
+          },
+          {
+            "title": "질문 하나",
+            "desc": "어떻게 했어요?"
+          },
+          {
+            "title": "기쁨 보태기",
+            "desc": "나도 참 좋네요"
+          }
+        ]
+      },
+      "badges": [
+        "멈추고",
+        "질문",
+        "기쁨"
+      ]
+    },
+    {
+      "id": 60,
+      "section": "law3",
+      "narration": "힘들 때 곁에 있어 주는 것도 소중합니다. 하지만 좋은 날 함께 웃어 주는 사람이, 결국 가장 가까운 사람이 됩니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "함께 웃어 주는 사람",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "좋은 날 함께 웃어 주는 사람이\n가장 가까운 사람"
+      },
+      "badges": [
+        "함께 웃어 주는"
+      ]
+    },
+    {
+      "id": 61,
+      "section": "law3",
+      "narration": "세 번째 법칙의 실천은 간단합니다. 오늘 배우자가 무슨 말을 하든, 정말요? 그다음엔요? 이 두 마디로 받아 보세요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "세 번째 법칙 정리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "정말요?\n그다음엔요?"
+      },
+      "badges": [
+        "두 마디"
+      ]
+    },
+    {
+      "id": 62,
+      "section": "summary",
+      "narration": "오늘 나눈 이야기를 정리해 보겠습니다. 첫째, 함께하려면 먼저 각자의 자리가 필요합니다. 하루를 따로, 함께, 서로 돕는 일로 나누어 보세요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "첫째, 따로 또 같이",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "따로",
+            "desc": "각자의 시간"
+          },
+          {
+            "title": "함께",
+            "desc": "산책과 식사"
+          },
+          {
+            "title": "서로 돕는 일",
+            "desc": "집안일 나누기"
+          }
+        ]
+      },
+      "badges": [
+        "첫째",
+        "각자의 자리"
+      ]
+    },
+    {
+      "id": 63,
+      "section": "summary",
+      "narration": "둘째, 부부의 다툼은 몸에도 상처를 남깁니다. 다툴 일이 생기면 당신은, 대신 우리로 시작해 보세요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "둘째, 우리로 말하기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "당신은 왜 맨날"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "우리 어떻게 할까요?"
+          ]
+        }
+      },
+      "badges": [
+        "둘째",
+        "우리로 시작"
+      ]
+    },
+    {
+      "id": 64,
+      "section": "summary",
+      "narration": "셋째, 부부를 가깝게 하는 것은 기쁠 때의 반응입니다. 좋은 소식에는 정말요? 하고 함께 기뻐해 주세요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "셋째, 함께 기뻐하기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "좋은 소식엔\n정말요?"
+      },
+      "badges": [
+        "셋째",
+        "함께 기뻐해"
+      ]
+    },
+    {
+      "id": 65,
+      "section": "summary",
+      "narration": "그렇다면 오늘 이야기를 딱 한 줄로 줄이면 무엇일까요? 바로 이것입니다. 따로 또 같이, 기쁨은 함께. 각자의 자리를 지키고, 우리라고 말하고, 기쁨을 함께 나누는 것입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "오늘의 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "따로 또 같이\n기쁨은 함께",
+        "points": [
+          "각자의 자리 지키기",
+          "당신 대신 우리로",
+          "좋은 소식엔 함께 기뻐하기"
+        ]
+      },
+      "badges": [
+        "딱 한 줄",
+        "따로 또 같이",
+        "기쁨은 함께"
+      ]
+    },
+    {
+      "id": 66,
+      "section": "summary",
+      "narration": "2024년 기준으로 60세 남성은 앞으로 평균 23.7년, 60세 여성은 28.4년을 더 삽니다. 은퇴 뒤의 시간이 그만큼 깁니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "은퇴 뒤의 긴 시간",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "년",
+        "source": "국가데이터처 생명표 2024",
+        "bars": [
+          {
+            "label": "60세 남성",
+            "value": 23.7
+          },
+          {
+            "label": "60세 여성",
+            "value": 28.4,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "23.7년",
+        "28.4년"
+      ]
+    },
+    {
+      "id": 67,
+      "section": "summary",
+      "narration": "그 긴 시간을 다툼으로 채울지, 웃음으로 채울지는 거창한 결심이 아니라 매일 건네는 짧은 말에서 정해집니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "매일의 짧은 말",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "긴 시간을 채우는 것은\n매일의 짧은 말"
+      },
+      "badges": [
+        "다툼",
+        "웃음",
+        "짧은 말"
+      ]
+    },
+    {
+      "id": 68,
+      "section": "summary",
+      "narration": "이번 주에 딱 한 가지만 해 보세요. 배우자가 외출할 때는 잘 다녀와요, 돌아오면 재미있었어요? 이 두 마디를 건네는 것입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "이번 주의 숙제",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "나갈 때",
+            "desc": "잘 다녀와요"
+          },
+          {
+            "title": "돌아오면",
+            "desc": "재미있었어요?"
+          }
+        ]
+      },
+      "badges": [
+        "딱 한 가지",
+        "두 마디"
+      ]
+    },
+    {
+      "id": 69,
+      "section": "cta",
+      "narration": "여러분은 수십 년 동안 일터와 집에서 가족을 위해 쉼 없이 달려오셨습니다. 이제는 두 분이 서로를 돌볼 차례입니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "수고하셨습니다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "이제는 두 분이\n서로를 돌볼 차례입니다"
+      },
+      "badges": [
+        "쉼 없이",
+        "서로를 돌볼"
+      ]
+    },
+    {
+      "id": 70,
+      "section": "cta",
+      "narration": "오늘은 한 가지 여쭙고 싶습니다. 여러분 부부만의 따로 또 같이 시간은 무엇인가요? 혼자 즐기는 일과 함께 즐기는 일을 댓글로 들려주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "여러분께 묻습니다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "우리 부부의\n따로 또 같이 시간은?"
+      },
+      "badges": [
+        "따로 또 같이",
+        "댓글"
+      ]
+    },
+    {
+      "id": 71,
+      "section": "cta",
+      "narration": "그리고 오늘 배운 두 마디, 잘 다녀와요, 재미있었어요?를 써 보신 뒤에 배우자의 반응도 함께 나눠 주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "배우자의 반응은?",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "나갈 때",
+          "tone": "good",
+          "lines": [
+            "잘 다녀와요."
+          ]
+        },
+        "b": {
+          "label": "돌아오면",
+          "tone": "good",
+          "lines": [
+            "재미있었어요?"
+          ]
+        }
+      },
+      "badges": [
+        "두 마디",
+        "배우자의 반응"
+      ]
+    },
+    {
+      "id": 72,
+      "section": "cta",
+      "narration": "황혼의 대화법은 다음 시간에도 노년의 관계를 살리는 말을 연구해서 찾아오겠습니다. 도움이 되셨다면 구독과 알림으로 함께해 주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "다음 시간에",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "황혼의 대화법\n다음 이야기도 함께해요"
+      },
+      "badges": [
+        "황혼의 대화법",
+        "구독과 알림"
+      ]
+    },
+    {
+      "id": 73,
+      "section": "cta",
+      "narration": "오늘도 끝까지 함께해 주셔서 감사합니다. 두 분의 저녁이 오늘보다 조금 더 따뜻하기를 바랍니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "감사합니다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "두 분의 저녁이\n조금 더 따뜻하기를"
+      },
+      "badges": [
+        "감사합니다"
+      ]
+    }
+  ]
+}
