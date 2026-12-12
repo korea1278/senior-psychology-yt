@@ -167,7 +167,7 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-      - name: Upload subtitles / chapters / timeline
+      - name: Upload subtitles / chapters / timeline / youtube_meta
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -176,5 +176,6 @@ jobs:
             build/${{ matrix.episode.name }}/subtitles.srt
             build/${{ matrix.episode.name }}/chapters.txt
             build/${{ matrix.episode.name }}/timeline.json
+            build/${{ matrix.episode.name }}/youtube_meta.txt
           if-no-files-found: ignore
           retention-days: 30

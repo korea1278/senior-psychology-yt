@@ -13,7 +13,8 @@ scenes.json → 1080p/30fps MP4 자동 렌더링 파이프라인
      window.renderAtTime(t, d, mouthOpen) 을 30fps 로 호출하며
      프레임을 캡처 → FFmpeg 로 씬별 클립(mp4) 생성 (여러 씬 병렬 렌더링)
   5) 씬 클립 이어붙이기 + 나레이션 트랙 + 배경음악(볼륨 0.08, 무한 루프) 믹싱 → final_video.mp4
-  6) 덤: subtitles.srt (자막), chapters.txt (유튜브 챕터), timeline.json
+  6) 덤: subtitles.srt (자막), chapters.txt (유튜브 챕터), timeline.json,
+     youtube_meta.txt (scenes.json 의 "youtube" 또는 youtube.json 이 있을 때: 제목·설명·태그·카테고리)
   +) 썸네일: scenes.json 최상단 "thumbnail" 객체 → templates/thumbnail.html (1280x720) → thumbnail.png
 
 사용 예:
@@ -642,6 +643,62 @@ def build_chapters(jobs: list[SceneJob]) -> str:
     return "\n".join(out)
 
 
+YT_TAGS_MAX = 500  # 유튜브 태그 칸 글자 수 한도
+
+
+def load_youtube(doc: dict, scenes_path: Path) -> dict | None:
+    """유튜브 업로드 정보: scenes.json 의 "youtube" 객체, 없으면 같은 폴더의 youtube.json.
+    youtube.json 은 push 해도 렌더링이 다시 돌지 않으므로, 영상이 나온 뒤에 고칠 때 편합니다."""
+    yt = doc.get("youtube")
+    side = scenes_path.parent / "youtube.json"
+    if not yt and side.exists():
+        try:
+            yt = json.loads(side.read_text(encoding="utf-8-sig"))
+        except json.JSONDecodeError as e:
+            warn(f"{side} JSON 문법 오류 → 유튜브 정보 생략: {e}")
+            return None
+    return yt if isinstance(yt, dict) else None
+
+
+def chapter_marks(scenes: list[dict], starts: list[float]) -> list[tuple[float, str]]:
+    out, last = [], None
+    for s, t in zip(scenes, starts):
+        ch = s.get("chapter") or ""
+        if ch and ch != last:
+            out.append((t, ch))
+            last = ch
+    return out
+
+
+def build_youtube_meta(yt: dict, marks: list[tuple[float, str]], total: float) -> str:
+    """제목 후보·설명(챕터 자동 삽입)·해시태그·태그·카테고리를 붙여넣기 좋은 텍스트로."""
+    names = yt.get("chapter_titles") or {}
+    lines = []
+    for i, (t, ch) in enumerate(marks):
+        t = 0.0 if i == 0 else t
+        m, sec = divmod(int(t), 60)
+        lines.append(f"{m:02d}:{sec:02d} {names.get(ch, ch)}")
+    chapters = "\n".join(lines)
+    desc = str(yt.get("description", "")).strip()
+    desc = desc.replace("{chapters}", chapters) if "{chapters}" in desc else (desc + "\n\n" + chapters).strip()
+    tags_h = [h if h.startswith("#") else "#" + h for h in yt.get("hashtags", [])]
+    if tags_h:
+        desc += "\n\n" + " ".join(tags_h)
+    tags = ", ".join(yt.get("tags", []))
+    if len(tags) > YT_TAGS_MAX:
+        warn(f"유튜브 태그가 {len(tags)}자로 {YT_TAGS_MAX}자 한도를 넘습니다.")
+    m, sec = divmod(int(round(total)), 60)
+    out = ["[제목 후보] (100자 이내, 앞 40자 안에 핵심어)"]
+    out += [f"{i}. {t}" for i, t in enumerate(yt.get("titles", []), 1)]
+    out += ["", "[설명] 아래 내용을 그대로 붙여 넣으세요", desc, "",
+            f"[태그] ({len(tags)}자 / {YT_TAGS_MAX}자)", tags, "",
+            "[카테고리]", str(yt.get("category", "교육")), "",
+            "[기타 설정]", f"- 영상 길이: {m}분 {sec}초",
+            "- 동영상 언어·자막 언어: 한국어 (자막은 subtitles.srt 업로드)",
+            "- 시청자층: 아동용 아님", "- 썸네일: thumbnail.png"]
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------------------
 # 4) 로컬 HTTP 서버 (file:// 보안 차단 회피)
 # ---------------------------------------------------------------------------
@@ -1040,6 +1097,10 @@ def build_episode(scenes_path: Path, args) -> Path | None:
                          "wide": sum(1 for m in j.mouth if m >= 0.55)},
     } for j in jobs]
     (work / "timeline.json").write_text(json.dumps({"total_sec": round(total, 3), "scenes": timeline}, ensure_ascii=False, indent=2), encoding="utf-8")
+    yt = load_youtube(doc, scenes_path)
+    if yt:
+        marks = chapter_marks([j.scene for j in jobs], [j.start for j in jobs])
+        (work / "youtube_meta.txt").write_text(build_youtube_meta(yt, marks, total), encoding="utf-8")
 
     real = probe_duration(final)
     log(f"완료: {final} ({real:.2f}초, 예상 {total:.2f}초) — 소요 {time.time() - t_start:.0f}초")
