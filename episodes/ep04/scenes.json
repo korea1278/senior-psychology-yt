@@ -1,0 +1,2191 @@
+{
+  "thumbnail": {
+    "rows": [
+      {
+        "style": "yellow",
+        "text": "60대 이후 새 친구"
+      },
+      {
+        "style": "box",
+        "text": "말주변이 없어도\n친구는 생깁니다"
+      },
+      {
+        "style": "red",
+        "text": "일주일에 한 번"
+      },
+      {
+        "style": "red",
+        "text": "'이 자리'에 나가세요"
+      }
+    ],
+    "art": "teacup",
+    "arrow": true,
+    "owl_pose": "finger_up",
+    "owl_size": "large"
+  },
+  "episode": "ep04",
+  "title": "나이 들수록 친구가 줄어드는 이유와 새 친구를 사귀는 법",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "section": "hook",
+      "narration": "안녕하세요, 황혼의 대화법입니다. 오늘은 나이 들수록 친구가 하나둘 줄어 쓸쓸하신 분들을 위한 이야기입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "황혼의 대화법",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구가 하나둘\n줄어들 때"
+      },
+      "badges": [
+        "황혼의 대화법",
+        "친구"
+      ]
+    },
+    {
+      "id": 2,
+      "section": "hook",
+      "narration": "호주에서 70세 이상 어르신 1,477명을 10년 동안 지켜봤더니, 친구가 많은 분들의 사망 위험이 22% 낮았습니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "친구가 많은 어르신",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구가 많은 분들\n사망 위험 22% 낮았다"
+      },
+      "badges": [
+        "1,477명",
+        "22%"
+      ]
+    },
+    {
+      "id": 3,
+      "section": "hook",
+      "narration": "놀라운 점은 자식이나 친척과의 관계보다, 친구와의 관계가 오래 사는 것과 더 뚜렷하게 이어져 있었다는 것입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "가족보다 친구",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "흔한 짐작",
+          "tone": "bad",
+          "lines": [
+            "가족이 있으면 된다"
+          ]
+        },
+        "b": {
+          "label": "연구가 본 결과",
+          "tone": "good",
+          "lines": [
+            "친구가 더 뚜렷했다"
+          ]
+        }
+      },
+      "badges": [
+        "친척",
+        "친구"
+      ]
+    },
+    {
+      "id": 4,
+      "section": "hook",
+      "narration": "그런데 정작 나이가 들면 친구는 줄어듭니다. 직장을 떠나고, 이사를 하고, 몸이 예전 같지 않으니까요.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "친구가 줄어드는 이유",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "직장을 떠남",
+            "desc": "날마다 보던 동료"
+          },
+          {
+            "title": "이사",
+            "desc": "익숙한 동네와 이별"
+          },
+          {
+            "title": "건강",
+            "desc": "나가기가 힘듦"
+          }
+        ]
+      },
+      "badges": [
+        "직장",
+        "이사"
+      ]
+    },
+    {
+      "id": 5,
+      "section": "hook",
+      "narration": "새로 사귀자니 이 나이에 무슨 친구냐, 말주변도 없는데 싶어 먼저 손을 내밀기가 망설여지셨을 겁니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "이 나이에 무슨 친구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "이 나이에\n무슨 친구냐"
+      },
+      "badges": [
+        "이 나이에",
+        "망설여지셨을"
+      ]
+    },
+    {
+      "id": 6,
+      "section": "hook",
+      "narration": "성격이 내성적이라서, 나이가 많아서 늦었다고 생각하셨다면, 오늘 이야기는 바로 그런 분을 위한 것입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "늦지 않았습니다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "내성적이어도\n늦지 않았습니다"
+      },
+      "badges": [
+        "내성적이라서",
+        "늦었다고"
+      ]
+    },
+    {
+      "id": 7,
+      "section": "hook",
+      "narration": "친구는 성격으로 생기는 게 아니라, 몇 가지 조건이 맞을 때 생깁니다. 그 조건은 나이와 상관없이 만들 수 있습니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "친구가 생기는 조건",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "흔한 오해",
+          "tone": "bad",
+          "lines": [
+            "친구는 성격이 만든다"
+          ]
+        },
+        "b": {
+          "label": "연구가 보는 답",
+          "tone": "good",
+          "lines": [
+            "친구는 조건이 만든다"
+          ]
+        }
+      },
+      "badges": [
+        "조건",
+        "나이와 상관없이"
+      ]
+    },
+    {
+      "id": 8,
+      "section": "hook",
+      "narration": "끝까지 보시면 친구가 생기는 자리, 다시 만나자는 말의 용기, 아는 사이를 친구로 바꾸는 대화법을 얻어 가십니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "오늘 얻어 갈 것",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "오늘 얻어 갈 세 가지",
+        "points": [
+          "친구가 생기는 자리",
+          "다시 만나자는 말의 용기",
+          "친구로 바꾸는 대화법"
+        ]
+      },
+      "badges": [
+        "자리",
+        "용기",
+        "대화법"
+      ]
+    },
+    {
+      "id": 9,
+      "section": "authority",
+      "narration": "먼저 호주 플린더스대학교의 이 연구를 조금 더 들여다보겠습니다. 1992년부터 애들레이드에 사는 70세 이상 어르신을 살폈습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "플린더스대학교 연구",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "누가",
+            "desc": "플린더스대학교"
+          },
+          {
+            "title": "언제부터",
+            "desc": "1992년부터"
+          },
+          {
+            "title": "누구를",
+            "desc": "70세 이상 어르신"
+          }
+        ]
+      },
+      "badges": [
+        "플린더스대학교",
+        "1992년"
+      ]
+    },
+    {
+      "id": 10,
+      "section": "authority",
+      "narration": "연구진은 자식, 친척, 친구, 속마음을 털어놓는 사람이 각각 얼마나 있는지 묻고, 10년 뒤를 비교했습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "무엇을 물었나",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "자식",
+            "desc": "얼마나 가까운가"
+          },
+          {
+            "title": "친척",
+            "desc": "얼마나 가까운가"
+          },
+          {
+            "title": "친구",
+            "desc": "얼마나 넓은가"
+          },
+          {
+            "title": "10년 뒤",
+            "desc": "비교"
+          }
+        ]
+      },
+      "badges": [
+        "속마음",
+        "10년"
+      ]
+    },
+    {
+      "id": 11,
+      "section": "authority",
+      "narration": "친구 관계가 가장 좁은 분들의 위험을 100으로 보면, 가장 넓은 분들은 78로, 사망 위험이 22% 낮았습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "친구 관계와 사망 위험",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "",
+        "source": "플린더스대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "친구 관계 가장 좁음",
+            "value": 100
+          },
+          {
+            "label": "친구 관계 가장 넓음",
+            "value": 78,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "100",
+        "78",
+        "22%"
+      ]
+    },
+    {
+      "id": 12,
+      "section": "authority",
+      "narration": "반면 자식이나 친척과의 관계는 10년 생존과 뚜렷한 연결이 보이지 않았습니다. 가족이 덜 소중하다는 뜻은 아닙니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "가족은 달랐다",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "자식이나 친척",
+          "tone": "bad",
+          "lines": [
+            "뚜렷한 연결이 보이지 않았다"
+          ]
+        },
+        "b": {
+          "label": "친구",
+          "tone": "good",
+          "lines": [
+            "사망 위험이 낮았다"
+          ]
+        }
+      },
+      "badges": [
+        "뚜렷한 연결",
+        "덜 소중하다는"
+      ]
+    },
+    {
+      "id": 13,
+      "section": "authority",
+      "narration": "미국 미시간주립대학교의 초픽 교수는 이 차이를 훨씬 큰 규모로 확인했습니다. 거의 100개 나라, 271,053명의 자료입니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "미시간주립대학교 연구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "100개 나라\n271,053명의 자료"
+      },
+      "badges": [
+        "미시간주립대학교",
+        "271,053명"
+      ]
+    },
+    {
+      "id": 14,
+      "section": "authority",
+      "narration": "가족과 친구 모두 건강과 행복에 도움이 됐지만, 나이가 많을수록 친구 관계가 건강과 행복을 더 강하게 예측했습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "나이 들수록 친구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "나이가 많을수록\n친구가 더 중요해진다"
+      },
+      "badges": [
+        "나이가 많을수록",
+        "친구 관계"
+      ]
+    },
+    {
+      "id": 15,
+      "section": "authority",
+      "narration": "같은 연구에서 미국 노인 7,481명을 따로 살폈더니, 친구에게 받는 도움과 지지가 클수록 더 행복했습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "미국 노인 7,481명",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구의 지지가 클수록\n더 행복했다",
+        "points": [
+          "미국 노인 7,481명"
+        ]
+      },
+      "badges": [
+        "7,481명",
+        "행복했습니다"
+      ]
+    },
+    {
+      "id": 16,
+      "section": "authority",
+      "narration": "거꾸로 친구 관계가 스트레스가 될 때는 만성 질환도 더 많았습니다. 친구의 수보다 편안한 관계가 중요하다는 뜻입니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "수보다 편안함",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "스트레스가 되는 친구",
+          "tone": "bad",
+          "lines": [
+            "만성 질환이 더 많았다"
+          ]
+        },
+        "b": {
+          "label": "편안한 친구",
+          "tone": "good",
+          "lines": [
+            "더 행복했다"
+          ]
+        }
+      },
+      "badges": [
+        "스트레스",
+        "편안한"
+      ]
+    },
+    {
+      "id": 17,
+      "section": "authority",
+      "narration": "그렇다면 친구는 어떻게 생길까요. 캔자스대학교의 홀 교수는 이사 뒤 새 친구를 찾던 어른 355명에게 함께 보낸 시간을 물었습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "캔자스대학교 연구",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "누가",
+            "desc": "캔자스대학교"
+          },
+          {
+            "title": "누구에게",
+            "desc": "어른 355명"
+          },
+          {
+            "title": "무엇을",
+            "desc": "함께 보낸 시간"
+          }
+        ]
+      },
+      "badges": [
+        "캔자스대학교",
+        "355명"
+      ]
+    },
+    {
+      "id": 18,
+      "section": "authority",
+      "narration": "아는 사이가 가벼운 친구가 되기까지 약 50시간, 친구가 되기까지 약 90시간, 친한 친구는 200시간이 넘게 걸렸습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "친구가 되는 시간",
+      "visual_type": "line_chart",
+      "visual_data": {
+        "unit": "시간",
+        "source": "캔자스대학교 연구",
+        "x_labels": [
+          "가벼운 친구",
+          "친구",
+          "친한 친구"
+        ],
+        "series": [
+          {
+            "name": "함께 보낸 시간",
+            "values": [
+              50,
+              90,
+              200
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "50시간",
+        "90시간",
+        "200시간"
+      ]
+    },
+    {
+      "id": 19,
+      "section": "authority",
+      "narration": "친구는 마음이 맞아서 갑자기 생기는 것이 아니라, 함께 보낸 시간이 쌓여서 생깁니다. 여기서 첫 번째 법칙이 나옵니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "시간이 쌓여 생긴다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구는 함께 보낸\n시간이 쌓여 생긴다"
+      },
+      "badges": [
+        "갑자기",
+        "쌓여서"
+      ]
+    },
+    {
+      "id": 20,
+      "section": "law1",
+      "narration": "법칙 1, 친구는 자주 마주치는 자리에서 생긴다입니다. 1950년, 미국 매사추세츠공과대학교의 아파트 연구부터 보겠습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "자주 마주치는 자리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구는 자주 마주치는\n자리에서 생긴다"
+      },
+      "badges": [
+        "자주 마주치는",
+        "1950년"
+      ]
+    },
+    {
+      "id": 21,
+      "section": "law1",
+      "narration": "연구진은 비슷한 처지의 젊은 부부들이 사는 학생 아파트에서, 누가 누구와 친구가 되는지 꼼꼼히 조사했습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "누가 누구와 친구가 되나",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "어디서",
+            "desc": "학생 아파트"
+          },
+          {
+            "title": "누구를",
+            "desc": "젊은 부부들"
+          },
+          {
+            "title": "무엇을",
+            "desc": "누가 누구와 친구"
+          }
+        ]
+      },
+      "badges": [
+        "젊은 부부들",
+        "친구가"
+      ]
+    },
+    {
+      "id": 22,
+      "section": "law1",
+      "narration": "결과는 단순했습니다. 바로 옆집과 친구가 된 경우가 41%, 두 집 건너는 22%, 복도 끝과 끝은 10%였습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "문 몇 개의 거리",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "매사추세츠공과대학교 연구",
+        "bars": [
+          {
+            "label": "바로 옆집",
+            "value": 41,
+            "highlight": true
+          },
+          {
+            "label": "두 집 건너",
+            "value": 22
+          },
+          {
+            "label": "복도 끝과 끝",
+            "value": 10
+          }
+        ]
+      },
+      "badges": [
+        "옆집",
+        "41%",
+        "10%"
+      ]
+    },
+    {
+      "id": 23,
+      "section": "law1",
+      "narration": "성격이나 취미보다 문 몇 개의 거리가 친구를 갈랐습니다. 자주 마주칠수록 인사를 하고, 인사가 쌓여 대화가 된 것입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "인사가 쌓여 대화로",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "자주 마주침",
+            "desc": "오며 가며"
+          },
+          {
+            "title": "인사",
+            "desc": "안녕하세요"
+          },
+          {
+            "title": "대화",
+            "desc": "인사가 쌓여서"
+          }
+        ]
+      },
+      "badges": [
+        "거리",
+        "인사"
+      ]
+    },
+    {
+      "id": 24,
+      "section": "law1",
+      "narration": "심리학에서는 이를 자주 볼수록 정이 드는 효과라고 부릅니다. 낯선 얼굴도 여러 번 보면 편안하고 믿음직하게 느껴집니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "볼수록 정이 든다",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "처음 봄",
+            "desc": "낯선 얼굴"
+          },
+          {
+            "title": "여러 번 봄",
+            "desc": "편안한 얼굴"
+          },
+          {
+            "title": "정이 듦",
+            "desc": "믿음직한 얼굴"
+          }
+        ]
+      },
+      "badges": [
+        "정이",
+        "믿음직하게"
+      ]
+    },
+    {
+      "id": 25,
+      "section": "law1",
+      "narration": "그런데 은퇴를 하면 날마다 저절로 마주치던 자리가 사라집니다. 나이 들수록 친구가 줄어드는 큰 이유가 바로 여기에 있습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "사라진 자리",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "은퇴 전",
+          "tone": "bad",
+          "lines": [
+            "날마다 저절로 마주침"
+          ]
+        },
+        "b": {
+          "label": "은퇴 후",
+          "tone": "good",
+          "lines": [
+            "일부러 나가야 만남"
+          ]
+        }
+      },
+      "badges": [
+        "은퇴",
+        "저절로"
+      ]
+    },
+    {
+      "id": 26,
+      "section": "law1",
+      "narration": "그래서 자리는 일부러 만들어야 합니다. 영국 50세 이상 4,000여 명을 살핀 퀸즐랜드대학교 연구가 그 힘을 보여 줍니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "퀸즐랜드대학교 연구",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "누가",
+            "desc": "퀸즐랜드대학교"
+          },
+          {
+            "title": "누구를",
+            "desc": "영국 50세 이상"
+          },
+          {
+            "title": "몇 명",
+            "desc": "4,000여 명"
+          }
+        ]
+      },
+      "badges": [
+        "퀸즐랜드대학교",
+        "4,000여"
+      ]
+    },
+    {
+      "id": 27,
+      "section": "law1",
+      "narration": "우울을 겪었던 분들이 그 뒤 모임에 몇 개나 나갔는지에 따라, 우울이 다시 찾아오는 비율이 크게 달랐습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "모임과 마음",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "모임의 수에 따라\n마음이 달라졌다"
+      },
+      "badges": [
+        "모임에",
+        "다시"
+      ]
+    },
+    {
+      "id": 28,
+      "section": "law1",
+      "narration": "모임에 나가지 않은 분들은 41%, 모임 하나에 나간 분들은 31%, 모임 셋에 나간 분들은 15%만 우울이 다시 찾아왔습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "모임이 마음을 지킨다",
+      "visual_type": "line_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "퀸즐랜드대학교 연구",
+        "x_labels": [
+          "모임 없음",
+          "모임 하나",
+          "모임 셋"
+        ],
+        "series": [
+          {
+            "name": "우울이 다시 찾아온 비율",
+            "values": [
+              41,
+              31,
+              15
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "41%",
+        "31%",
+        "15%"
+      ]
+    },
+    {
+      "id": 29,
+      "section": "law1",
+      "narration": "실천은 이렇게 하세요. 첫째, 일주일에 한 번, 같은 요일 같은 시간에 가는 자리를 하나 정합니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "같은 요일 같은 시간",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "요일 정하기",
+            "desc": "같은 요일"
+          },
+          {
+            "title": "시간 정하기",
+            "desc": "같은 시간"
+          },
+          {
+            "title": "자리 정하기",
+            "desc": "한 곳만"
+          }
+        ]
+      },
+      "badges": [
+        "일주일에",
+        "같은 요일"
+      ]
+    },
+    {
+      "id": 30,
+      "section": "law1",
+      "narration": "노인복지관 수업, 동네 걷기 모임, 성당이나 교회, 서예 교실처럼 같은 얼굴을 되풀이해 만나는 곳이면 좋습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "이런 곳이 좋습니다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "같은 얼굴을 만나는 곳",
+        "points": [
+          "노인복지관 수업",
+          "동네 걷기 모임",
+          "성당이나 교회",
+          "서예 교실"
+        ]
+      },
+      "badges": [
+        "노인복지관",
+        "걷기 모임"
+      ]
+    },
+    {
+      "id": 31,
+      "section": "law1",
+      "narration": "둘째, 갈 때마다 비슷한 자리에 앉으세요. 매번 같은 사람과 마주쳐야 낯선 얼굴이 아는 얼굴로 바뀝니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "비슷한 자리에 앉기",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "같은 자리",
+            "desc": "갈 때마다"
+          },
+          {
+            "title": "같은 사람",
+            "desc": "매번 마주침"
+          },
+          {
+            "title": "아는 얼굴",
+            "desc": "낯설지 않게"
+          }
+        ]
+      },
+      "badges": [
+        "비슷한 자리",
+        "아는 얼굴"
+      ]
+    },
+    {
+      "id": 32,
+      "section": "law1",
+      "narration": "셋째, 처음 몇 번은 인사만 해도 충분합니다. 무슨 말을 해야 하나 부담이 크면, 결국 그 자리에 나가지 않게 됩니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "인사만 해도 충분",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 생각하면",
+          "tone": "bad",
+          "lines": [
+            "무슨 말을 해야 하나"
+          ]
+        },
+        "b": {
+          "label": "이렇게 생각하면",
+          "tone": "good",
+          "lines": [
+            "인사만 해도 충분"
+          ]
+        }
+      },
+      "badges": [
+        "인사만",
+        "부담이"
+      ]
+    },
+    {
+      "id": 33,
+      "section": "law1",
+      "narration": "처음 보자마자 어디 사세요, 자제분은 뭐 하세요 하고 묻기보다, 지난주에도 오셨지요 한마디가 훨씬 편안합니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "첫 말은 가볍게",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 물으면",
+          "tone": "bad",
+          "lines": [
+            "어디 사세요",
+            "자제분은 뭐 하세요"
+          ]
+        },
+        "b": {
+          "label": "이렇게 건네면",
+          "tone": "good",
+          "lines": [
+            "지난주에도 오셨지요"
+          ]
+        }
+      },
+      "badges": [
+        "지난주에도",
+        "편안합니다"
+      ]
+    },
+    {
+      "id": 34,
+      "section": "law1",
+      "narration": "이렇게 같은 자리에서 몇 주만 지나도, 상대도 여러분을 반가운 얼굴로 기억하기 시작합니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "반가운 얼굴",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "몇 주만 지나도\n반가운 얼굴"
+      },
+      "badges": [
+        "몇 주만",
+        "반가운"
+      ]
+    },
+    {
+      "id": 35,
+      "section": "law1",
+      "narration": "캔자스대학교 연구를 떠올려 보세요. 일주일에 2시간씩 함께하면, 반년이면 가벼운 친구가 되는 50시간에 가까워집니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "반년이면 50시간",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "일주일에 2시간\n반년이면 50시간"
+      },
+      "badges": [
+        "2시간씩",
+        "50시간"
+      ]
+    },
+    {
+      "id": 36,
+      "section": "law1",
+      "narration": "법칙 1을 한 줄로 줄이면, 친구는 찾아다니는 것이 아니라 같은 자리에서 자라는 것입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "법칙 1 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구는 같은 자리에서\n자랍니다"
+      },
+      "badges": [
+        "같은 자리에서",
+        "자라는"
+      ]
+    },
+    {
+      "id": 37,
+      "section": "law2",
+      "narration": "법칙 2, 상대는 생각보다 나를 더 좋아한다입니다. 코넬대학교와 예일대학교 연구진이 에식스대학교 등과 함께 한 실험입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "생각보다 나를 좋아한다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "상대는 생각보다\n나를 더 좋아한다"
+      },
+      "badges": [
+        "코넬대학교",
+        "예일대학교"
+      ]
+    },
+    {
+      "id": 38,
+      "section": "law2",
+      "narration": "처음 만난 두 사람에게 5분 동안 고향이나 취미 같은 가벼운 이야기를 나누게 했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "5분 대화",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "처음 만남",
+            "desc": "낯선 두 사람"
+          },
+          {
+            "title": "5분 대화",
+            "desc": "고향이나 취미"
+          },
+          {
+            "title": "점수 매기기",
+            "desc": "대화가 끝난 뒤"
+          }
+        ]
+      },
+      "badges": [
+        "5분",
+        "취미"
+      ]
+    },
+    {
+      "id": 39,
+      "section": "law2",
+      "narration": "대화가 끝난 뒤, 내가 상대를 얼마나 좋아하는지와 상대가 나를 얼마나 좋아할 것 같은지를 7점 만점으로 적게 했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "7점 만점 점수",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "질문 하나",
+          "tone": "bad",
+          "lines": [
+            "나는 상대가 얼마나 좋은가"
+          ]
+        },
+        "b": {
+          "label": "질문 둘",
+          "tone": "good",
+          "lines": [
+            "상대는 내가 얼마나 좋을까"
+          ]
+        }
+      },
+      "badges": [
+        "7점",
+        "만점"
+      ]
+    },
+    {
+      "id": 40,
+      "section": "law2",
+      "narration": "내가 상대를 좋아하는 점수는 평균 5.82점이었지만, 상대가 나를 좋아할 거라는 예상은 5.17점에 그쳤습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "낮게 짐작한 호감",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "코넬대학교·예일대학교 연구",
+        "bars": [
+          {
+            "label": "내가 상대를 좋아함",
+            "value": 5.82
+          },
+          {
+            "label": "상대가 나를 좋아할 것 같음",
+            "value": 5.17,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "5.82점",
+        "5.17점"
+      ]
+    },
+    {
+      "id": 41,
+      "section": "law2",
+      "narration": "에식스대학교 강좌의 어른 100명도, 상대가 흥미롭다는 점수는 4.3점, 내가 흥미로웠을 거라는 짐작은 3.61점이었습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "에식스대학교 강좌",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "에식스대학교 연구",
+        "bars": [
+          {
+            "label": "상대가 흥미로움",
+            "value": 4.3
+          },
+          {
+            "label": "내가 흥미로웠을 것 같음",
+            "value": 3.61,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "100명",
+        "4.3점",
+        "3.61점"
+      ]
+    },
+    {
+      "id": 42,
+      "section": "law2",
+      "narration": "실제로는 상대도 나를 꽤 좋아했는데, 우리는 그것을 낮게 짐작한 것입니다. 연구진은 이것을 호감의 차이라고 불렀습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "호감의 차이",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "호감의 차이\n상대는 나를 더 좋아한다"
+      },
+      "badges": [
+        "낮게",
+        "호감의 차이"
+      ]
+    },
+    {
+      "id": 43,
+      "section": "law2",
+      "narration": "이 차이는 금방 사라지지도 않았습니다. 예일대학교 신입생 102명을 살폈더니, 같은 방 친구끼리도 5개월이 넘게 이어졌습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "5개월이 지나도",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "같은 방 친구끼리도\n5개월이 넘게"
+      },
+      "badges": [
+        "102명",
+        "5개월이"
+      ]
+    },
+    {
+      "id": 44,
+      "section": "law2",
+      "narration": "왜 그럴까요. 대화가 끝나면 우리는 내가 했던 어색한 말, 말이 끊겼던 순간만 자꾸 되짚기 때문입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "think",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "왜 낮게 짐작할까",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대화가 끝남",
+            "desc": "헤어진 뒤"
+          },
+          {
+            "title": "되짚기",
+            "desc": "어색했던 말"
+          },
+          {
+            "title": "단정",
+            "desc": "나를 별로라 여겼다"
+          }
+        ]
+      },
+      "badges": [
+        "어색한 말",
+        "되짚기"
+      ]
+    },
+    {
+      "id": 45,
+      "section": "law2",
+      "narration": "상대는 그 순간을 기억하지도 못하는데, 나 혼자 그 장면을 곱씹으며 저 사람은 나를 별로라고 여겼을 거라 단정합니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "나 혼자 곱씹는 장면",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "상대는 기억도\n못 하는 장면"
+      },
+      "badges": [
+        "곱씹으며",
+        "단정합니다"
+      ]
+    },
+    {
+      "id": 46,
+      "section": "law2",
+      "narration": "나이가 들수록 이 걱정은 더 커지기 쉽습니다. 나 같은 늙은이를 누가 반기겠나 싶은 마음이 먼저 앞서니까요.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "나이가 들수록",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "누가 나를 반기겠나"
+      },
+      "badges": [
+        "걱정은",
+        "반기겠나"
+      ]
+    },
+    {
+      "id": 47,
+      "section": "law2",
+      "narration": "그 결과 좋았던 만남이 한 번으로 끝납니다. 양쪽 모두 상대가 먼저 연락하기를 기다리기 때문입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "한 번으로 끝나는 만남",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "좋은 만남",
+            "desc": "즐거운 대화"
+          },
+          {
+            "title": "서로 기다림",
+            "desc": "먼저 하겠지"
+          },
+          {
+            "title": "끝",
+            "desc": "한 번으로"
+          }
+        ]
+      },
+      "badges": [
+        "한 번으로",
+        "기다리기"
+      ]
+    },
+    {
+      "id": 48,
+      "section": "law2",
+      "narration": "실천은 이렇게 하세요. 즐거운 대화를 나눴다면, 헤어질 때 다음 만남을 먼저 청하는 사람이 되십시오.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "다음을 먼저 청하기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "다음 만남을\n먼저 청하세요"
+      },
+      "badges": [
+        "헤어질",
+        "먼저 청하는"
+      ]
+    },
+    {
+      "id": 49,
+      "section": "law2",
+      "narration": "오늘 즐거웠습니다 하고 끝내기보다, 다음 주에도 여기서 뵈어요, 끝나고 차 한잔하실래요 하고 한 걸음 더 나가 보세요.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "한 걸음 더",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 끝내면",
+          "tone": "bad",
+          "lines": [
+            "오늘 즐거웠습니다"
+          ]
+        },
+        "b": {
+          "label": "이렇게 청하면",
+          "tone": "good",
+          "lines": [
+            "다음 주에도 여기서 뵈어요",
+            "끝나고 차 한잔하실래요"
+          ]
+        }
+      },
+      "badges": [
+        "다음 주에도",
+        "차 한잔하실래요"
+      ]
+    },
+    {
+      "id": 50,
+      "section": "law2",
+      "narration": "거절당하면 어쩌나 싶으시지요. 하지만 연구대로라면 상대도 여러분을 생각보다 좋게 보고 있을 가능성이 큽니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "거절이 걱정될 때",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "상대도 여러분을\n좋게 보고 있습니다"
+      },
+      "badges": [
+        "거절당하면",
+        "생각보다"
+      ]
+    },
+    {
+      "id": 51,
+      "section": "law2",
+      "narration": "오늘은 바빠서요 하는 답이 와도, 그럼 됐어요 하고 서운해하기보다 그럼 다음에 또 여쭐게요 하고 웃으며 넘기면 됩니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "웃으며 넘기기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 받으면",
+          "tone": "bad",
+          "lines": [
+            "그럼 됐어요"
+          ]
+        },
+        "b": {
+          "label": "이렇게 넘기면",
+          "tone": "good",
+          "lines": [
+            "그럼 다음에 또 여쭐게요"
+          ]
+        }
+      },
+      "badges": [
+        "바빠서요",
+        "다음에"
+      ]
+    },
+    {
+      "id": 52,
+      "section": "law2",
+      "narration": "그리고 연락처를 주고받으세요. 다음 모임 전날, 내일 뵙겠습니다 한 줄이면 충분합니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "연락처와 한 줄 문자",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "연락처",
+            "desc": "주고받기"
+          },
+          {
+            "title": "전날 문자",
+            "desc": "내일 뵙겠습니다"
+          },
+          {
+            "title": "다시 만남",
+            "desc": "반가운 얼굴"
+          }
+        ]
+      },
+      "badges": [
+        "연락처",
+        "내일 뵙겠습니다"
+      ]
+    },
+    {
+      "id": 53,
+      "section": "law2",
+      "narration": "이런 작은 청함이 쌓이면, 같은 자리에서 만나던 사람이 따로 만나는 사람이 됩니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "따로 만나는 사람",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "같은 자리",
+            "desc": "만나던 사람"
+          },
+          {
+            "title": "작은 청함",
+            "desc": "차 한잔"
+          },
+          {
+            "title": "따로 만남",
+            "desc": "친구의 시작"
+          }
+        ]
+      },
+      "badges": [
+        "청함이",
+        "따로"
+      ]
+    },
+    {
+      "id": 54,
+      "section": "law2",
+      "narration": "기억하세요. 대화가 끝난 뒤 드는 저 사람이 나를 별로라고 여겼을 거라는 생각은, 대부분 사실이 아닙니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "기억할 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "나를 별로라 여겼다는 생각\n대부분 사실이 아닙니다"
+      },
+      "badges": [
+        "별로라고",
+        "사실이"
+      ]
+    },
+    {
+      "id": 55,
+      "section": "law3",
+      "narration": "법칙 3, 아는 사이는 내 이야기를 조금씩 나눌 때 친구가 됩니다. 미국 뉴욕주립대학교 아론 교수의 실험입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "조금씩 내 이야기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "내 이야기를 조금씩\n나눌 때 친구가 된다"
+      },
+      "badges": [
+        "조금씩",
+        "뉴욕주립대학교"
+      ]
+    },
+    {
+      "id": 56,
+      "section": "law3",
+      "narration": "처음 만난 두 사람을 짝지어 45분 동안 대화하게 했는데, 한쪽은 날씨나 취미 같은 가벼운 잡담만 나눴습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "잡담만 나눈 쪽",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "45분 동안\n가벼운 잡담만"
+      },
+      "badges": [
+        "45분",
+        "잡담만"
+      ]
+    },
+    {
+      "id": 57,
+      "section": "law3",
+      "narration": "다른 쪽은 질문이 조금씩 깊어지게 짰습니다. 처음엔 가볍게 시작해, 점점 소중한 기억과 고마운 일 이야기로 넘어갔습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "점점 깊어지는 질문",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "가벼운 질문",
+            "desc": "처음 시작"
+          },
+          {
+            "title": "소중한 기억",
+            "desc": "지나온 이야기"
+          },
+          {
+            "title": "고마운 일",
+            "desc": "마음속 이야기"
+          }
+        ]
+      },
+      "badges": [
+        "깊어지게",
+        "소중한 기억"
+      ]
+    },
+    {
+      "id": 58,
+      "section": "law3",
+      "narration": "45분 뒤 서로 얼마나 가깝게 느끼는지 물었더니, 점점 깊어지는 대화를 나눈 쪽이 잡담만 나눈 쪽보다 확실히 더 가까워졌습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "더 가까워진 쪽",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "잡담만 나눈 쪽",
+          "tone": "bad",
+          "lines": [
+            "그저 아는 사이"
+          ]
+        },
+        "b": {
+          "label": "깊어지는 대화를 나눈 쪽",
+          "tone": "good",
+          "lines": [
+            "확실히 더 가까워졌다"
+          ]
+        }
+      },
+      "badges": [
+        "45분",
+        "가까워졌습니다"
+      ]
+    },
+    {
+      "id": 59,
+      "section": "law3",
+      "narration": "가까워지는 데 필요한 것은 긴 세월만이 아니었습니다. 서로 마음을 한 겹씩 열어 보이는 순서가 있었던 것입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "마음을 여는 순서",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "마음을 한 겹씩\n여는 순서"
+      },
+      "badges": [
+        "세월만이",
+        "한 겹씩"
+      ]
+    },
+    {
+      "id": 60,
+      "section": "law3",
+      "narration": "심리학에서는 이를 마음 열기의 주고받기라고 합니다. 한 사람이 조금 꺼내면, 상대도 그만큼 꺼내며 믿음이 쌓입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "주고받는 마음 열기",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "내가 조금",
+            "desc": "꺼내기"
+          },
+          {
+            "title": "상대도 그만큼",
+            "desc": "꺼내기"
+          },
+          {
+            "title": "믿음",
+            "desc": "쌓이기"
+          }
+        ]
+      },
+      "badges": [
+        "주고받기",
+        "믿음이"
+      ]
+    },
+    {
+      "id": 61,
+      "section": "law3",
+      "narration": "중요한 것은 조금씩이라는 점입니다. 처음부터 집안 걱정이나 병원 이야기를 다 털어놓으면 상대가 오히려 부담을 느낍니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "한꺼번에는 부담",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "처음부터 다 털어놓으면",
+          "tone": "bad",
+          "lines": [
+            "집안 걱정",
+            "병원 이야기"
+          ]
+        },
+        "b": {
+          "label": "조금씩 꺼내면",
+          "tone": "good",
+          "lines": [
+            "상대도 편안하다"
+          ]
+        }
+      },
+      "badges": [
+        "조금씩이라는",
+        "부담을"
+      ]
+    },
+    {
+      "id": 62,
+      "section": "law3",
+      "narration": "반대로 몇 달이 지나도 날씨 이야기만 하면, 아는 사이에서 더 나아가지 못합니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "날씨 이야기만",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "몇 달째\n날씨 이야기만"
+      },
+      "badges": [
+        "날씨",
+        "아는 사이에서"
+      ]
+    },
+    {
+      "id": 63,
+      "section": "law3",
+      "narration": "실천은 세 계단입니다. 첫 계단은 취향입니다. 저는 아침 산책을 좋아해요 처럼 작은 좋아함을 나눕니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "세 계단",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "첫 계단",
+            "desc": "취향"
+          },
+          {
+            "title": "두 번째 계단",
+            "desc": "추억"
+          },
+          {
+            "title": "세 번째 계단",
+            "desc": "작은 고민"
+          }
+        ]
+      },
+      "badges": [
+        "세 계단",
+        "취향"
+      ]
+    },
+    {
+      "id": 64,
+      "section": "law3",
+      "narration": "두 번째 계단은 추억입니다. 젊을 때 저는 시장에서 장사를 했어요 처럼, 지나온 이야기를 한 토막 들려줍니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "두 번째 계단 추억",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "젊을 때 저는\n시장에서 장사를 했어요"
+      },
+      "badges": [
+        "추억",
+        "한 토막"
+      ]
+    },
+    {
+      "id": 65,
+      "section": "law3",
+      "narration": "세 번째 계단은 작은 고민입니다. 요즘 무릎이 시원찮아서 걱정이에요 정도의, 가볍지만 진솔한 마음입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "세 번째 계단 작은 고민",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "요즘 무릎이\n시원찮아서 걱정이에요"
+      },
+      "badges": [
+        "작은 고민",
+        "진솔한"
+      ]
+    },
+    {
+      "id": 66,
+      "section": "law3",
+      "narration": "그리고 상대가 꺼낸 만큼 물어보세요. 그건 그렇고 날이 춥네요 하고 넘기기보다, 그래서 어떻게 되셨어요 하고 이어 물으면 됩니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "꺼낸 만큼 물어보기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 넘기면",
+          "tone": "bad",
+          "lines": [
+            "그건 그렇고 날이 춥네요"
+          ]
+        },
+        "b": {
+          "label": "이렇게 이어 물으면",
+          "tone": "good",
+          "lines": [
+            "그래서 어떻게 되셨어요"
+          ]
+        }
+      },
+      "badges": [
+        "물어보세요",
+        "이어"
+      ]
+    },
+    {
+      "id": 67,
+      "section": "law3",
+      "narration": "상대가 속 이야기를 꺼냈을 때, 저도 그랬어요 하고 내 이야기로 가져가기보다, 그 마음 알 것 같아요 하고 조금 더 들어 주세요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "더 들어 주기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 가져가면",
+          "tone": "bad",
+          "lines": [
+            "저도 그랬어요"
+          ]
+        },
+        "b": {
+          "label": "이렇게 들어 주면",
+          "tone": "good",
+          "lines": [
+            "그 마음 알 것 같아요"
+          ]
+        }
+      },
+      "badges": [
+        "가져가기보다",
+        "들어"
+      ]
+    },
+    {
+      "id": 68,
+      "section": "law3",
+      "narration": "이렇게 한 계단씩 오르며 주고받다 보면, 같은 자리의 아는 얼굴이 마음을 나누는 친구가 됩니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "마음을 나누는 친구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "아는 얼굴이\n마음을 나누는 친구로"
+      },
+      "badges": [
+        "한 계단씩",
+        "마음을 나누는"
+      ]
+    },
+    {
+      "id": 69,
+      "section": "law3",
+      "narration": "법칙 3을 한 줄로 줄이면, 친구는 한 번에 다 여는 사이가 아니라 한 겹씩 서로 여는 사이입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "법칙 3 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구는 한 겹씩\n서로 여는 사이"
+      },
+      "badges": [
+        "한 번에",
+        "한 겹씩"
+      ]
+    },
+    {
+      "id": 70,
+      "section": "summary",
+      "narration": "오늘 이야기를 정리해 보겠습니다. 친구가 줄어드는 것은 여러분 탓이 아니라, 마주치는 자리가 사라졌기 때문입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "default",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "오늘의 정리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "여러분 탓이 아닙니다\n자리가 사라졌을 뿐"
+      },
+      "badges": [
+        "탓이",
+        "자리가"
+      ]
+    },
+    {
+      "id": 71,
+      "section": "summary",
+      "narration": "법칙 1, 일주일에 한 번 같은 요일 같은 시간에, 같은 얼굴을 만나는 자리를 하나 만드세요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "법칙 1 정리",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "같은 요일",
+            "desc": "일주일에 한 번"
+          },
+          {
+            "title": "같은 시간",
+            "desc": "꾸준히"
+          },
+          {
+            "title": "같은 얼굴",
+            "desc": "인사부터"
+          }
+        ]
+      },
+      "badges": [
+        "같은 요일",
+        "같은 얼굴"
+      ]
+    },
+    {
+      "id": 72,
+      "section": "summary",
+      "narration": "법칙 2, 즐거웠다면 헤어질 때 다음 만남을 먼저 청하세요. 상대는 생각보다 여러분을 좋아합니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "법칙 2 정리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "다음 만남을 먼저",
+        "points": [
+          "상대는 생각보다 나를 좋아한다"
+        ]
+      },
+      "badges": [
+        "먼저 청하세요",
+        "생각보다"
+      ]
+    },
+    {
+      "id": 73,
+      "section": "summary",
+      "narration": "법칙 3, 취향과 추억과 작은 고민을 한 계단씩 꺼내고, 상대의 이야기를 이어 물으세요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "법칙 3 정리",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "취향",
+            "desc": "작은 좋아함"
+          },
+          {
+            "title": "추억",
+            "desc": "지나온 이야기"
+          },
+          {
+            "title": "작은 고민",
+            "desc": "진솔한 마음"
+          }
+        ]
+      },
+      "badges": [
+        "취향",
+        "이어 물으세요"
+      ]
+    },
+    {
+      "id": 74,
+      "section": "summary",
+      "narration": "이 세 가지를 꿰는 한 줄은 이것입니다. 친구는 운이 아니라, 자리와 청함과 이야기로 만들어집니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "오늘의 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구는 자리와 청함과\n이야기로 만들어집니다",
+        "points": [
+          "자주 마주치는 자리",
+          "다음 만남을 먼저 청함",
+          "한 겹씩 나누는 이야기"
+        ]
+      },
+      "badges": [
+        "운이",
+        "자리와",
+        "이야기로"
+      ]
+    },
+    {
+      "id": 75,
+      "section": "summary",
+      "narration": "기억하실 숫자도 하나 있습니다. 가벼운 친구가 되기까지 약 50시간, 일주일에 2시간이면 반년입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "기억할 숫자",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "50시간\n일주일에 2시간이면 반년"
+      },
+      "badges": [
+        "50시간",
+        "2시간이면"
+      ]
+    },
+    {
+      "id": 76,
+      "section": "summary",
+      "narration": "그 50시간 동안 여러분이 할 일은 대단한 말솜씨가 아니라, 꾸준히 그 자리에 나가는 것뿐입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "말솜씨보다 꾸준함",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "필요 없는 것",
+          "tone": "bad",
+          "lines": [
+            "대단한 말솜씨"
+          ]
+        },
+        "b": {
+          "label": "필요한 것",
+          "tone": "good",
+          "lines": [
+            "꾸준히 그 자리에 나가기"
+          ]
+        }
+      },
+      "badges": [
+        "말솜씨",
+        "꾸준히"
+      ]
+    },
+    {
+      "id": 77,
+      "section": "summary",
+      "narration": "70세 이상 어르신 연구에서 보았듯, 친구는 여러분의 건강과 행복을 지키는 든든한 울타리가 됩니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "든든한 울타리",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "친구는 든든한\n울타리입니다"
+      },
+      "badges": [
+        "70세",
+        "울타리가"
+      ]
+    },
+    {
+      "id": 78,
+      "section": "summary",
+      "narration": "늦었다고 생각하실 필요는 없습니다. 오늘 정한 그 자리에서, 다음 주에 다시 만날 첫 얼굴이 기다리고 있습니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "다음 주의 첫 얼굴",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "다음 주에 다시 만날\n첫 얼굴"
+      },
+      "badges": [
+        "늦었다고",
+        "첫 얼굴이"
+      ]
+    },
+    {
+      "id": 79,
+      "section": "cta",
+      "narration": "수많은 사람을 만나고 떠나보내며 여기까지 오신 여러분의 세월은, 그 자체로 귀한 이야깃거리입니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "여러분의 세월",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "여러분의 세월은\n귀한 이야깃거리"
+      },
+      "badges": [
+        "세월은",
+        "귀한"
+      ]
+    },
+    {
+      "id": 80,
+      "section": "cta",
+      "narration": "그 이야기를 들어 줄 새 친구가 아직 여러분을 기다리고 있습니다. 오늘 이야기가 그 첫걸음이 되면 좋겠습니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "첫걸음",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "새 친구가\n기다리고 있습니다"
+      },
+      "badges": [
+        "새 친구가",
+        "첫걸음이"
+      ]
+    },
+    {
+      "id": 81,
+      "section": "cta",
+      "narration": "여러분은 나이 들어 새로 사귄 친구가 있으신가요? 어디서, 어떻게 가까워지셨는지 댓글로 들려주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "댓글로 들려주세요",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "나이 들어 사귄 친구\n어디서 가까워지셨나요"
+      },
+      "badges": [
+        "새로 사귄",
+        "댓글로"
+      ]
+    },
+    {
+      "id": 82,
+      "section": "cta",
+      "narration": "여러분의 경험이, 지금 혼자 망설이고 계신 다른 분께는 큰 용기가 됩니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "다른 분께 용기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "여러분의 경험이\n큰 용기가 됩니다"
+      },
+      "badges": [
+        "경험이",
+        "용기가"
+      ]
+    },
+    {
+      "id": 83,
+      "section": "cta",
+      "narration": "황혼의 대화법은 노년의 관계를 살리는 말을 연구로 전해 드립니다. 도움이 되셨다면 구독으로 함께해 주세요. 다음 이야기에서 뵙겠습니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "다음 이야기에서",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "황혼의 대화법\n다음 이야기에서 뵙겠습니다"
+      },
+      "badges": [
+        "황혼의 대화법",
+        "구독으로"
+      ]
+    }
+  ]
+}
