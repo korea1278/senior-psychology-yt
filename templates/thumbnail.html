@@ -28,14 +28,16 @@
   · 예전 형식(top_highlight, line2_white, line3_white, bottom_badge, bottom_red, icon_type)도 읽는다.
 -->
 <style>
+  /* 참고 썸네일과 같은 계열의 굵은 고딕: Pretendard Black (SIL OFL 1.1, assets/fonts/Pretendard-LICENSE.txt) */
+  @font-face { font-family: "Pretendard Thumb"; src: url("../assets/fonts/Pretendard-Black.ttf") format("truetype"); font-weight: 900; }
   html, body { margin: 0; padding: 0; background: #000000; }
   #thumb {
     position: relative; width: 1280px; height: 720px; overflow: hidden; background: #000000;
-    font-family: "Noto Sans CJK KR Black", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-family: "Pretendard Thumb", "Noto Sans CJK KR Black", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-weight: 900; -webkit-font-smoothing: antialiased;
   }
   #copy { position: absolute; inset: 0; z-index: 2; }
-  .row { position: absolute; left: 16px; transform-origin: 0 0; white-space: nowrap; line-height: 1.02; letter-spacing: -0.055em; }
+  .row { position: absolute; left: 16px; transform-origin: 0 0; white-space: nowrap; line-height: 1.02; letter-spacing: -0.04em; }
   .row .t { display: inline-block; }
   .row.white .t  { color: #FFFFFF; }
   .row.yellow .t { color: #FFE100; }
@@ -87,6 +89,8 @@
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
+  // 썸네일 폰트를 페이지가 열리자마자 불러 둔다 (build_video.py 는 document.fonts.ready 를 기다린 뒤 글자를 잰다)
+  document.fonts.load('900 100px "Pretendard Thumb"', "가나다0");
   const L = "#3E2C1E";   // 굵은 갈색 외곽선 (영상 캐릭터와 같은 플랫 카툰 스타일)
 
   /* ---------- 노인 인물 (머리+상반신). x,y = 얼굴 중심, look = 눈동자 방향(-1 왼쪽, 1 오른쪽) ---------- */
@@ -321,7 +325,7 @@
       return tot;
     };
     let h = layout();
-    while (h < avail * 0.96 && sx > 0.84) { sx = +(sx - 0.02).toFixed(2); h = layout(); }   // 장평을 좁혀 글자를 키움
+    while (h < avail * 0.96 && sx > 0.9) { sx = +(sx - 0.02).toFixed(2); h = layout(); }   // 장평을 좁혀 글자를 키움
     let sy = 1;
     if (h > avail) {
       const k = avail / h;
