@@ -1,0 +1,13 @@
+{
+  "rows": [
+    { "style": "yellow", "text": "60대 이후 부모라면" },
+    { "style": "white", "text": "자식이 전화를 피하는 건" },
+    { "style": "white", "text": "싫어서가 아닙니다" },
+    { "style": "badge_red", "badge": "하버드·텍사스대 연구가 밝힌", "badge_color": "white", "text": "'첫마디'" }
+  ],
+  "art": "phone_wait",
+  "art_pos": "below",
+  "arrow": true,
+  "owl_pose": "think",
+  "owl_size": "small"
+}
