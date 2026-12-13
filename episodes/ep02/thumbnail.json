@@ -1,0 +1,11 @@
+{
+  "rows": [
+    { "style": "yellow", "text": "30년 부부가 신혼보다" },
+    { "style": "white", "text": "더 많이 헤어졌다" },
+    { "style": "box", "text": "은퇴 후 하루 종일 함께" },
+    { "style": "badge_red", "badge": "코넬·버클리 연구가 밝힌", "text": "'이 두 마디'" }
+  ],
+  "art": "couple_apart",
+  "arrow": true,
+  "owl_pose": "warning"
+}

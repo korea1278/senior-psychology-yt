@@ -71,6 +71,8 @@ VISUAL_ALIASES = {
 THUMB_FIELDS = ["top_highlight", "line2_white", "line3_white", "bottom_badge", "bottom_red", "icon_type", "owl_pose"]
 THUMB_TEXT_FIELDS = THUMB_FIELDS[:5]
 THUMB_ICONS = ["teacup", "hourglass", "heart", "brain", "clock", "letter"]
+THUMB_ARTS = ["couple_apart", "couple_happy", "phone_wait"]          # templates/thumbnail.html 의 ART 그림
+THUMB_ROW_STYLES = ["yellow", "white", "box", "red", "badge_red"]
 THUMB_QUOTES = "'‘’"   # 강조용 작은따옴표만 허용 ('이것', '이때'). ? ~ ! 등은 금지
 THUMB_MIDDOT = "·"       # 가운뎃점은 4행 출처 배지(bottom_badge)에서 기관을 묶을 때만 허용
 
@@ -920,43 +922,82 @@ def parse_only(spec: str | None, n: int) -> list[int]:
 # ---------------------------------------------------------------------------
 # 썸네일 (templates/thumbnail.html → thumbnail.png, 1280x720)
 # ---------------------------------------------------------------------------
+def thumb_texts(thumb: dict) -> list[tuple[str, str, bool]]:
+    """(위치, 글자, 가운뎃점 허용) 목록. 새 형식(rows)과 예전 4단 형식 모두 지원."""
+    rows = thumb.get("rows")
+    if isinstance(rows, list) and rows:
+        out = []
+        for i, r in enumerate(rows):
+            r = r if isinstance(r, dict) else {"text": str(r)}
+            out.append((f"rows[{i}].text", str(r.get("text", "")), False))
+            if r.get("badge"):
+                out.append((f"rows[{i}].badge", str(r.get("badge", "")), True))
+        return out
+    return [(k, str(thumb.get(k, "")), k == "bottom_badge") for k in THUMB_TEXT_FIELDS]
+
+
+def thumb_badges(thumb: dict) -> list[str]:
+    rows = thumb.get("rows")
+    if isinstance(rows, list) and rows:
+        return [str(r.get("badge", "")) for r in rows if isinstance(r, dict) and r.get("badge")]
+    return [str(thumb.get("bottom_badge", ""))]
+
+
 def check_thumbnail(thumb: dict, scenes: list[dict]) -> list[str]:
     """썸네일 카피 규칙 검사. 렌더링은 막지 않고 경고만 냅니다."""
     issues: list[str] = []
-    for k in THUMB_FIELDS:
-        if not str(thumb.get(k, "")).strip():
-            issues.append(f"thumbnail.{k} 가 비어 있습니다.")
-    icon = str(thumb.get("icon_type", "")).strip()
-    if icon and icon not in THUMB_ICONS:
-        issues.append(f"thumbnail.icon_type '{icon}' 는 없는 아이콘 → teacup (가능: {', '.join(THUMB_ICONS)})")
+    rows = thumb.get("rows")
+    if isinstance(rows, list) and rows:
+        if not 3 <= len(rows) <= 5:
+            issues.append(f"thumbnail.rows 는 3~5줄이 좋습니다 (지금 {len(rows)}줄)")
+        for i, r in enumerate(rows):
+            st = (r or {}).get("style") if isinstance(r, dict) else None
+            if st not in THUMB_ROW_STYLES:
+                issues.append(f"thumbnail.rows[{i}].style '{st}' 는 없는 스타일 → white (가능: {', '.join(THUMB_ROW_STYLES)})")
+        art = str(thumb.get("art", "")).strip()
+        if not art:
+            issues.append("thumbnail.art 가 비어 있습니다 (오른쪽 위 그림).")
+        elif art not in THUMB_ARTS + THUMB_ICONS:
+            issues.append(f"thumbnail.art '{art}' 는 없는 그림 → teacup (가능: {', '.join(THUMB_ARTS + THUMB_ICONS)})")
+        if not str(thumb.get("owl_pose", "")).strip():
+            issues.append("thumbnail.owl_pose 가 비어 있습니다.")
+    else:
+        for k in THUMB_FIELDS:
+            if not str(thumb.get(k, "")).strip():
+                issues.append(f"thumbnail.{k} 가 비어 있습니다.")
+        icon = str(thumb.get("icon_type", "")).strip()
+        if icon and icon not in THUMB_ICONS + THUMB_ARTS:
+            issues.append(f"thumbnail.icon_type '{icon}' 는 없는 아이콘 → teacup (가능: {', '.join(THUMB_ICONS)})")
     pose = str(thumb.get("owl_pose", "")).strip()
     if pose and pose not in POSES:
         issues.append(f"thumbnail.owl_pose '{pose}' 는 없는 포즈 → empathy (가능: {', '.join(POSES)})")
 
     pairs = 0
-    for k in THUMB_TEXT_FIELDS:
-        text = str(thumb.get(k, ""))
-        ok = THUMB_QUOTES + (THUMB_MIDDOT if k == "bottom_badge" else "")
+    for where, text, middot_ok in thumb_texts(thumb):
+        ok = THUMB_QUOTES + (THUMB_MIDDOT if middot_ok else "")
         bad = sorted({ch for ch in text if not (ch.isalnum() or ch.isspace() or ch in ok)})
         if bad:
-            issues.append(f"thumbnail.{k}: 쓸 수 없는 기호 {' '.join(bad)} "
+            issues.append(f"thumbnail.{where}: 쓸 수 없는 기호 {' '.join(bad)} "
                           f"(강조용 작은따옴표 '...' 만 허용, 가운뎃점은 출처 배지에서만)")
         if re.search(r"\d{1,2}\s*:\s*\d{2}", text):
-            issues.append(f"thumbnail.{k}: 재생 시간처럼 보이는 숫자('{text}')는 넣지 않습니다.")
+            issues.append(f"thumbnail.{where}: 재생 시간처럼 보이는 숫자('{text}')는 넣지 않습니다.")
         quotes = sum(text.count(q) for q in THUMB_QUOTES)
         if quotes % 2:
-            issues.append(f"thumbnail.{k}: 작은따옴표 짝이 맞지 않습니다('{text}').")
+            issues.append(f"thumbnail.{where}: 작은따옴표 짝이 맞지 않습니다('{text}').")
         pairs += quotes // 2
     if pairs > 2:
         issues.append(f"thumbnail: 강조 따옴표가 {pairs}쌍입니다 (규칙: 한 썸네일당 1~2쌍, 핵심 단어에만)")
 
-    # 배지에 적은 기관(예: 하버드·예일대)이 실제 나레이션에 나오는지 확인
+    # 배지에 적은 기관(예: 하버드·예일대, 코넬·버클리 연구가 밝힌)이 실제 나레이션에 나오는지 확인
     narr = compact(" ".join(str(s.get("narration", "")) for s in scenes))
-    for part in re.split(r"[·,/]", str(thumb.get("bottom_badge", ""))):
-        name = compact(part)
-        name = re.sub(r"(대학교|대학|대)$", "", name) if len(name) > 2 else name
-        if name and name not in narr:
-            issues.append(f"thumbnail.bottom_badge: '{part.strip()}' 가 나레이션에 나오지 않습니다 (영상 내용과 다른 출처 표기)")
+    for badge in thumb_badges(thumb):
+        for part in re.split(r"[·,/]", badge):
+            words = part.split()
+            if not words:
+                continue
+            name = re.sub(r"(대학교|대학|대|연구팀|연구|가|이|의)$", "", words[0]) if len(words[0]) > 2 else words[0]
+            if name and name not in narr:
+                issues.append(f"thumbnail 배지: '{words[0]}' 가 나레이션에 나오지 않습니다 (영상 내용과 다른 출처 표기)")
     return issues
 
 
@@ -1038,6 +1079,14 @@ def build_episode(scenes_path: Path, args) -> Path | None:
         log("일치 검사 통과: 배지·차트 수치가 모두 나레이션에 있습니다.")
 
     # 1-2) 썸네일 (TTS 없이 바로 만들 수 있으므로 먼저)
+    #      episodes/<ep>/thumbnail.json 이 있으면 scenes.json 의 "thumbnail" 대신 사용 (영상 재렌더 없이 썸네일만 고치기)
+    thumb_file = scenes_path.parent / "thumbnail.json"
+    if thumb_file.exists():
+        try:
+            doc["thumbnail"] = json.loads(thumb_file.read_text(encoding="utf-8-sig"))
+            log(f"썸네일 설정: {thumb_file.name} 사용")
+        except json.JSONDecodeError as e:
+            warn(f"{thumb_file} JSON 문법 오류 → scenes.json 의 thumbnail 사용: {e}")
     thumb_path = build_thumbnail(doc, scenes, work, required=args.thumbnail_only)
     if args.thumbnail_only:
         return thumb_path

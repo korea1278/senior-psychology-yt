@@ -87,13 +87,15 @@
 ────────────────────────────────────────
 {
   "thumbnail": {                               // 반드시 맨 위에 둔다 → thumbnail.png 자동 생성 (아래 5-1 규칙)
-    "top_highlight": "자식에게 서운한 진짜 이유",  // 1행: 노란 박스 + 검정 글씨
-    "line2_white": "60대 이후 부모가 놓친",      // 2행: 초대형 흰 글씨
-    "line3_white": "결정적 대화 습관",            // 3행: 초대형 흰 글씨
-    "bottom_badge": "하버드·펜실베이니아대",       // 4행 왼쪽: 노란 둥근 배지
-    "bottom_red": "'단 한 마디'",                // 4행 오른쪽: 흰 외곽선 초대형 빨간 글씨
-    "icon_type": "teacup",                     // teacup | hourglass | heart | brain | clock | letter
-    "owl_pose": "empathy"                      // 아래 character_pose 8종 중 하나
+    "rows": [                                  // 3~5줄, 위에서 아래로. 줄마다 style 을 골라 매번 다른 레이아웃을 만든다
+      { "style": "yellow", "text": "30년 부부가 신혼보다" },
+      { "style": "white",  "text": "더 많이 헤어졌다" },
+      { "style": "box",    "text": "은퇴 후 하루 종일 함께" },
+      { "style": "badge_red", "badge": "코넬·버클리 연구가 밝힌", "text": "'이 두 마디'" }
+    ],
+    "art": "couple_apart",                     // 오른쪽 위 그림 (5-1 T8)
+    "arrow": true,                             // 그림을 가리키는 빨간 화살표 (선택)
+    "owl_pose": "warning"                      // 아래 character_pose 8종 중 하나
   },
   "episode": "ep01",
   "title": "영상 제목",
@@ -119,31 +121,42 @@
 ────────────────────────────────────────
 5-1. 썸네일("thumbnail" 객체) 카피 규칙 — scenes.json 최상단에 반드시 포함
 ────────────────────────────────────────
-  화면 구성(1280x720, 템플릿 templates/thumbnail.html): 순수 검정 배경, 왼쪽 65% 에 4단 대형 타이포,
-  오른쪽 위 크림색 원 안에 아이콘, 오른쪽 아래 부엉이 상담가. 글자 크기는 줄 길이에 맞춰 자동으로 줄어든다.
+  화면 구성(1280x720, 템플릿 templates/thumbnail.html): 순수 검정 배경에 초대형 카피가 화면을 위아래 꽉 채우고,
+  오른쪽 위에 상황 그림(흰 테두리 사진 느낌) + 빨간 화살표, 오른쪽 아래에 부엉이 상담가가 크게 겹친다.
+  글자 크기·장평은 줄 길이에 맞춰 자동 조절된다. 이미 만든 영상의 썸네일만 고칠 때는 episodes/<ep>/thumbnail.json 에
+  같은 객체를 넣어 push 한다(영상·TTS 재렌더 없이 썸네일만 다시 만들어짐, thumbnail.json 이 scenes.json 보다 우선).
 
-  T1. 7개 필드(top_highlight, line2_white, line3_white, bottom_badge, bottom_red, icon_type, owl_pose)를 모두 채운다.
-  T2. 각 줄은 6~10자 이내의 강렬한 후킹 카피. 모바일 작은 화면에서도 한눈에 읽혀야 한다. 짧을수록 글자가 커진다.
+  줄 스타일(style) 5가지 — 에피소드마다 조합을 바꿔 매번 다른 인상을 준다
+    yellow    : 노란 글씨 (맨 윗줄 후킹, 대상 나이·상황)
+    white     : 흰 글씨 (설명·반전)
+    box       : 노란 띠 + 검정 글씨 (가장 중요한 문장, 1~2줄 연속으로 써도 좋다)
+    red       : 빨간 글씨 (결론·약속, 맨 아랫줄)
+    badge_red : 왼쪽 노란 배지(출처: "하버드가 찾은", "코넬·버클리 연구가 밝힌") + 오른쪽 초대형 빨간 글씨
+  '...' 안의 글자는 흰·노랑·박스 줄에서는 빨간색, 빨강 줄에서는 노란색으로 저절로 강조된다.
+
+  레이아웃 예시 (참고 썸네일 스타일, 매 편 다른 것을 고른다)
+    A 결과 공개형: yellow(나이·대상) / white / white / badge_red(출처 + '핵심어')
+    B 박스 강조형: yellow / box / box / red("5일 '이것'만 했다")
+    C 질문 반전형: white / box(궁금증 문장, 물음표 없이) / red / red
+    D 숫자 충격형: yellow(통계) / white / box / badge_red
+
+  T1. rows(3~5줄), art, owl_pose 를 채운다. 맨 윗줄 또는 둘째 줄에 대상 나이를 넣는다("60대 이후", "65세 이상", "70대").
+  T2. 각 줄은 6~12자. 짧을수록 글자가 커진다. 영상 내용과 다른 약속(과장·낚시)은 쓰지 않는다.
   T3. 특수기호: 쓸 수 있는 기호는 핵심 단어를 강조하는 작은따옴표(' ')뿐이다. 예: '이것', '이때', '단 한 마디'.
       한 썸네일에 1~2쌍, 가장 궁금증을 일으키는 단어에만 쓴다.
       물음표(?), 물결(~), 느낌표(!), 장식 기호(★ ◆ ▶ ♥ … 【】 등)는 모두 금지.
-      가운뎃점(·)은 4행 출처 배지에서 기관을 묶을 때만 쓴다(T5).
-  T4. 1행(top_highlight) 또는 2행(line2_white)에 대상 나이를 넣어 "내 이야기"로 느끼게 한다.
-      물결 없이 쓴다: "60대 이후", "65세 이상", "70대" ○ / "60~70대" ✗.
-      질문도 물음표 없이 평서형으로 끝낸다: "서운한 진짜 이유" ○ / "서운한 진짜 이유?" ✗.
-  T5. 4행 배지(bottom_badge)는 가운뎃점으로 출처를 묶는다(예: 하버드·펜실베이니아대).
-      배지에 적는 기관은 반드시 이번 영상 narration 에 실제로 인용된 기관이어야 한다(V2 와 같은 원칙, 렌더러가 자동 검사).
-  T6. 4행 빨간 핵심 키워드(bottom_red)는 작은따옴표로 감싼다(예: '단 한 마디', '이 습관').
-  T7. 썸네일에 재생 시간 숫자(예: 14:32)는 절대 넣지 않는다. 유튜브가 오른쪽 아래에 직접 표시한다.
-  T8. icon_type 은 주제에 맞게 고른다: teacup(대화·관계), hourglass(노화·시간), heart(사랑·서운함),
-      brain(뇌·기억·심리), clock(습관·루틴), letter(편지·연락·자식 소식).
-      owl_pose 는 보통 empathy(공감)·think(질문)·point_one(핵심 하나)·warning(주의) 중에서 고른다.
+      가운뎃점(·)은 badge 에서 기관을 묶을 때만 쓴다.
+  T4. 질문도 물음표 없이 평서형으로 끝낸다: "몇 시에 자야 할까" ○ / "몇 시에 자야 할까?" ✗.
+  T5. badge 에 적는 기관은 반드시 이번 영상 narration 에 실제로 인용된 기관이어야 한다(렌더러가 자동 검사).
+  T6. 썸네일에 재생 시간 숫자(예: 14:32)는 절대 넣지 않는다. 유튜브가 오른쪽 아래에 직접 표시한다.
+  T7. 숫자는 narration 에 나온 그대로 쓴다(V1 과 같은 원칙).
+  T8. art(오른쪽 위 그림)는 주제에 맞게 고른다:
+      couple_apart(등 돌린 노부부, 부부 갈등) · couple_happy(웃는 노부부, 화해·대화) · phone_wait(휴대폰을 든 어르신, 자식 연락)
+      또는 아이콘: teacup(대화·관계), hourglass(노화·시간), heart(사랑·서운함), brain(뇌·기억), clock(습관·잠), letter(편지·소식).
+      owl_pose 는 warning(충격)·think(궁금증)·point_one(핵심 하나)·empathy(공감) 중에서 문구 분위기에 맞춘다.
 
-  좋은 예: { "top_highlight": "60대 이후 필수", "line2_white": "자식이 떠나는", "line3_white": "진짜 이유",
-            "bottom_badge": "하버드·코넬대", "bottom_red": "'이 습관'", "icon_type": "heart", "owl_pose": "empathy" }
-            → 기호는 강조 따옴표 한 쌍과 배지의 가운뎃점뿐 (하버드·코넬대가 narration 에 나올 때만)
   나쁜 예: "60~70대" (물결), "진짜 이유?" (물음표), "★자식이 떠나는 이유!!★" (장식 기호),
-          "14분 순삭" (재생 시간), "서울대 연구" (narration 에 없는 기관)
+          "14분 순삭" (재생 시간), "서울대 연구" (narration 에 없는 기관), 매 편 같은 줄 구성 반복
 
 [bg_color 팔레트 — 구간이 바뀔 때만 색을 바꾼다]
   hook: peach / authority: sky / law1: mint / law2: lavender / law3: butter / summary: sage / cta: rose
@@ -267,6 +280,7 @@ http://localhost:8000/templates/scene.html?scenes=../episodes/ep01/scenes.json&i
 
 # 썸네일 미리보기 (브라우저) / 썸네일만 PNG 로 만들기
 http://localhost:8000/templates/thumbnail.html?scenes=../episodes/ep01/scenes.json
+http://localhost:8000/templates/thumbnail.html?thumb=../episodes/ep02/thumbnail.json
 python3 scripts/build_video.py episodes/ep01 --thumbnail-only
 
 # ElevenLabs 호출 없이 앞 3개 씬만 무음 테스트 렌더링

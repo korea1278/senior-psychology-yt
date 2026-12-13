@@ -2,12 +2,14 @@ name: Render Episode Video
 
 # episodes/<에피소드>/scenes.json 을 push 하면 자동으로 1080p MP4 를 렌더링해서
 # Actions 실행 화면 하단 "Artifacts" 에서 final_video.mp4 + thumbnail.png 를 한 번에 내려받을 수 있게 합니다.
+# episodes/<에피소드>/thumbnail.json 만 push 하면 영상은 건드리지 않고 썸네일만 다시 만듭니다 (TTS 미사용, 1분 안팎).
 # 수동 실행: Actions → Render Episode Video → Run workflow → 에피소드 폴더(예: episodes/ep01) 입력
 
 on:
   push:
     paths:
       - "episodes/**/scenes.json"
+      - "episodes/**/thumbnail.json"
   workflow_dispatch:
     inputs:
       episode_dir:
@@ -73,6 +75,7 @@ jobs:
               exit 1
             fi
             files="$dir/scenes.json"
+            thumbs=""
           else
             if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
                || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
@@ -80,11 +83,19 @@ jobs:
             else
               files=$(git diff --name-only --diff-filter=AMR "$BEFORE" "$SHA")
             fi
-            files=$(printf '%s\n' "$files" | grep -E '^episodes/.+/scenes\.json$' || true)
+            all="$files"
+            files=$(printf '%s\n' "$all" | grep -E '^episodes/.+/scenes\.json$' || true)
+            # thumbnail.json 만 바뀐 에피소드 → 썸네일만 다시 렌더링 (scenes.json 도 바뀌었으면 영상 렌더링에 포함됨)
+            thumbs=$(printf '%s\n' "$all" | grep -E '^episodes/.+/thumbnail\.json$' | sed 's#/thumbnail\.json$##' || true)
           fi
-          matrix=$(printf '%s\n' "$files" | jq -R -s -c '
+          full=$(printf '%s\n' "$files" | jq -R -s -c '
             split("\n") | map(select(length > 0)) | unique
-            | map({ dir: (sub("/scenes\\.json$"; "")), name: (split("/") | .[-2]) })')
+            | map({ dir: (sub("/scenes\\.json$"; "")), name: (split("/") | .[-2]), thumb_only: false })')
+          thumb=$(printf '%s\n' "$thumbs" | jq -R -s -c --argjson full "$full" '
+            split("\n") | map(select(length > 0)) | unique
+            | map(select(. as $d | ($full | map(.dir) | index($d)) | not))
+            | map({ dir: ., name: (split("/") | .[-1]), thumb_only: true })')
+          matrix=$(jq -c -n --argjson a "$full" --argjson b "$thumb" '$a + $b')
           count=$(echo "$matrix" | jq 'length')
           echo "렌더링 대상: $matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
@@ -144,7 +155,7 @@ jobs:
           SCENES_PATH: ${{ matrix.episode.dir }}/scenes.json
           SKIP_TTS: ${{ github.event_name == 'workflow_dispatch' && inputs.skip_tts || false }}
           STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict || false }}
-          THUMB_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.thumbnail_only || false }}
+          THUMB_ONLY: ${{ (github.event_name == 'workflow_dispatch' && inputs.thumbnail_only) || matrix.episode.thumb_only || false }}
           PYTHONUNBUFFERED: "1"
         run: |
           set -euo pipefail
@@ -159,7 +170,7 @@ jobs:
       - name: Upload final_video.mp4 + thumbnail.png
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ (github.event_name == 'workflow_dispatch' && inputs.thumbnail_only) && 'thumbnail' || 'final_video' }}-${{ matrix.episode.name }}
+          name: ${{ ((github.event_name == 'workflow_dispatch' && inputs.thumbnail_only) || matrix.episode.thumb_only) && 'thumbnail' || 'final_video' }}-${{ matrix.episode.name }}
           path: |
             build/${{ matrix.episode.name }}/final_video.mp4
             build/${{ matrix.episode.name }}/thumbnail.png
