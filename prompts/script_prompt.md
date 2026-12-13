@@ -96,7 +96,7 @@
     "art": "couple_apart",                     // 오른쪽 위 그림 (5-1 T8)
     "art_pos": "top",                          // top | below
     "arrow": true,                             // 그림 안 빨간 화살표
-    "owl_pose": "warning",                     // 아래 character_pose 8종 중 하나
+    "owl_pose": "shock",                       // 썸네일 표정·손동작 (5-1: shock | point_side | finger_up 등)
     "owl_size": "large"                        // small | large
   },
   "episode": "ep01",
@@ -136,18 +136,24 @@
     badge_red : 왼쪽 배지(출처, badge_color 는 white 또는 yellow) + 오른쪽 초대형 빨간 글씨
   '...' 안의 글자는 흰·노랑·박스 줄에서는 빨간색, 빨강 줄에서는 노란색으로 저절로 강조된다.
   그림 위치 art_pos: top(오른쪽 위 구석, 첫 줄이 짧아짐) / below(첫 줄은 화면 전체 폭, 그림은 그 아래)
-  부엉이 owl_size: small(참고 1·2번처럼 작게) / large(참고 3·4번처럼 크게)
+  부엉이 크기는 자동: 글자를 다 배치한 뒤 오른쪽 아래에 남은 빈자리를 꽉 채우고, 허리 아래는 화면 밖으로 잘린다(참고 썸네일과 같음).
+    owl_size 는 글자 배치 때 부엉이 자리를 얼마나 비워 둘지: small(참고 1·2번, 글자가 넓음) / large(참고 3·4번, 캐릭터가 큼)
+  부엉이 표정·손동작 owl_pose (썸네일 전용 3가지를 우선 쓴다. 문구 분위기에 맞춰 매 편 다르게):
+    shock      : 두 손으로 입을 가리고 눈을 크게 뜬 놀람 (참고 1·4번, 충격 통계·실험 결과)
+    point_side : 팔을 뻗어 글자를 가리키며 외치는 얼굴 (참고 2번, "이것이 답" 강조)
+    finger_up  : 검지를 세우고 자신 있게 웃는 얼굴 (참고 3번, 비결·정답 공개)
+    (영상용 포즈 think, empathy, warning, idea 등도 쓸 수 있다)
   arrow: true 면 그림 안 빈 곳에 빨간 화살표가 주인공(하트·휴대폰 등)을 가리킨다(인물 얼굴은 가리지 않음).
 
   레이아웃 4가지 (참고 썸네일 4장). 직전 편과 같은 레이아웃·같은 하단 줄을 쓰지 않는다
     A 결과 공개형 (참고 1번): yellow(나이·분수령, 전체 폭) / white / white / badge_red(white 배지 "하버드가 찾은" + 빨간 '핵심어')
-       art_pos below, owl small
+       art_pos below, owl small, owl_pose shock
     B 식탁 비교형 (참고 2번): yellow(전체 폭) / white / white / badge_red(yellow 두 줄 배지 "노벨상·하버드 연구가 밝힌" + 빨간 결론)
-       art_pos below, owl small
+       art_pos below, owl small, owl_pose point_side
     C 질문 반전형 (참고 3번): yellow / box(궁금증, 물음표 없이) / red / red("매일 '이때' 잠든다")
-       아이콘 art(원형, 예: clock), owl large
+       아이콘 art(원형, 예: clock) + 원 바깥 빨간 화살표, owl large, owl_pose finger_up
     D 충격 실험형 (참고 4번): white("하버드 충격 실험") / box 두 줄("70대가 무려\n20살 젊어졌다") / red("5일 '이것'만 했다")
-       art_pos top, arrow true, owl large
+       art_pos top, arrow true, owl large, owl_pose shock
 
   T1. rows(3~5줄), art, art_pos, owl_pose, owl_size 를 채운다. 직전 편 썸네일과 레이아웃(A~D)·하단 줄이 겹치지 않게 한다. 맨 윗줄 또는 둘째 줄에 대상 나이를 넣는다("60대 이후", "65세 이상", "70대").
   T2. 각 줄은 6~12자. 짧을수록 글자가 커진다. 영상 내용과 다른 약속(과장·낚시)은 쓰지 않는다.

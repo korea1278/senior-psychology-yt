@@ -38,7 +38,8 @@
   }
   #copy { position: absolute; inset: 0; z-index: 2; }
   .row { position: absolute; left: 16px; transform-origin: 0 0; white-space: nowrap; line-height: 1.02; letter-spacing: -0.04em; }
-  .row .t { display: inline-block; }
+  .row .t { display: inline-block; text-shadow: 0 0 4px #000, 3px 3px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; }
+  .row.box .t, .row.badge_red .badge { text-shadow: none; }
   .row.white .t  { color: #FFFFFF; }
   .row.yellow .t { color: #FFE100; }
   .row.red .t    { color: #FF1E1E; }
@@ -61,6 +62,7 @@
   #arrowOut { position: absolute; z-index: 4; width: 120px; height: 60px; display: none; transform-origin: 50% 50%; }
 
   #owlWrap { position: absolute; z-index: 3; }
+  #owlWrap svg { display: block; }
   #owl { width: 100%; height: 100%; overflow: visible; filter: url(#stickerOutline); }
   #owl.flip { transform: scaleX(-1); }
 </style>
@@ -250,6 +252,11 @@
     artEl.style.left = (W - aw - 18) + "px";
     const arrIn = $("arrowIn"), arrOut = $("arrowOut");
     arrIn.style.display = "none"; arrOut.style.display = "none";
+    if (data.arrow && !scene) {   // 원형 그림(시계 등): 원 왼쪽 아래 바깥에서 원을 가리킴 (참고 3번)
+      arrOut.style.display = "block";
+      arrOut.style.left = (W - aw - 18 - 96) + "px";
+      arrOut.style.transform = "rotate(-24deg)";
+    }
     if (data.arrow && scene && ARROW_AT[art]) {
       const a = ARROW_AT[art], sx = aw / 388, sy = ah / 290;
       arrIn.style.display = "block";
@@ -257,32 +264,40 @@
       arrIn.style.transform = `rotate(${a.rot}deg)`;
     }
 
-    // 부엉이 (small: 참고 1·2번처럼 작게, large: 참고 3·4번처럼 크게)
-    let pose = String(data.owl_pose || "empathy");
-    if (!window.OwlRig.POSES.includes(pose)) { warnings.push(`owl_pose '${pose}' 없음 → empathy`); pose = "empathy"; }
-    const large = data.owl_size === "large";
-    const ow = large ? 420 : 330, oh = Math.round(ow * 812 / 720);
-    const wrap = $("owlWrap");
-    wrap.style.width = ow + "px"; wrap.style.height = oh + "px";
-    wrap.style.right = (large ? -40 : -24) + "px"; wrap.style.bottom = (large ? -80 : -56) + "px";
+    // 부엉이: 포즈(표정·손동작)를 먼저 만들고, 글자 배치가 끝난 뒤 남은 오른쪽 아래 빈 공간에 맞춰 크기를 정함
+    let pose = String(data.owl_pose || "shock");
+    if (!window.OwlRig.POSES.includes(pose)) { warnings.push(`owl_pose '${pose}' 없음 → shock`); pose = "shock"; }
     const owl = $("owl");
-    owl.setAttribute("class", data.owl_flip === false ? "" : "flip");
     const rig = window.OwlRig.buildOwl(owl, pose);
-    window.OwlRig.updateOwl(rig, 1.0, Number(data.owl_mouth) || 0);
-    let owlLeft = W, owlTop = H;
-    owl.querySelectorAll("path, circle, ellipse, rect, polygon").forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.width && r.height) { owlLeft = Math.min(owlLeft, r.left - MARGIN); owlTop = Math.min(owlTop, r.top + 10); }
-    });
+    const mouth = data.owl_mouth != null ? Number(data.owl_mouth) : ({ 0: 0, 1: 0.4, 2: 1 })[rig.pose.mouth || 0];
+    window.OwlRig.updateOwl(rig, 1.0, mouth || 0);
+    // 좌우 반전(글자 쪽을 보게)을 SVG 안에서 처리하고, 그림이 실제로 차지하는 영역만 viewBox 로
+    const flip = data.owl_flip !== false;
+    const gAll = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    [...owl.childNodes].forEach(c => { if (c.nodeName !== "defs") gAll.appendChild(c); });
+    owl.appendChild(gAll);
+    if (flip) gAll.setAttribute("transform", "translate(600 0) scale(-1 1)");
+    owl.setAttribute("viewBox", "-200 -100 1000 1000");
+    const bb0 = gAll.getBBox();
+    const PADV = 14;   // 흰 스티커 외곽선 여유
+    const ob = { x: (flip ? 600 - (bb0.x + bb0.width) : bb0.x) - PADV, y: bb0.y - PADV, w: bb0.width + PADV * 2, h: Math.min(bb0.height, 812 - bb0.y) + PADV * 2 };
+    owl.setAttribute("viewBox", `${ob.x} ${ob.y} ${ob.w} ${ob.h}`);
+    owl.setAttribute("preserveAspectRatio", "xMidYMax meet");
+    owl.classList.remove("flip");
+    const large = data.owl_size === "large";
+    // 글자를 배치할 때 부엉이 자리로 비워 둘 기본 폭 (실제 크기는 배치 후 남은 공간에 맞춤)
+    const RESERVE = large ? 330 : 270;
+    let owlLeft = W - RESERVE, owlTop = large ? 230 : 330;
 
     // 그림이 첫 줄 아래로 가면, 첫 줄 높이에 따라 그림 위치가 정해짐
     let artTop = 14;
     const placeArt = () => {
       artTop = artPos === "below" && n > 1 ? Math.round(rowBox(0).bottom + 12) : 14;
       artEl.style.top = artTop + "px";
+      arrOut.style.top = (artTop + ah * 0.62 - 30) + "px";
     };
     const rowBox = i => els[i].row.getBoundingClientRect();
-    const artLeft = () => W - aw - 18 - MARGIN;
+    const artLeft = () => W - aw - 18 - MARGIN - (data.arrow && !scene ? 92 : 0);
     const widthAt = (top, bottom, i) => {
       let right = W - LEFT;
       const artBottom = artTop + ah + 8;
@@ -336,6 +351,22 @@
       els.forEach(e => e.row.style.transform = `scale(${sx}, ${sy})`);
       position(); placeArt();
     }
+
+    // ---- 부엉이를 남은 빈 공간에 맞춤 (참고 썸네일: 캐릭터가 글자 오른쪽 빈자리를 꽉 채우고 허리 아래는 화면 밖) ----
+    const artBottomNow = artTop + ah;
+    let textRight = LEFT + 200;
+    els.forEach((e, i) => { const r = rowBox(i); if (r.bottom > artBottomNow - 40) textRight = Math.max(textRight, r.right); });
+    const freeL = textRight + 4, freeT = Math.max(artBottomNow - 46, 150);
+    const freeW = W - freeL + 30, freeH = H - freeT;
+    const CROP = 0.86;   // 아래 14% 는 화면 밖
+    let s = Math.min(freeW / ob.w, freeH / (ob.h * CROP), (H * (large ? 0.8 : 0.66)) / (ob.h * CROP));
+    s = Math.max(s, 0.28);
+    const wrap = $("owlWrap");
+    const owW = ob.w * s, owH = ob.h * s;
+    wrap.style.width = owW.toFixed(1) + "px"; wrap.style.height = owH.toFixed(1) + "px";
+    wrap.style.left = Math.min(W - owW + 24, Math.max(freeL - 10, W - owW + 24)).toFixed(1) + "px";
+    wrap.style.top = (H - owH * CROP).toFixed(1) + "px";
+    wrap.style.right = "auto"; wrap.style.bottom = "auto";
 
     const overflow = els.some((e, i) => { const r = rowBox(i); return r.right > LEFT + widthAt(r.top, r.bottom, i) + 4; });
     if (overflow) warnings.push("글자가 그림 또는 부엉이와 겹칩니다. 줄을 짧게 줄여 주세요.");

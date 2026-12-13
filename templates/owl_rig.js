@@ -46,7 +46,18 @@
     idea:      { R: { pts: [SR, [604, 560], [568, 372]], hand: "point", ang: 2 }, L: { pts: REST_L },
                  tilt: -3, brow: [-12, -12, -12, -12], gaze: [3, -8], lid: 0, bulb: true },
     greet:     { R: { pts: [SR, [610, 620], [598, 452]], hand: "open", ang: 10, wave: true }, L: { pts: REST_L },
-                 tilt: 2,  brow: [-8, -6, -8, -6],  gaze: [0, 0],  lid: 0 }
+                 tilt: 2,  brow: [-8, -6, -8, -6],  gaze: [0, 0],  lid: 0 },
+    // ---- 썸네일 전용 표정·손동작 (참고 썸네일의 캐릭터 연기) ----
+    // shock: 두 손으로 입(부리)을 가리고 눈을 크게 뜬 놀람 (참고 1·4번)
+    shock:      { R: { pts: [SR, [560, 560], [362, 438]], hand: "open", ang: -30 },
+                  L: { pts: [SL, [40, 560], [238, 438]], hand: "open", ang: 30 },
+                  tilt: 0, brow: [10, -12, 10, -12], gaze: [0, -2], lid: 0, pupil: 0.72, mouth: 0 },
+    // point_side: 팔을 옆으로 쭉 뻗어 글자를 가리키며 소리치는 얼굴 (참고 2번). 썸네일에서는 좌우 반전되어 왼쪽(글자)을 가리킴
+    point_side: { R: { pts: [SR, [560, 520], [650, 488]], hand: "point", ang: 90 }, L: { pts: REST_L },
+                  tilt: 3, brow: [12, -6, 12, -6], gaze: [10, 0], lid: 0, pupil: 0.8, mouth: 2 },
+    // finger_up: 검지를 세우고 자신 있게 웃는 얼굴 (참고 3번)
+    finger_up:  { R: { pts: [SR, [590, 600], [566, 452]], hand: "point", ang: -4 }, L: { pts: REST_L },
+                  tilt: -3, brow: [9, -5, 9, -5], gaze: [-4, -2], lid: 0.1, mouth: 1 }
   };
 
   function owlPath(parent, d, fill, stroke, sw, extra) {
@@ -190,7 +201,7 @@
       el("circle", { cx: ex, cy: ey, r: 43, fill: "#FFFDF6", stroke: C.line, "stroke-width": 4 }, eg);
       const ball = el("g", { transform: `translate(${P.gaze[0]} ${P.gaze[1]})` }, eg);
       el("circle", { cx: ex, cy: ey, r: 33, fill: C.iris, stroke: C.irisRing, "stroke-width": 4 }, ball);
-      el("circle", { cx: ex, cy: ey, r: 20, fill: C.pupil }, ball);
+      el("circle", { cx: ex, cy: ey, r: 20 * (P.pupil || 1), fill: C.pupil }, ball);
       el("circle", { cx: ex - 9, cy: ey - 11, r: 8, fill: "#fff" }, ball);
       el("circle", { cx: ex + 9, cy: ey + 8, r: 4, fill: "#fff", opacity: 0.9 }, ball);
       const lidClip = el("g", { "clip-path": `url(#${cid})` }, eg);

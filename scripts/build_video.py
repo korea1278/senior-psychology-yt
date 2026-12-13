@@ -70,6 +70,7 @@ VISUAL_ALIASES = {
 # 썸네일 ("thumbnail" 객체, scenes.json 최상단)
 THUMB_FIELDS = ["top_highlight", "line2_white", "line3_white", "bottom_badge", "bottom_red", "icon_type", "owl_pose"]
 THUMB_TEXT_FIELDS = THUMB_FIELDS[:5]
+THUMB_POSES = POSES + ["shock", "point_side", "finger_up"]   # 썸네일 전용 표정·손동작 포함
 THUMB_ICONS = ["teacup", "hourglass", "heart", "brain", "clock", "letter"]
 THUMB_ARTS = ["couple_apart", "couple_happy", "phone_wait"]          # templates/thumbnail.html 의 ART 그림
 THUMB_ROW_STYLES = ["yellow", "white", "box", "red", "badge_red"]
@@ -969,8 +970,8 @@ def check_thumbnail(thumb: dict, scenes: list[dict]) -> list[str]:
         if icon and icon not in THUMB_ICONS + THUMB_ARTS:
             issues.append(f"thumbnail.icon_type '{icon}' 는 없는 아이콘 → teacup (가능: {', '.join(THUMB_ICONS)})")
     pose = str(thumb.get("owl_pose", "")).strip()
-    if pose and pose not in POSES:
-        issues.append(f"thumbnail.owl_pose '{pose}' 는 없는 포즈 → empathy (가능: {', '.join(POSES)})")
+    if pose and pose not in THUMB_POSES:
+        issues.append(f"thumbnail.owl_pose '{pose}' 는 없는 포즈 → empathy (가능: {', '.join(THUMB_POSES)})")
 
     pairs = 0
     for where, text, middot_ok in thumb_texts(thumb):
