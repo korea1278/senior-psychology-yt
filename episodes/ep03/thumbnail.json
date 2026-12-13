@@ -8,6 +8,6 @@
   "art": "phone_wait",
   "art_pos": "below",
   "arrow": true,
-  "owl_pose": "think",
+  "owl_pose": "point_side",
   "owl_size": "small"
 }
