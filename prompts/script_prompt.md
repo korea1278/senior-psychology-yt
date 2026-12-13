@@ -87,15 +87,17 @@
 ────────────────────────────────────────
 {
   "thumbnail": {                               // 반드시 맨 위에 둔다 → thumbnail.png 자동 생성 (아래 5-1 규칙)
-    "rows": [                                  // 3~5줄, 위에서 아래로. 줄마다 style 을 골라 매번 다른 레이아웃을 만든다
-      { "style": "yellow", "text": "30년 부부가 신혼보다" },
-      { "style": "white",  "text": "더 많이 헤어졌다" },
-      { "style": "box",    "text": "은퇴 후 하루 종일 함께" },
-      { "style": "badge_red", "badge": "코넬·버클리 연구가 밝힌", "text": "'이 두 마디'" }
+    "rows": [                                  // 3~5줄, 위에서 아래로. 줄 구성은 직전 편과 다르게
+      { "style": "white", "text": "결혼 30년 차 부부" },
+      { "style": "box",   "text": "신혼부부보다\n더 많이 헤어졌다" },
+      { "style": "red",   "text": "범인은 은퇴 후" },
+      { "style": "red",   "text": "매일 하는 '이 말'" }
     ],
     "art": "couple_apart",                     // 오른쪽 위 그림 (5-1 T8)
-    "arrow": true,                             // 그림을 가리키는 빨간 화살표 (선택)
-    "owl_pose": "warning"                      // 아래 character_pose 8종 중 하나
+    "art_pos": "top",                          // top | below
+    "arrow": true,                             // 그림 안 빨간 화살표
+    "owl_pose": "warning",                     // 아래 character_pose 8종 중 하나
+    "owl_size": "large"                        // small | large
   },
   "episode": "ep01",
   "title": "영상 제목",
@@ -126,21 +128,28 @@
   글자 크기·장평은 줄 길이에 맞춰 자동 조절된다. 이미 만든 영상의 썸네일만 고칠 때는 episodes/<ep>/thumbnail.json 에
   같은 객체를 넣어 push 한다(영상·TTS 재렌더 없이 썸네일만 다시 만들어짐, thumbnail.json 이 scenes.json 보다 우선).
 
-  줄 스타일(style) 5가지 — 에피소드마다 조합을 바꿔 매번 다른 인상을 준다
-    yellow    : 노란 글씨 (맨 윗줄 후킹, 대상 나이·상황)
-    white     : 흰 글씨 (설명·반전)
-    box       : 노란 띠 + 검정 글씨 (가장 중요한 문장, 1~2줄 연속으로 써도 좋다)
-    red       : 빨간 글씨 (결론·약속, 맨 아랫줄)
-    badge_red : 왼쪽 노란 배지(출처: "하버드가 찾은", "코넬·버클리 연구가 밝힌") + 오른쪽 초대형 빨간 글씨
+  줄 스타일(style) 5가지
+    white     : 흰 글씨
+    yellow    : 노란 글씨
+    box       : 노란 박스 + 검정 글씨. text 에 \n 을 넣으면 두 줄짜리 큰 박스 하나가 된다(참고 4번 "70대가 무려 / 20살 젊어졌다")
+    red       : 빨간 글씨 (결론·약속). 두 줄 연속으로 써도 좋다
+    badge_red : 왼쪽 배지(출처, badge_color 는 white 또는 yellow) + 오른쪽 초대형 빨간 글씨
   '...' 안의 글자는 흰·노랑·박스 줄에서는 빨간색, 빨강 줄에서는 노란색으로 저절로 강조된다.
+  그림 위치 art_pos: top(오른쪽 위 구석, 첫 줄이 짧아짐) / below(첫 줄은 화면 전체 폭, 그림은 그 아래)
+  부엉이 owl_size: small(참고 1·2번처럼 작게) / large(참고 3·4번처럼 크게)
+  arrow: true 면 그림 안 빈 곳에 빨간 화살표가 주인공(하트·휴대폰 등)을 가리킨다(인물 얼굴은 가리지 않음).
 
-  레이아웃 예시 (참고 썸네일 스타일, 매 편 다른 것을 고른다)
-    A 결과 공개형: yellow(나이·대상) / white / white / badge_red(출처 + '핵심어')
-    B 박스 강조형: yellow / box / box / red("5일 '이것'만 했다")
-    C 질문 반전형: white / box(궁금증 문장, 물음표 없이) / red / red
-    D 숫자 충격형: yellow(통계) / white / box / badge_red
+  레이아웃 4가지 (참고 썸네일 4장). 직전 편과 같은 레이아웃·같은 하단 줄을 쓰지 않는다
+    A 결과 공개형 (참고 1번): yellow(나이·분수령, 전체 폭) / white / white / badge_red(white 배지 "하버드가 찾은" + 빨간 '핵심어')
+       art_pos below, owl small
+    B 식탁 비교형 (참고 2번): yellow(전체 폭) / white / white / badge_red(yellow 두 줄 배지 "노벨상·하버드 연구가 밝힌" + 빨간 결론)
+       art_pos below, owl small
+    C 질문 반전형 (참고 3번): yellow / box(궁금증, 물음표 없이) / red / red("매일 '이때' 잠든다")
+       아이콘 art(원형, 예: clock), owl large
+    D 충격 실험형 (참고 4번): white("하버드 충격 실험") / box 두 줄("70대가 무려\n20살 젊어졌다") / red("5일 '이것'만 했다")
+       art_pos top, arrow true, owl large
 
-  T1. rows(3~5줄), art, owl_pose 를 채운다. 맨 윗줄 또는 둘째 줄에 대상 나이를 넣는다("60대 이후", "65세 이상", "70대").
+  T1. rows(3~5줄), art, art_pos, owl_pose, owl_size 를 채운다. 직전 편 썸네일과 레이아웃(A~D)·하단 줄이 겹치지 않게 한다. 맨 윗줄 또는 둘째 줄에 대상 나이를 넣는다("60대 이후", "65세 이상", "70대").
   T2. 각 줄은 6~12자. 짧을수록 글자가 커진다. 영상 내용과 다른 약속(과장·낚시)은 쓰지 않는다.
   T3. 특수기호: 쓸 수 있는 기호는 핵심 단어를 강조하는 작은따옴표(' ')뿐이다. 예: '이것', '이때', '단 한 마디'.
       한 썸네일에 1~2쌍, 가장 궁금증을 일으키는 단어에만 쓴다.

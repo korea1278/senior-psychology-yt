@@ -4,79 +4,61 @@
 <meta charset="utf-8">
 <title>Thumbnail 1280x720</title>
 <!--
-  유튜브 썸네일 템플릿 (1280x720) — 검정 배경 + 화면을 꽉 채우는 초대형 카피 + 오른쪽 위 그림 + 오른쪽 아래 부엉이
-  - build_video.py 가 Playwright 로 열고 window.setupThumbnail(썸네일 객체) 호출 → 스크린샷 → thumbnail.png
-  - 썸네일 객체는 episodes/<ep>/thumbnail.json (있으면 우선) 또는 scenes.json 의 "thumbnail"
-  - 브라우저 미리보기: templates/thumbnail.html?scenes=../episodes/ep02/scenes.json
-                       templates/thumbnail.html?thumb=../episodes/ep02/thumbnail.json
-  - 재생 시간 숫자(예: 14:32)는 어디에도 그리지 않습니다. 유튜브가 오른쪽 아래에 직접 붙입니다.
+  유튜브 썸네일 템플릿 (1280x720). 참고 채널 썸네일처럼: 검정 배경, 화면을 꽉 채운 초대형 카피,
+  오른쪽 위 상황 그림(+그림 안 빨간 화살표), 오른쪽 아래 부엉이. 줄 구성·그림 위치·부엉이 크기를 편마다 바꿔 매번 다르게.
+  - build_video.py 가 window.setupThumbnail(썸네일 객체) 호출 → 스크린샷 → thumbnail.png
+  - 썸네일 객체: episodes/<ep>/thumbnail.json (있으면 우선) 또는 scenes.json 의 "thumbnail"
+  - 미리보기: templates/thumbnail.html?thumb=../episodes/ep02/thumbnail.json  또는  ?scenes=../episodes/ep01/scenes.json
 
-  ▣ 새 형식 (에피소드마다 줄 구성·색을 바꿔 매번 다른 레이아웃을 만든다)
   {
-    "rows": [
-      { "style": "yellow", "text": "30년 부부가 신혼보다" },     // 노란 글씨
-      { "style": "white",  "text": "더 많이 헤어진 이유" },      // 흰 글씨
-      { "style": "box",    "text": "은퇴 후 하루 종일 함께" },    // 노란 띠 + 검정 글씨
-      { "style": "red",    "text": "매일 '이때' 잠든다" },        // 빨간 글씨
-      { "style": "badge_red", "badge": "코넬·버클리 연구가 밝힌", "text": "'이 두 마디'" }  // 노란 배지 + 빨간 글씨
+    "rows": [                                   // 3~5줄, 위에서 아래로
+      { "style": "white",  "text": "결혼 30년 차 부부" },              // 흰 글씨
+      { "style": "yellow", "text": "65세 이상이라면" },                // 노란 글씨
+      { "style": "box",    "text": "신혼부부보다\n더 많이 헤어졌다" }, // 노란 박스+검정 글씨 (\n 이면 두 줄짜리 큰 박스)
+      { "style": "red",    "text": "매일 '이때' 잠든다" },             // 빨간 글씨
+      { "style": "badge_red", "badge": "하버드가 찾은", "badge_color": "white", "text": "황금률" }  // 배지(white|yellow)+빨간 글씨
     ],
-    "art": "couple_apart",   // 오른쪽 위 그림 (ART 목록 또는 아이콘 이름)
-    "arrow": true,           // 그림을 가리키는 빨간 화살표
-    "owl_pose": "warning"
+    "art": "couple_apart",     // 그림: couple_apart | couple_happy | phone_wait | 아이콘(teacup hourglass heart brain clock letter → 원형)
+    "art_pos": "top",          // top: 맨 위 오른쪽 구석(첫 줄이 짧아짐) | below: 첫 줄 아래(첫 줄은 화면 전체 폭)
+    "arrow": true,             // 그림 안 빈 곳에서 주인공을 가리키는 빨간 화살표
+    "owl_pose": "warning",
+    "owl_size": "small"        // small(참고 1·2번처럼 작게) | large(참고 3·4번처럼 크게)
   }
-  · 작은따옴표 '...' 안의 글자는 흰/노랑/박스 줄에서 빨간색, 빨강 줄에서 노란색으로 강조됩니다.
-  · 줄 수는 3~5줄. 각 줄은 폭에 꽉 차게 자동으로 커지고, 줄 전체가 화면 높이를 채웁니다.
-  ▣ 예전 형식(top_highlight, line2_white, line3_white, bottom_badge, bottom_red, icon_type)도 그대로 읽습니다.
+  · '...' 안의 글자는 흰·노랑·박스 줄에서 빨간색, 빨강 줄에서 노란색으로 강조. ? ~ ! 등은 쓰지 않는다.
+  · 예전 형식(top_highlight, line2_white, line3_white, bottom_badge, bottom_red, icon_type)도 읽는다.
 -->
 <style>
   html, body { margin: 0; padding: 0; background: #000000; }
   #thumb {
-    position: relative;
-    width: 1280px; height: 720px;
-    overflow: hidden;
-    background: #000000;
+    position: relative; width: 1280px; height: 720px; overflow: hidden; background: #000000;
     font-family: "Noto Sans CJK KR Black", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    font-weight: 900;
-    -webkit-font-smoothing: antialiased;
+    font-weight: 900; -webkit-font-smoothing: antialiased;
   }
   #copy { position: absolute; inset: 0; z-index: 2; }
-  .row {
-    position: absolute; left: 18px;
-    transform-origin: 0 0;
-    white-space: nowrap; line-height: 1;
-    letter-spacing: -0.05em;
-  }
+  .row { position: absolute; left: 16px; transform-origin: 0 0; white-space: nowrap; line-height: 1.02; letter-spacing: -0.055em; }
   .row .t { display: inline-block; }
   .row.white .t  { color: #FFFFFF; }
   .row.yellow .t { color: #FFE100; }
-  .row.red .t    { color: #FF2020; }
-  .row.box .t    { background: #FFE100; color: #000000; padding: 0.05em 0.14em 0.08em; border-radius: 4px; }
-  .row .em       { color: #FF2020; }
+  .row.red .t    { color: #FF1E1E; }
+  .row.box .t    { background: #FFE100; color: #000000; padding: 0.04em 0.16em 0.07em; border-radius: 3px; text-align: center; }
+  .row.box.multi .t { line-height: 1.04; padding: 0.06em 0.2em 0.1em; }
+  .row .em       { color: #FF1E1E; }
   .row.red .em   { color: #FFE100; }
   .row.box .em   { color: #E00000; }
-  /* 노란 배지 + 빨간 글씨 */
-  .row.badge_red { display: flex; align-items: center; gap: 0.12em; }
-  .row.badge_red .badge {
-    flex: none; background: #FFE100; color: #000000; border-radius: 10px;
-    padding: 0.12em 0.26em 0.16em; line-height: 1.1; letter-spacing: -0.05em; text-align: center;
-  }
-  .row.badge_red .t { color: #FF2020; }
-  .row.badge_red .em { color: #FF2020; }
+  .row.badge_red { display: flex; align-items: center; gap: 0.14em; }
+  .row.badge_red .badge { flex: none; color: #000000; border-radius: 6px; padding: 0.1em 0.22em 0.14em; line-height: 1.12; letter-spacing: -0.05em; text-align: center; }
+  .row.badge_red .badge.yellow { background: #FFE100; }
+  .row.badge_red .badge.white  { background: #FFFFFF; }
+  .row.badge_red .t, .row.badge_red .em { color: #FF1E1E; }
 
-  /* 오른쪽 위 그림 패널 */
-  #art {
-    position: absolute; z-index: 1;
-    right: 18px; top: 16px;
-    width: 388px; height: 290px;
-    border-radius: 14px; overflow: hidden;
-    background: #F6E7CF;
-    box-shadow: 0 0 0 5px #FFFFFF;
-  }
-  #art svg { width: 100%; height: 100%; display: block; }
-  #arrow { position: absolute; z-index: 4; width: 150px; height: 76px; display: none; }
+  #art { position: absolute; z-index: 1; overflow: hidden; background: #F6E7CF; }
+  #art.rect { width: 400px; height: 280px; border-radius: 10px; box-shadow: 0 0 0 5px #FFFFFF; }
+  #art.circle { width: 250px; height: 250px; border-radius: 50%; box-shadow: 0 0 0 6px #000000, 0 0 0 12px #C9CCD3; background: #FFFFFF; }
+  #art svg.pic { width: 100%; height: 100%; display: block; }
+  #art svg.arrow { position: absolute; width: 120px; height: 60px; transform-origin: 50% 50%; display: none; }
+  #arrowOut { position: absolute; z-index: 4; width: 120px; height: 60px; display: none; transform-origin: 50% 50%; }
 
-  /* 오른쪽 아래 부엉이 상담가 */
-  #owlWrap { position: absolute; z-index: 3; right: -34px; bottom: -70px; width: 420px; height: 474px; }
+  #owlWrap { position: absolute; z-index: 3; }
   #owl { width: 100%; height: 100%; overflow: visible; filter: url(#stickerOutline); }
   #owl.flip { transform: scaleX(-1); }
 </style>
@@ -92,10 +74,11 @@
     </filter>
   </svg>
   <div id="copy"></div>
-  <div id="art"><svg id="artSvg" viewBox="0 0 388 290" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg></div>
-  <svg id="arrow" viewBox="0 0 150 76" xmlns="http://www.w3.org/2000/svg">
-    <path d="M 6 26 L 92 26 L 92 6 L 146 38 L 92 70 L 92 50 L 6 50 Z" fill="#FF2020" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
-  </svg>
+  <div id="art">
+    <svg class="pic" id="artSvg" viewBox="0 0 388 290" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg class="arrow" id="arrowIn" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><path d="M 6 20 L 72 20 L 72 4 L 116 30 L 72 56 L 72 40 L 6 40 Z" fill="#FF1E1E" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
+  <svg id="arrowOut" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg"><path d="M 6 20 L 72 20 L 72 4 L 116 30 L 72 56 L 72 40 L 6 40 Z" fill="#FF1E1E" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
   <div id="owlWrap"><svg id="owl" viewBox="-60 0 720 812" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"></svg></div>
 </div>
 
@@ -184,6 +167,12 @@
     clock: `<g stroke="${L}" stroke-width="7" stroke-linecap="round"><circle cx="100" cy="104" r="74" fill="#FFFFFF"/><path d="M 100 104 L 100 66" stroke-width="9"/><path d="M 100 104 L 130 120" stroke="#E2553F" stroke-width="8"/><circle cx="100" cy="104" r="8" fill="${L}"/></g>`,
     letter: `<g stroke="${L}" stroke-width="7" stroke-linejoin="round"><rect x="24" y="48" width="152" height="108" rx="12" fill="#FFFFFF"/><path d="M 30 56 L 100 112 L 170 56" fill="none"/><path d="M 100 132 C 88 122 80 116 80 108 C 80 100 88 96 94 98 C 97 99 99 101 100 104 C 101 101 103 99 106 98 C 112 96 120 100 120 108 C 120 116 112 122 100 132 Z" fill="#FF5A6E" stroke-width="5"/></g>`
   };
+  // 그림 안 빈 곳에서 주인공을 가리키는 빨간 화살표 위치 (패널 좌표 388x290, rot 0 = 오른쪽)
+  const ARROW_AT = {
+    couple_apart: { x: 194, y: 52, rot: 90 },     // 창문 쪽에서 아래로 → 금 간 하트
+    couple_happy: { x: 194, y: 236, rot: -90 },   // 아래에서 위로 → 하트
+    phone_wait:   { x: 330, y: 52, rot: 120 }     // 오른쪽 위에서 → 휴대폰
+  };
   const artSvg = name => ART[name] ? ART[name]()
     : `<rect width="388" height="290" fill="#F6E7CF"/><g transform="translate(74 25) scale(1.2)">${ICON[name] || ICON.teacup}</g>`;
 
@@ -197,19 +186,20 @@
     if (d.bottom_red || d.bottom_badge) r.push({ style: "badge_red", badge: d.bottom_badge || "", text: d.bottom_red || "" });
     return r;
   }
-  // '...' 안의 글자를 강조 span 으로 (따옴표는 그대로 보임)
-  function fillText(el, text) {
+  function fillText(el, text) {   // '...' → 강조 span, \n → 줄바꿈
     el.textContent = "";
-    String(text).split(/('[^']*')/).forEach(part => {
-      if (!part) return;
-      if (/^'.*'$/.test(part)) { const s = document.createElement("span"); s.className = "em"; s.textContent = part; el.append(s); }
-      else el.append(part);
+    String(text).split("\n").forEach((line, li) => {
+      if (li) el.append(document.createElement("br"));
+      line.split(/('[^']*')/).forEach(part => {
+        if (!part) return;
+        if (/^'.*'$/.test(part)) { const s = document.createElement("span"); s.className = "em"; s.textContent = part; el.append(s); }
+        else el.append(part);
+      });
     });
   }
 
-  /* ---------- 배치 ---------- */
-  const W = 1280, H = 720, LEFT = 18, PAD_Y = 12, GAP = 8;
-  const MAX = { box: 150, yellow: 170, white: 170, red: 190, badge_red: 190 };
+  const W = 1280, H = 720, LEFT = 16, PAD_Y = 10, GAP = 6, MARGIN = 14;
+  const MAX = { box: 170, yellow: 175, white: 175, red: 200, badge_red: 200 };
 
   function setupThumbnail(data) {
     data = data || {};
@@ -219,108 +209,137 @@
     const els = rows.map(r => {
       const style = MAX[r.style] ? r.style : "white";
       if (style !== r.style) warnings.push(`row style '${r.style}' 없음 → white`);
-      const row = document.createElement("div"); row.className = "row " + style;
-      if (style === "badge_red") {
-        const b = document.createElement("div"); b.className = "badge";
-        const bt = String(r.badge || "").trim(), parts = bt.split("·");
-        // 긴 배지는 두 줄로: 가운뎃점 뒤, 아니면 가운데 띄어쓰기에서
-        if (bt.length > 6) {
-          let a = bt, c = "";
-          const sp = bt.split(" ");
-          if (sp.length > 1) {   // 글자 수가 반반에 가장 가까운 띄어쓰기에서 나눔
-            let best = 1, bestD = 1e9;
-            for (let k = 1; k < sp.length; k++) { const d = Math.abs(sp.slice(0, k).join(" ").length - sp.slice(k).join(" ").length); if (d < bestD) { bestD = d; best = k; } }
-            a = sp.slice(0, best).join(" "); c = sp.slice(best).join(" ");
-          } else if (parts.length === 2) { a = parts[0] + "·"; c = parts[1]; }
-          b.append(a); if (c) { b.append(document.createElement("br")); b.append(c); }
+      const row = document.createElement("div");
+      const text = String(r.text || "").trim();
+      row.className = "row " + style + (text.includes("\n") ? " multi" : "");
+      if (style === "badge_red" && String(r.badge || "").trim()) {
+        const b = document.createElement("div");
+        b.className = "badge " + (r.badge_color === "white" ? "white" : "yellow");
+        const bt = String(r.badge).trim();
+        const sp = bt.split(" ");
+        if (bt.length > 5 && sp.length > 1) {   // 글자 수가 반반에 가장 가까운 띄어쓰기에서 두 줄로
+          let best = 1, bestD = 1e9;
+          for (let k = 1; k < sp.length; k++) { const d = Math.abs(sp.slice(0, k).join(" ").length - sp.slice(k).join(" ").length); if (d < bestD) { bestD = d; best = k; } }
+          b.append(sp.slice(0, best).join(" "), document.createElement("br"), sp.slice(best).join(" "));
+        } else if (bt.length > 5 && bt.includes("·")) {   // 띄어쓰기 없는 긴 출처는 가운뎃점 뒤에서
+          const k = bt.indexOf("·") + 1;
+          b.append(bt.slice(0, k), document.createElement("br"), bt.slice(k));
         } else b.textContent = bt;
-        if (bt) row.append(b);
+        row.append(b);
       }
-      const t = document.createElement("span"); t.className = "t"; fillText(t, String(r.text || "").trim());
+      const t = document.createElement("span"); t.className = "t"; fillText(t, text);
       row.append(t); copy.append(row);
       return { row, t, badge: row.querySelector(".badge"), style };
     });
+    const n = els.length;
 
-    // 그림 패널 + 화살표
-    const art = String(data.art || data.icon_type || "teacup");
-    if (!ART[art] && !ICON[art]) warnings.push(`art '${art}' 없음 → teacup`);
-    $("artSvg").innerHTML = artSvg(art);
-    const AR = $("art").getBoundingClientRect();
-    const arrow = $("arrow");
-    arrow.style.display = data.arrow ? "block" : "none";
-    if (data.arrow) { arrow.style.left = (AR.left - 70) + "px"; arrow.style.top = (AR.top + AR.height * 0.56 - 38) + "px"; }
-    const artLeft = AR.left - (data.arrow ? 76 : 0) - 14, artBottom = AR.bottom + 6;
+    // 그림 (장면 그림은 사각 패널, 아이콘은 원형)
+    let art = String(data.art || data.icon_type || "teacup");
+    if (!ART[art] && !ICON[art]) { warnings.push(`art '${art}' 없음 → teacup`); art = "teacup"; }
+    const scene = !!ART[art];
+    const artEl = $("art");
+    artEl.className = scene ? "rect" : "circle";
+    $("artSvg").setAttribute("viewBox", scene ? "0 0 388 290" : "0 0 200 200");
+    $("artSvg").innerHTML = scene ? ART[art]() : `<g transform="translate(10 8) scale(0.9)">${ICON[art]}</g>`;
+    const artPos = data.art_pos === "below" ? "below" : "top";
+    const aw = scene ? 400 : 250, ah = scene ? 280 : 250;
+    artEl.style.left = (W - aw - 18) + "px";
+    const arrIn = $("arrowIn"), arrOut = $("arrowOut");
+    arrIn.style.display = "none"; arrOut.style.display = "none";
+    if (data.arrow && scene && ARROW_AT[art]) {
+      const a = ARROW_AT[art], sx = aw / 388, sy = ah / 290;
+      arrIn.style.display = "block";
+      arrIn.style.left = (a.x * sx - 60) + "px"; arrIn.style.top = (a.y * sy - 30) + "px";
+      arrIn.style.transform = `rotate(${a.rot}deg)`;
+    }
 
-    // 부엉이
+    // 부엉이 (small: 참고 1·2번처럼 작게, large: 참고 3·4번처럼 크게)
     let pose = String(data.owl_pose || "empathy");
     if (!window.OwlRig.POSES.includes(pose)) { warnings.push(`owl_pose '${pose}' 없음 → empathy`); pose = "empathy"; }
+    const large = data.owl_size === "large";
+    const ow = large ? 420 : 330, oh = Math.round(ow * 812 / 720);
+    const wrap = $("owlWrap");
+    wrap.style.width = ow + "px"; wrap.style.height = oh + "px";
+    wrap.style.right = (large ? -40 : -24) + "px"; wrap.style.bottom = (large ? -80 : -56) + "px";
     const owl = $("owl");
     owl.setAttribute("class", data.owl_flip === false ? "" : "flip");
     const rig = window.OwlRig.buildOwl(owl, pose);
     window.OwlRig.updateOwl(rig, 1.0, Number(data.owl_mouth) || 0);
-    // 부엉이 실제 그림 영역(들어 올린 손 포함)
     let owlLeft = W, owlTop = H;
     owl.querySelectorAll("path, circle, ellipse, rect, polygon").forEach(el => {
       const r = el.getBoundingClientRect();
-      if (r.width && r.height && r.bottom > 0) { owlLeft = Math.min(owlLeft, r.left - 12); owlTop = Math.min(owlTop, r.top); }
+      if (r.width && r.height) { owlLeft = Math.min(owlLeft, r.left - MARGIN); owlTop = Math.min(owlTop, r.top + 10); }
     });
 
-    // 줄 크기 = 그 줄이 놓인 높이에서 쓸 수 있는 폭에 꽉 차게
+    // 그림이 첫 줄 아래로 가면, 첫 줄 높이에 따라 그림 위치가 정해짐
+    let artTop = 14;
+    const placeArt = () => {
+      artTop = artPos === "below" && n > 1 ? Math.round(rowBox(0).bottom + 12) : 14;
+      artEl.style.top = artTop + "px";
+    };
+    const rowBox = i => els[i].row.getBoundingClientRect();
+    const artLeft = () => W - aw - 18 - MARGIN;
+    const widthAt = (top, bottom, i) => {
+      let right = W - LEFT;
+      const artBottom = artTop + ah + 8;
+      if (!(artPos === "below" && i === 0) && top < artBottom && bottom > artTop) right = Math.min(right, artLeft());
+      if (bottom > owlTop) right = Math.min(right, owlLeft);
+      return right - LEFT;
+    };
     const sizeRow = (e, size) => {
       e.t.style.fontSize = size + "px";
-      if (e.badge) e.badge.style.fontSize = Math.round(size * (e.badge.querySelector("br") ? 0.33 : 0.4)) + "px";
+      if (e.badge) e.badge.style.fontSize = Math.round(size * (e.badge.querySelector("br") ? 0.36 : 0.44)) + "px";
       return e.row.getBoundingClientRect().width;
     };
     const fit = (e, maxW, sx) => {
       e.row.style.transform = "none";
-      let size = MAX[e.style];
+      let size = MAX[e.style] * (e.row.classList.contains("multi") ? 0.85 : 1);
       const w = sizeRow(e, 100);
       if (w > 0) size = Math.min(size, Math.floor(100 * maxW / sx / w));
       while (size > 24 && sizeRow(e, size) * sx > maxW) size -= 1;
       return size;
     };
-    const widthAt = (top, bottom) => {
-      let right = W - LEFT;
-      if (top < artBottom) right = Math.min(right, artLeft);
-      if (bottom > owlTop) right = Math.min(right, owlLeft);
-      return right - LEFT;
+    const avail = H - PAD_Y * 2 - GAP * (n - 1);
+    let sx = 1, sizes = els.map(() => 0);
+    const heights = () => els.map(e => e.row.getBoundingClientRect().height);
+    const position = sy => {
+      const hs = heights(), tot = hs.reduce((a, b) => a + b, 0);
+      const gap = GAP + Math.max(0, (avail - tot) / Math.max(1, n - 1));
+      let y = PAD_Y;
+      els.forEach((e, i) => { e.row.style.top = y.toFixed(1) + "px"; e.row.style.left = LEFT + "px"; y += hs[i] + gap; });
+      return tot;
     };
-    const n = els.length, avail = H - PAD_Y * 2 - GAP * (n - 1);
-    let sx = 1, sizes = els.map(() => 0), tops = els.map(() => 0);
     const layout = () => {
-      // 폭에 맞춘 크기 → 위치 → (위치가 바뀌면 폭도 바뀌므로) 3번 반복
-      for (let it = 0; it < 3; it++) {
-        sizes = els.map((e, i) => fit(e, widthAt(tops[i], tops[i] + (e.row.getBoundingClientRect().height || 120)), sx));
+      let tot = 0;
+      for (let it = 0; it < 4; it++) {   // 크기 → 위치 → 그 위치에서 쓸 수 있는 폭 → 다시 크기
+        placeArt();
+        sizes = els.map((e, i) => { const r = rowBox(i); return fit(e, widthAt(r.top, r.top + (r.height || 120), i), sx); });
         els.forEach((e, i) => { sizeRow(e, sizes[i]); e.row.style.transform = `scaleX(${sx})`; });
-        let y = PAD_Y;
-        const tot = els.reduce((a, e) => a + e.row.getBoundingClientRect().height, 0);
-        const gap = GAP + Math.max(0, (avail - tot) / Math.max(1, n - 1));
-        els.forEach((e, i) => { tops[i] = y; y += e.row.getBoundingClientRect().height + gap; });
+        tot = position();
       }
-      return els.reduce((a, e) => a + e.row.getBoundingClientRect().height, 0);
+      placeArt();
+      return tot;
     };
     let h = layout();
-    while (h < avail * 0.97 && sx > 0.82) { sx = +(sx - 0.03).toFixed(2); h = layout(); }   // 장평을 좁혀 글자를 키움
+    while (h < avail * 0.96 && sx > 0.84) { sx = +(sx - 0.02).toFixed(2); h = layout(); }   // 장평을 좁혀 글자를 키움
     let sy = 1;
-    if (h > avail) {   // 넘치면 같은 비율로 줄임
+    if (h > avail) {
       const k = avail / h;
       els.forEach((e, i) => { sizes[i] = Math.floor(sizes[i] * k); sizeRow(e, sizes[i]); });
-      h = els.reduce((a, e) => a + e.row.getBoundingClientRect().height, 0);
-    } else if (h < avail) sy = Math.min(1.25, avail / h);   // 그래도 남으면 세로로 늘림
-    els.forEach(e => e.row.style.transform = `scale(${sx}, ${sy})`);
-    const tot = els.reduce((a, e) => a + e.row.getBoundingClientRect().height, 0);
-    const gap = GAP + Math.max(0, (H - PAD_Y * 2 - GAP * (n - 1) - tot) / Math.max(1, n - 1));
-    let y = PAD_Y;
-    els.forEach((e, i) => { e.row.style.top = y.toFixed(1) + "px"; e.row.style.left = LEFT + "px"; tops[i] = y; y += e.row.getBoundingClientRect().height + gap; });
+      position(); placeArt();
+    } else if (h < avail) {
+      sy = Math.min(1.12, avail / h);   // 살짝만 세로로 (참고 썸네일처럼 납작하지 않게)
+      els.forEach(e => e.row.style.transform = `scale(${sx}, ${sy})`);
+      position(); placeArt();
+    }
 
-    const overflow = els.some((e, i) => { const r = e.row.getBoundingClientRect(); return r.right > LEFT + widthAt(r.top, r.bottom) + 4; });
+    const overflow = els.some((e, i) => { const r = rowBox(i); return r.right > LEFT + widthAt(r.top, r.bottom, i) + 4; });
     if (overflow) warnings.push("글자가 그림 또는 부엉이와 겹칩니다. 줄을 짧게 줄여 주세요.");
     return { ok: true, sizes, scaleX: sx, scaleY: +sy.toFixed(3), overflow, warnings };
   }
 
   window.setupThumbnail = setupThumbnail;
 
-  // 브라우저 미리보기
   const q = new URLSearchParams(location.search);
   const src = q.get("thumb") || q.get("scenes");
   if (src) fetch(src).then(r => r.json()).then(d => document.fonts.ready.then(() => {
