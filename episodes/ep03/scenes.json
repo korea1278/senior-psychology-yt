@@ -1,0 +1,2135 @@
+{
+  "thumbnail": {
+    "rows": [
+      {
+        "style": "yellow",
+        "text": "60대 이후 부모님"
+      },
+      {
+        "style": "white",
+        "text": "자식이 전화를 피한다면"
+      },
+      {
+        "style": "box",
+        "text": "싫어서가 아닙니다"
+      },
+      {
+        "style": "badge_red",
+        "badge": "하버드·텍사스대 연구가 밝힌",
+        "text": "'첫마디'"
+      }
+    ],
+    "art": "phone_wait",
+    "arrow": true,
+    "owl_pose": "think"
+  },
+  "episode": "ep03",
+  "title": "자식이 전화를 피하는 진짜 이유, 다시 먼저 연락 오게 만드는 통화법",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "section": "hook",
+      "narration": "안녕하세요, 황혼의 대화법입니다. 오늘은 자식에게 건 전화가 자꾸 짧게 끊기는 분들을 위한 이야기입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "황혼의 대화법",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "자식에게 건 전화가\n자꾸 짧게 끊길 때"
+      },
+      "badges": [
+        "황혼의 대화법",
+        "전화"
+      ]
+    },
+    {
+      "id": 2,
+      "section": "hook",
+      "narration": "영국 어른 2,000명에게 물었더니, 전화를 아예 받지 않는 사람이 55세 이상은 8%, 18세에서 34세는 23%였습니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "전화를 아예 안 받는 사람",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "유스위치 영국 성인 조사",
+        "bars": [
+          {
+            "label": "55세 이상",
+            "value": 8
+          },
+          {
+            "label": "18세에서 34세",
+            "value": 23,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "2,000명",
+        "23%"
+      ]
+    },
+    {
+      "id": 3,
+      "section": "hook",
+      "narration": "벨이 울리면 자식은 문자로 지금 바빠요, 이따 걸게요 하고 넘깁니다. 혹시 여러분 댁에서도 낯설지 않으신가요?",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "이따 걸게요",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "벨이 울림",
+            "desc": "엄마의 전화"
+          },
+          {
+            "title": "문자로 답장",
+            "desc": "지금 바빠요"
+          },
+          {
+            "title": "넘어감",
+            "desc": "이따 걸게요"
+          }
+        ]
+      },
+      "badges": [
+        "문자로",
+        "이따"
+      ]
+    },
+    {
+      "id": 4,
+      "section": "hook",
+      "narration": "그럴 때마다 내가 귀찮은가, 내가 뭘 잘못했나 싶어 마음이 쿵 내려앉으셨을 겁니다. 참 서운한 순간이지요.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "마음이 내려앉을 때",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "내가 귀찮은가\n내가 뭘 잘못했나"
+      },
+      "badges": [
+        "귀찮은가",
+        "잘못했나"
+      ]
+    },
+    {
+      "id": 5,
+      "section": "hook",
+      "narration": "그런데 연구들이 보여 주는 답은 조금 다릅니다. 자식이 피하는 것은 부모가 아니라, 통화가 흘러가는 모양인 경우가 많습니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "연구가 말하는 답",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "흔한 오해",
+          "tone": "bad",
+          "lines": [
+            "부모를 피한다"
+          ]
+        },
+        "b": {
+          "label": "연구가 보는 답",
+          "tone": "good",
+          "lines": [
+            "통화의 모양을 피한다"
+          ]
+        }
+      },
+      "badges": [
+        "부모가 아니라",
+        "모양"
+      ]
+    },
+    {
+      "id": 6,
+      "section": "hook",
+      "narration": "말주변이 없어서, 성격이 원래 이래서 어렵다고 생각하셨다면, 오늘 이야기는 바로 그런 분을 위한 것입니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "말주변이 없어도",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "말주변이 없어도\n괜찮습니다"
+      },
+      "badges": [
+        "말주변",
+        "성격"
+      ]
+    },
+    {
+      "id": 7,
+      "section": "hook",
+      "narration": "고칠 곳은 딱 세 군데, 첫마디와 길이와 끝맺음입니다. 통화 3분의 모양만 바뀌어도 자식의 목소리가 달라집니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "고칠 곳은 세 군데",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "첫마디",
+            "desc": "처음 한마디"
+          },
+          {
+            "title": "길이",
+            "desc": "얼마나 길게"
+          },
+          {
+            "title": "끝맺음",
+            "desc": "마지막 한마디"
+          }
+        ]
+      },
+      "badges": [
+        "세 군데",
+        "3분"
+      ]
+    },
+    {
+      "id": 8,
+      "section": "hook",
+      "narration": "끝까지 보시면 자식이 먼저 전화하고 싶어지는 첫마디, 알맞은 길이, 다음 통화를 부르는 끝인사를 얻어 가십니다.",
+      "bg_color": "peach",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "오늘의 이야기",
+      "card_title": "오늘 얻어 갈 것",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "오늘 얻어 갈 세 가지",
+        "points": [
+          "먼저 전화하고 싶은 첫마디",
+          "알맞은 통화 길이",
+          "다음 통화를 부르는 끝인사"
+        ]
+      },
+      "badges": [
+        "첫마디",
+        "끝인사"
+      ]
+    },
+    {
+      "id": 9,
+      "section": "authority",
+      "narration": "먼저 이 조사를 조금 더 들여다보겠습니다. 영국의 가격 비교 회사 유스위치가 2024년 봄, 어른 2,000명에게 물은 결과입니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "유스위치 조사",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "누가",
+            "desc": "유스위치"
+          },
+          {
+            "title": "언제",
+            "desc": "2024년 봄"
+          },
+          {
+            "title": "누구에게",
+            "desc": "어른 2,000명"
+          }
+        ]
+      },
+      "badges": [
+        "유스위치",
+        "2,000명"
+      ]
+    },
+    {
+      "id": 10,
+      "section": "authority",
+      "narration": "전화를 아예 받지 않는다는 사람은 18세에서 34세가 23%, 35세에서 44세가 9%, 55세 이상은 8%로, 젊을수록 많았습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "젊을수록 안 받는 전화",
+      "visual_type": "line_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "유스위치 영국 성인 조사",
+        "x_labels": [
+          "18세에서 34세",
+          "35세에서 44세",
+          "55세 이상"
+        ],
+        "series": [
+          {
+            "name": "전화를 아예 안 받음",
+            "values": [
+              23,
+              9,
+              8
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "23%",
+        "젊을수록"
+      ]
+    },
+    {
+      "id": 11,
+      "section": "authority",
+      "narration": "젊은 세대의 61%는 전화보다 문자가 늘 더 좋다고 답했습니다. 목소리로 바로 대답해야 하는 통화가 부담스럽다는 것이지요.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "전화보다 문자",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "61%\n전화보다 문자가 좋다"
+      },
+      "badges": [
+        "61%",
+        "부담스럽다는"
+      ]
+    },
+    {
+      "id": 12,
+      "section": "authority",
+      "narration": "더 눈여겨볼 숫자가 있습니다. 예고 없는 전화는 나쁜 소식일 거라고 느끼는 사람이 전체는 43%, 젊은 세대는 56%였습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "예고 없는 전화는 나쁜 소식",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "유스위치 영국 성인 조사",
+        "bars": [
+          {
+            "label": "전체",
+            "value": 43
+          },
+          {
+            "label": "젊은 세대",
+            "value": 56,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "나쁜 소식",
+        "56%"
+      ]
+    },
+    {
+      "id": 13,
+      "section": "authority",
+      "narration": "엄마 전화가 울리면 자식의 가슴부터 철렁한다는 뜻입니다. 무슨 일이 생겼나 싶어 받기 전부터 긴장하는 것이지요.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "think",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "가슴부터 철렁",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "엄마 전화가 울리면\n가슴부터 철렁"
+      },
+      "badges": [
+        "철렁",
+        "긴장하는"
+      ]
+    },
+    {
+      "id": 14,
+      "section": "authority",
+      "narration": "그렇다면 통화는 정말 그렇게 불편할까요? 미국 텍사스대학교 연구팀이 200명에게 오랜 친구와 다시 연락해 보게 했습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "텍사스대학교 실험",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "200명"
+          },
+          {
+            "title": "과제",
+            "desc": "오랜 친구와 연락"
+          },
+          {
+            "title": "방법",
+            "desc": "전화 또는 이메일"
+          }
+        ]
+      },
+      "badges": [
+        "텍사스대학교",
+        "200명"
+      ]
+    },
+    {
+      "id": 15,
+      "section": "authority",
+      "narration": "전화를 할지 이메일을 쓸지 고르게 했더니, 67%가 이메일을 골랐습니다. 전화는 어색할 것 같다는 이유였습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "이메일을 고른 사람들",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "67%가\n이메일을 골랐습니다"
+      },
+      "badges": [
+        "67%",
+        "어색할"
+      ]
+    },
+    {
+      "id": 16,
+      "section": "authority",
+      "narration": "어색함을 9점 만점으로 미리 짐작하게 했더니 전화는 6.66점이었지만, 실제로 통화한 사람들이 느낀 어색함은 5.6점이었습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "짐작과 실제",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "텍사스대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "짐작한 어색함",
+            "value": 6.66
+          },
+          {
+            "label": "실제 어색함",
+            "value": 5.6,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "6.66점",
+        "5.6점"
+      ]
+    },
+    {
+      "id": 17,
+      "section": "authority",
+      "narration": "이메일을 쓴 사람들이 실제로 느낀 어색함은 5.45점이었으니, 전화의 5.6점과 거의 차이가 없었던 것입니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "어색함은 거의 같았다",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "텍사스대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "전화",
+            "value": 5.6
+          },
+          {
+            "label": "이메일",
+            "value": 5.45
+          }
+        ]
+      },
+      "badges": [
+        "5.45점",
+        "5.6점"
+      ]
+    },
+    {
+      "id": 18,
+      "section": "authority",
+      "narration": "반면 서로 가까워졌다는 느낌은 전화가 5.27점, 이메일은 4.62점으로, 목소리를 들은 쪽이 더 높았습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "더 가까워진 쪽",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "텍사스대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "전화",
+            "value": 5.27,
+            "highlight": true
+          },
+          {
+            "label": "이메일",
+            "value": 4.62
+          }
+        ]
+      },
+      "badges": [
+        "5.27점",
+        "목소리"
+      ]
+    },
+    {
+      "id": 19,
+      "section": "authority",
+      "narration": "어색할 거라는 걱정은 미리 한 상상일 뿐, 막상 목소리를 나누면 마음은 더 가까워졌습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "걱정은 상상일 뿐",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "걱정은 상상보다 작고\n목소리는 생각보다 큽니다"
+      },
+      "badges": [
+        "상상",
+        "목소리"
+      ]
+    },
+    {
+      "id": 20,
+      "section": "authority",
+      "narration": "그러니 자식이 전화를 피한다면, 문제는 전화기가 아니라 통화의 모양입니다. 첫마디, 길이, 끝맺음을 하나씩 보겠습니다.",
+      "bg_color": "sky",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "연구 근거",
+      "card_title": "문제는 통화의 모양",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "첫마디",
+            "desc": "안심부터"
+          },
+          {
+            "title": "길이",
+            "desc": "아쉬울 때"
+          },
+          {
+            "title": "끝맺음",
+            "desc": "따뜻하게"
+          }
+        ]
+      },
+      "badges": [
+        "전화기가 아니라",
+        "모양"
+      ]
+    },
+    {
+      "id": 21,
+      "section": "law1",
+      "narration": "법칙 1, 첫마디는 안심부터입니다. 받기 전부터 긴장하는 자식에게, 처음 한마디가 통화 전체의 분위기를 정합니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "첫마디는 안심부터",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "처음 한마디가\n통화 전체를 정합니다"
+      },
+      "badges": [
+        "법칙 1",
+        "안심부터"
+      ]
+    },
+    {
+      "id": 22,
+      "section": "law1",
+      "narration": "미국 피츠버그대학교 연구팀은 5,900명이 넘는 사람을 대상으로, 먼저 연락하는 일이 상대에게 얼마나 반가운지를 실험했습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "피츠버그대학교 연구",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "5,900명 이상"
+          },
+          {
+            "title": "질문",
+            "desc": "먼저 연락하면"
+          },
+          {
+            "title": "측정",
+            "desc": "얼마나 반가운지"
+          }
+        ]
+      },
+      "badges": [
+        "피츠버그대학교",
+        "5,900명"
+      ]
+    },
+    {
+      "id": 23,
+      "section": "law1",
+      "narration": "한동안 연락이 뜸했던 사람에게 짧은 안부 한 줄을 보내게 하고, 받은 사람이 얼마나 반가웠는지를 7점 척도로 물었습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "실험 방법",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "짧은 안부 한 줄",
+        "points": [
+          "연락이 뜸했던 사람에게",
+          "반가움을 7점 척도로"
+        ]
+      },
+      "badges": [
+        "안부 한 줄",
+        "7점"
+      ]
+    },
+    {
+      "id": 24,
+      "section": "law1",
+      "narration": "결과는 한결같았습니다. 보낸 사람은 조금 반가워하겠지 하고 낮게 짐작했지만, 받은 사람은 훨씬 반가워했습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "생각보다 반가웠다",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "보낸 사람의 짐작",
+          "tone": "bad",
+          "lines": [
+            "조금 반가워하겠지"
+          ]
+        },
+        "b": {
+          "label": "받은 사람의 마음",
+          "tone": "good",
+          "lines": [
+            "훨씬 반가워했다"
+          ]
+        }
+      },
+      "badges": [
+        "한결같았습니다",
+        "낮게"
+      ]
+    },
+    {
+      "id": 25,
+      "section": "law1",
+      "narration": "특히 뜻밖의 연락일수록 받는 사람은 더 반가워했습니다. 별일 없이 건 안부가 오히려 큰 선물이 된다는 것입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "뜻밖의 안부",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "뜻밖의 안부가\n큰 선물이 됩니다"
+      },
+      "badges": [
+        "뜻밖의",
+        "선물"
+      ]
+    },
+    {
+      "id": 26,
+      "section": "law1",
+      "narration": "그런데 부모와 자식 사이에서는 이 반가움이 첫마디 하나로 사라지곤 합니다. 서운함이 먼저 튀어나올 때입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "반가움이 사라질 때",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "서운함이 먼저 나오면\n반가움이 사라집니다"
+      },
+      "badges": [
+        "첫마디",
+        "서운함"
+      ]
+    },
+    {
+      "id": 27,
+      "section": "law1",
+      "narration": "왜 이렇게 연락이 없니 대신, 별일 없어, 그냥 네 목소리 듣고 싶어서 걸었어. 이렇게 시작해 보세요.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "첫마디 바꾸기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "왜 이렇게 연락이 없니"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "별일 없어",
+            "그냥 네 목소리 듣고 싶어서 걸었어"
+          ]
+        }
+      },
+      "badges": [
+        "별일 없어",
+        "목소리"
+      ]
+    },
+    {
+      "id": 28,
+      "section": "law1",
+      "narration": "왜 그럴까요? 탓하는 첫마디는 자식에게 빚을 갚으라는 독촉처럼 들립니다. 미안함이 커질수록 다음 전화는 더 무거워집니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "탓하는 첫마디",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "탓하는 첫마디는\n독촉처럼 들립니다"
+      },
+      "badges": [
+        "독촉",
+        "무거워집니다"
+      ]
+    },
+    {
+      "id": 29,
+      "section": "law1",
+      "narration": "물론 그 말 속에는 보고 싶었다는 마음이 들어 있습니다. 다만 그 마음이 서운함의 옷을 입고 나왔을 뿐입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "속마음은 보고 싶음",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "보고 싶었다는 마음이\n서운함의 옷을 입을 때"
+      },
+      "badges": [
+        "보고 싶었다는",
+        "서운함의"
+      ]
+    },
+    {
+      "id": 30,
+      "section": "law1",
+      "narration": "앞에서 본 숫자도 떠올려 보세요. 예고 없는 전화를 나쁜 소식으로 느끼는 사람이 전체는 43%, 젊은 세대는 56%였습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "먼저 안심시키기",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "유스위치 영국 성인 조사",
+        "bars": [
+          {
+            "label": "전체",
+            "value": 43
+          },
+          {
+            "label": "젊은 세대",
+            "value": 56,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "나쁜 소식",
+        "56%"
+      ]
+    },
+    {
+      "id": 31,
+      "section": "law1",
+      "narration": "그래서 첫마디는 세 걸음이면 됩니다. 먼저 별일 없다고 안심시키고, 전화한 이유를 말하고, 마지막에 가볍게 묻습니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "첫마디 세 걸음",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "안심",
+            "desc": "별일 없어"
+          },
+          {
+            "title": "이유",
+            "desc": "네 생각이 나서"
+          },
+          {
+            "title": "질문",
+            "desc": "가볍게 하나"
+          }
+        ]
+      },
+      "badges": [
+        "세 걸음",
+        "안심시키고"
+      ]
+    },
+    {
+      "id": 32,
+      "section": "law1",
+      "narration": "예를 들면 이렇습니다. 별일 없어, 네가 좋아하던 국을 끓이다 네 생각이 났어. 오늘 하루는 어땠니?",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "이렇게 해 보세요",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "별일 없어\n국을 끓이다 네 생각이 났어"
+      },
+      "badges": [
+        "별일 없어",
+        "네 생각이"
+      ]
+    },
+    {
+      "id": 33,
+      "section": "law1",
+      "narration": "질문도 골라야 합니다. 결혼은 언제 하니, 돈은 모으고 있니 같은 질문 대신, 요즘 잠은 잘 자니처럼 가볍게 물어 주세요.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "질문 고르기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "결혼은 언제 하니",
+            "돈은 모으고 있니"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "요즘 잠은 잘 자니"
+          ]
+        }
+      },
+      "badges": [
+        "결혼은",
+        "가볍게"
+      ]
+    },
+    {
+      "id": 34,
+      "section": "law1",
+      "narration": "자식 목소리가 바빠 보이면, 바쁘구나, 그럼 짧게 말할게 하고 먼저 알려 주세요. 자식은 그 한마디에 마음이 놓입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "바쁠 때의 한마디",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "바쁘구나\n그럼 짧게 말할게"
+      },
+      "badges": [
+        "바쁘구나",
+        "마음이 놓입니다"
+      ]
+    },
+    {
+      "id": 35,
+      "section": "law1",
+      "narration": "첫마디가 안심이면 자식은 다음 벨 소리에도 덜 긴장합니다. 법칙 1, 첫마디는 안심부터입니다.",
+      "bg_color": "mint",
+      "bg_pattern": "diagonal",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 1",
+      "card_title": "첫마디는 안심부터",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "첫마디는\n안심부터"
+      },
+      "badges": [
+        "덜 긴장합니다",
+        "법칙 1"
+      ]
+    },
+    {
+      "id": 36,
+      "section": "law2",
+      "narration": "법칙 2, 통화는 아쉬울 때 끊습니다. 오래 통화해야 정이 쌓인다고 생각하기 쉽지만, 연구는 반대를 말합니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "아쉬울 때 끊기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "흔한 생각",
+          "tone": "bad",
+          "lines": [
+            "오래 통화해야 정이 쌓인다"
+          ]
+        },
+        "b": {
+          "label": "연구의 답",
+          "tone": "good",
+          "lines": [
+            "아쉬울 때 끊는다"
+          ]
+        }
+      },
+      "badges": [
+        "법칙 2",
+        "아쉬울 때"
+      ]
+    },
+    {
+      "id": 37,
+      "section": "law2",
+      "narration": "미국 하버드대학교 심리학과 연구팀은, 대화가 사람들이 원하는 때에 끝나는지를 처음으로 조사했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "하버드대학교 연구",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "대화는 원하는 때에\n끝날까"
+      },
+      "badges": [
+        "하버드대학교",
+        "원하는 때에"
+      ]
+    },
+    {
+      "id": 38,
+      "section": "law2",
+      "narration": "먼저 806명에게 가족이나 친구와 나눈 최근 대화를 떠올리게 했습니다. 대화의 평균 길이는 약 14분이었습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "첫 번째 조사",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "806명"
+          },
+          {
+            "title": "떠올린 대화",
+            "desc": "가족이나 친구와"
+          },
+          {
+            "title": "평균 길이",
+            "desc": "약 14분"
+          }
+        ]
+      },
+      "badges": [
+        "806명",
+        "14분"
+      ]
+    },
+    {
+      "id": 39,
+      "section": "law2",
+      "narration": "그런데 약 14분의 대화 중, 실제로 끝난 때와 본인이 끝내고 싶었던 때는 평균 6.6분이나 어긋나 있었습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "끝내고 싶던 때",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "분",
+        "source": "하버드대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "평균 대화 길이",
+            "value": 14
+          },
+          {
+            "label": "원하던 때와 어긋남",
+            "value": 6.6,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "끝내고 싶었던",
+        "6.6분"
+      ]
+    },
+    {
+      "id": 40,
+      "section": "law2",
+      "narration": "두 번째 실험에서는 처음 만난 두 사람 126쌍에게, 원하는 만큼 이야기를 나누게 했습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "두 번째 실험",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "처음 만난 126쌍"
+          },
+          {
+            "title": "방법",
+            "desc": "원하는 만큼 대화"
+          }
+        ]
+      },
+      "badges": [
+        "126쌍"
+      ]
+    },
+    {
+      "id": 41,
+      "section": "law2",
+      "narration": "결과는 놀라웠습니다. 두 사람 모두 원하던 때에 끝난 대화는, 100번 중 2번도 되지 않았습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "100번 중 2번도",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "둘 다 원할 때 끝난 대화\n100번 중 2번도 안 됨"
+      },
+      "badges": [
+        "100번 중",
+        "2번도"
+      ]
+    },
+    {
+      "id": 42,
+      "section": "law2",
+      "narration": "정확히는 1.59%였고, 두 사람 모두 더 일찍 끝내고 싶었던 대화가 46.83%로 거의 절반이었습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "대화는 길어진다",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "%",
+        "source": "하버드대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "둘 다 원할 때 끝남",
+            "value": 1.59
+          },
+          {
+            "label": "둘 다 더 일찍 원함",
+            "value": 46.83,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "1.59%",
+        "46.83%"
+      ]
+    },
+    {
+      "id": 43,
+      "section": "law2",
+      "narration": "더 놀라운 것은, 사람들이 상대가 언제 끝내고 싶은지를 거의 알아채지 못했다는 점입니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "think",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "알아채지 못한 마음",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "상대가 끝내고 싶은 때를\n알아채지 못했습니다"
+      },
+      "badges": [
+        "알아채지"
+      ]
+    },
+    {
+      "id": 44,
+      "section": "law2",
+      "narration": "짐작이 빗나간 차이는 평균 9분이 넘었습니다. 나는 즐겁게 이어 가지만, 상대는 이미 끝낼 때를 찾고 있는 것이지요.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "9분이 넘는 차이",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "짐작이 빗나간 차이\n평균 9분 이상"
+      },
+      "badges": [
+        "9분이",
+        "끝낼 때를"
+      ]
+    },
+    {
+      "id": 45,
+      "section": "law2",
+      "narration": "자식과의 통화도 같습니다. 부모는 반가워서 길어지고, 자식은 끊을 때를 놓쳐 지칩니다. 그 기억이 다음 벨 소리를 무겁게 합니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "길어지는 통화",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "부모는 반가워서 길어지고\n자식은 지칩니다"
+      },
+      "badges": [
+        "반가워서",
+        "지칩니다"
+      ]
+    },
+    {
+      "id": 46,
+      "section": "law2",
+      "narration": "길게 통화하지 않아도 괜찮습니다. 미국 위스콘신대학교 연구팀은 7세에서 12세 여자아이 61명에게 어려운 발표를 시켰습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "위스콘신대학교 실험",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "여자아이 61명"
+          },
+          {
+            "title": "나이",
+            "desc": "7세에서 12세"
+          },
+          {
+            "title": "과제",
+            "desc": "낯선 사람 앞 발표"
+          }
+        ]
+      },
+      "badges": [
+        "위스콘신대학교",
+        "61명"
+      ]
+    },
+    {
+      "id": 47,
+      "section": "law2",
+      "narration": "그 뒤 엄마가 직접 안아 준 아이, 엄마와 전화만 한 아이, 영화만 본 아이로 나누어 몸의 변화를 살폈습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "세 가지 위로",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "첫째 무리",
+            "desc": "엄마가 안아 줌"
+          },
+          {
+            "title": "둘째 무리",
+            "desc": "엄마와 전화만"
+          },
+          {
+            "title": "셋째 무리",
+            "desc": "영화만 봄"
+          }
+        ]
+      },
+      "badges": [
+        "안아 준",
+        "전화만"
+      ]
+    },
+    {
+      "id": 48,
+      "section": "law2",
+      "narration": "놀랍게도 엄마와 전화만 한 아이들도, 안긴 아이들처럼 마음을 편하게 하는 옥시토신이 늘고 스트레스 호르몬이 줄었습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "목소리의 힘",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "목소리만으로도\n안아 준 것처럼"
+      },
+      "badges": [
+        "옥시토신",
+        "스트레스 호르몬"
+      ]
+    },
+    {
+      "id": 49,
+      "section": "law2",
+      "narration": "통화의 힘은 길이가 아니라 목소리에 있습니다. 할 말을 다 하려 하지 말고, 반가운 목소리 한 번이면 충분합니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "힘은 목소리에",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "힘은 길이가 아니라\n목소리에 있습니다"
+      },
+      "badges": [
+        "목소리에",
+        "충분합니다"
+      ]
+    },
+    {
+      "id": 50,
+      "section": "law2",
+      "narration": "할 말이 남아도, 아 참 그리고, 하고 이어 가지 마세요. 오늘은 여기까지 할게, 하고 먼저 정리해 주세요.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "warning",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "먼저 정리하기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "아 참 그리고"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "오늘은 여기까지 할게"
+          ]
+        }
+      },
+      "badges": [
+        "아 참 그리고",
+        "여기까지"
+      ]
+    },
+    {
+      "id": 51,
+      "section": "law2",
+      "narration": "실천법은 간단합니다. 걸기 전에 할 말을 하나만 정하고, 그 말을 하고, 자식 이야기를 듣고, 아쉬울 때 먼저 끊습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "짧은 통화 순서",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "하나 정하기",
+            "desc": "걸기 전에"
+          },
+          {
+            "title": "말하기",
+            "desc": "그 한 가지만"
+          },
+          {
+            "title": "듣기",
+            "desc": "자식 이야기"
+          },
+          {
+            "title": "먼저 끊기",
+            "desc": "아쉬울 때"
+          }
+        ]
+      },
+      "badges": [
+        "하나만",
+        "먼저 끊습니다"
+      ]
+    },
+    {
+      "id": 52,
+      "section": "law2",
+      "narration": "자식이 바쁘다고 하면, 너 바쁜데 미안하다 대신, 바쁜데 받아 줘서 고마워, 하고 끊어 보세요.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "미안함 대신 고마움",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "너 바쁜데 미안하다"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "바쁜데 받아 줘서 고마워"
+          ]
+        }
+      },
+      "badges": [
+        "미안하다",
+        "고마워"
+      ]
+    },
+    {
+      "id": 53,
+      "section": "law2",
+      "narration": "짧고 반가운 통화가 쌓이면 자식은 다음 통화를 기다리게 됩니다. 법칙 2, 통화는 아쉬울 때 끊습니다.",
+      "bg_color": "lavender",
+      "bg_pattern": "cross",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "법칙 2",
+      "card_title": "아쉬울 때 끊기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "짧고 반가운 통화가\n다음 통화를 부릅니다"
+      },
+      "badges": [
+        "기다리게",
+        "법칙 2"
+      ]
+    },
+    {
+      "id": 54,
+      "section": "law3",
+      "narration": "법칙 3, 마지막 한마디를 따뜻하게 남깁니다. 사람은 통화를 끝 장면으로 기억하기 때문입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "마지막 한마디",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "사람은 통화를\n끝 장면으로 기억합니다"
+      },
+      "badges": [
+        "법칙 3",
+        "끝 장면"
+      ]
+    },
+    {
+      "id": 55,
+      "section": "law3",
+      "narration": "노벨경제학상을 받은 심리학자 카너먼 연구팀은, 대학생 32명의 한 손을 14도의 찬물에 60초 동안 담그게 했습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "카너먼의 찬물 실험",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "대상",
+            "desc": "대학생 32명"
+          },
+          {
+            "title": "첫 번째 손",
+            "desc": "14도 찬물에 60초"
+          }
+        ]
+      },
+      "badges": [
+        "카너먼",
+        "32명"
+      ]
+    },
+    {
+      "id": 56,
+      "section": "law3",
+      "narration": "다른 손은 같은 찬물에 60초를 담근 뒤, 물을 조금 데워 15도에서 30초를 더 견디게 했습니다. 고생은 더 길었던 셈이지요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "더 긴 고생",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "두 번째 손",
+            "desc": "같은 찬물에 60초"
+          },
+          {
+            "title": "덧붙인 시간",
+            "desc": "15도에서 30초 더"
+          }
+        ]
+      },
+      "badges": [
+        "15도",
+        "30초"
+      ]
+    },
+    {
+      "id": 57,
+      "section": "law3",
+      "narration": "다시 해야 한다면 어느 쪽이냐고 묻자, 32명 중 22명, 69%가 더 길었던 쪽을, 10명만 짧았던 쪽을 골랐습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "더 긴 쪽을 골랐다",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "명",
+        "source": "카너먼 연구팀 찬물 실험",
+        "bars": [
+          {
+            "label": "더 길었던 쪽",
+            "value": 22,
+            "highlight": true
+          },
+          {
+            "label": "짧았던 쪽",
+            "value": 10
+          }
+        ]
+      },
+      "badges": [
+        "22명",
+        "69%"
+      ]
+    },
+    {
+      "id": 58,
+      "section": "law3",
+      "narration": "같은 실험을 37명에게 다시 해 보았을 때도, 24명이 더 길었던 쪽을, 13명이 짧았던 쪽을 골랐습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "다시 해도 같았다",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "명",
+        "source": "카너먼 연구팀 찬물 실험",
+        "bars": [
+          {
+            "label": "더 길었던 쪽",
+            "value": 24,
+            "highlight": true
+          },
+          {
+            "label": "짧았던 쪽",
+            "value": 13
+          }
+        ]
+      },
+      "badges": [
+        "37명",
+        "24명"
+      ]
+    },
+    {
+      "id": 59,
+      "section": "law3",
+      "narration": "왜 그럴까요? 마지막이 조금 덜 차가웠기 때문입니다. 사람의 기억은 전체 길이보다, 끝이 어땠는지에 훨씬 크게 기울어집니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "기억은 끝에 기운다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "기억은\n끝에 기울어집니다"
+      },
+      "badges": [
+        "마지막이",
+        "끝이"
+      ]
+    },
+    {
+      "id": 60,
+      "section": "law3",
+      "narration": "심리학에서는 이것을 절정과 끝의 법칙이라고 부릅니다. 가장 강렬한 순간과 마지막 순간이 경험 전체의 인상을 정한다는 뜻입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "절정과 끝의 법칙",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "절정",
+            "desc": "가장 강렬한 순간"
+          },
+          {
+            "title": "끝",
+            "desc": "마지막 순간"
+          },
+          {
+            "title": "인상",
+            "desc": "경험 전체의 기억"
+          }
+        ]
+      },
+      "badges": [
+        "절정과 끝의 법칙"
+      ]
+    },
+    {
+      "id": 61,
+      "section": "law3",
+      "narration": "자식과의 통화도 그렇습니다. 즐겁게 이야기하다 마지막에 걱정 섞인 잔소리가 나오면, 자식에게는 그 한마디만 남습니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "끝에 남는 한마디",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "즐거운 통화도\n끝의 잔소리만 남습니다"
+      },
+      "badges": [
+        "잔소리",
+        "한마디만"
+      ]
+    },
+    {
+      "id": 62,
+      "section": "law3",
+      "narration": "끊기 직전에, 그런데 너 살 좀 빼야겠더라 대신, 오늘 네 목소리 들으니 힘이 난다, 하고 끝내 보세요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "warning",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "끝인사 바꾸기",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "그런데 너 살 좀 빼야겠더라"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "오늘 네 목소리 들으니 힘이 난다"
+          ]
+        }
+      },
+      "badges": [
+        "끊기 직전에",
+        "힘이 난다"
+      ]
+    },
+    {
+      "id": 63,
+      "section": "law3",
+      "narration": "따뜻한 끝맺음은 세 마디면 됩니다. 고마움 한마디, 응원 한마디, 그리고 다음 약속 한마디입니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "끝맺음 세 마디",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "고마움",
+            "desc": "받아 줘서 고마워"
+          },
+          {
+            "title": "응원",
+            "desc": "오늘도 잘 지내"
+          },
+          {
+            "title": "다음 약속",
+            "desc": "또 목소리 듣자"
+          }
+        ]
+      },
+      "badges": [
+        "고마움",
+        "응원",
+        "다음 약속"
+      ]
+    },
+    {
+      "id": 64,
+      "section": "law3",
+      "narration": "그래, 끊어 하고 툭 끝내기보다, 받아 줘서 고마워, 오늘도 잘 지내, 일요일에 또 목소리 듣자, 하고 끝내 보세요.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "이렇게 끝내 보세요",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 끝내면",
+          "tone": "bad",
+          "lines": [
+            "그래, 끊어"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "받아 줘서 고마워",
+            "오늘도 잘 지내",
+            "일요일에 또 목소리 듣자"
+          ]
+        }
+      },
+      "badges": [
+        "고마워",
+        "일요일에"
+      ]
+    },
+    {
+      "id": 65,
+      "section": "law3",
+      "narration": "다음 약속은 특히 중요합니다. 언제 또 이야기할지 알면, 자식은 이번 통화를 길게 끌지 않아도 되어 마음이 가벼워집니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "explain",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "다음 약속의 힘",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "다음 약속",
+            "desc": "언제 또 이야기할지"
+          },
+          {
+            "title": "이번 통화",
+            "desc": "길게 끌지 않아도"
+          },
+          {
+            "title": "자식의 마음",
+            "desc": "가벼워짐"
+          }
+        ]
+      },
+      "badges": [
+        "다음 약속은",
+        "가벼워집니다"
+      ]
+    },
+    {
+      "id": 66,
+      "section": "law3",
+      "narration": "할 말을 다 하고 끊기보다, 조금 아쉬울 때 먼저 끊으세요. 아쉬움이 남은 끝이 다음 통화를 기다리게 만듭니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "아쉬움이 남은 끝",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 하면",
+          "tone": "bad",
+          "lines": [
+            "할 말을 다 하고 끊기"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "조금 아쉬울 때 먼저 끊기"
+          ]
+        }
+      },
+      "badges": [
+        "아쉬움이",
+        "기다리게"
+      ]
+    },
+    {
+      "id": 67,
+      "section": "law3",
+      "narration": "끝이 따뜻하면 자식은 그 통화를 좋은 통화로 기억합니다. 법칙 3, 마지막 한마디를 따뜻하게 남깁니다.",
+      "bg_color": "butter",
+      "bg_pattern": "dots",
+      "character_pose": "point_one",
+      "character_side": "left",
+      "chapter": "법칙 3",
+      "card_title": "마지막 한마디",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "마지막 한마디를\n따뜻하게"
+      },
+      "badges": [
+        "좋은 통화로",
+        "법칙 3"
+      ]
+    },
+    {
+      "id": 68,
+      "section": "summary",
+      "narration": "이제 오늘 이야기를 한 줄로 정리해 보겠습니다. 이 한 줄만 기억하셔도 다음 통화가 달라집니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "point_one",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "오늘의 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "이 한 줄만\n기억하세요"
+      },
+      "badges": [
+        "한 줄",
+        "다음 통화"
+      ]
+    },
+    {
+      "id": 69,
+      "section": "summary",
+      "narration": "자식과의 통화는 안심으로 시작해서, 아쉬울 때 따뜻하게 끝내세요. 이것이 오늘의 한 줄입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "오늘의 한 줄",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "안심으로 시작해\n아쉬울 때 따뜻하게",
+        "points": [
+          "첫마디는 안심부터",
+          "통화는 아쉬울 때 끊기",
+          "마지막 한마디는 따뜻하게"
+        ]
+      },
+      "badges": [
+        "안심으로",
+        "따뜻하게"
+      ]
+    },
+    {
+      "id": 70,
+      "section": "summary",
+      "narration": "첫째, 왜 이렇게 연락이 없니 대신, 별일 없어, 네 생각이 나서 걸었어로 시작합니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "첫째, 첫마디",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 말하면",
+          "tone": "bad",
+          "lines": [
+            "왜 이렇게 연락이 없니"
+          ]
+        },
+        "b": {
+          "label": "이렇게 바꾸면",
+          "tone": "good",
+          "lines": [
+            "별일 없어",
+            "네 생각이 나서 걸었어"
+          ]
+        }
+      },
+      "badges": [
+        "첫째",
+        "별일 없어"
+      ]
+    },
+    {
+      "id": 71,
+      "section": "summary",
+      "narration": "둘째, 할 말은 하나만 정하고 아쉬울 때 끊습니다. 대화가 원하는 때에 끝나는 일은 생각보다 드물기 때문입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "둘째, 길이",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "할 말은 하나\n아쉬울 때 끊기"
+      },
+      "badges": [
+        "둘째",
+        "하나만"
+      ]
+    },
+    {
+      "id": 72,
+      "section": "summary",
+      "narration": "셋째, 마지막 한마디는 고마움과 응원, 다음 약속으로 채웁니다. 기억은 끝에 기울어지니까요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "explain",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "셋째, 끝맺음",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "고마움, 응원\n다음 약속으로 끝내기"
+      },
+      "badges": [
+        "셋째",
+        "다음 약속"
+      ]
+    },
+    {
+      "id": 73,
+      "section": "summary",
+      "narration": "오늘 저녁 통화부터 이 세 걸음을 한 번만 해 보세요. 안심하게, 짧게, 따뜻하게입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "오늘 저녁부터",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "안심하게",
+            "desc": "별일 없어"
+          },
+          {
+            "title": "짧게",
+            "desc": "할 말은 하나"
+          },
+          {
+            "title": "따뜻하게",
+            "desc": "고마움과 약속"
+          }
+        ]
+      },
+      "badges": [
+        "오늘 저녁",
+        "따뜻하게"
+      ]
+    },
+    {
+      "id": 74,
+      "section": "summary",
+      "narration": "처음에는 어색할 수 있습니다. 하지만 텍사스대학교 실험에서도 짐작한 어색함은 6.66점, 실제는 5.6점이었습니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "어색함은 생각보다 작다",
+      "visual_type": "bar_chart",
+      "visual_data": {
+        "unit": "점",
+        "source": "텍사스대학교 연구 재구성",
+        "bars": [
+          {
+            "label": "짐작한 어색함",
+            "value": 6.66
+          },
+          {
+            "label": "실제 어색함",
+            "value": 5.6,
+            "highlight": true
+          }
+        ]
+      },
+      "badges": [
+        "어색할",
+        "5.6점"
+      ]
+    },
+    {
+      "id": 75,
+      "section": "summary",
+      "narration": "편안한 통화가 쌓이면, 어느 날 자식 쪽에서 먼저 벨이 울립니다. 오늘 이야기는 그날을 위한 준비입니다.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "idea",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "먼저 울리는 벨",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "어느 날\n자식 쪽에서 먼저 벨이 울립니다"
+      },
+      "badges": [
+        "먼저 벨이"
+      ]
+    },
+    {
+      "id": 76,
+      "section": "summary",
+      "narration": "전화는 자식을 붙잡아 두는 줄이 아니라, 언제든 마음 편히 돌아올 수 있는 다리입니다. 그 다리를 오늘 놓아 보세요.",
+      "bg_color": "sage",
+      "bg_pattern": "grid",
+      "character_pose": "empathy",
+      "character_side": "right",
+      "chapter": "정리",
+      "card_title": "전화는 다리입니다",
+      "visual_type": "dialogue_compare",
+      "visual_data": {
+        "a": {
+          "label": "이렇게 쓰면",
+          "tone": "bad",
+          "lines": [
+            "자식을 붙잡아 두는 줄"
+          ]
+        },
+        "b": {
+          "label": "이렇게 쓰세요",
+          "tone": "good",
+          "lines": [
+            "언제든 돌아올 수 있는 다리"
+          ]
+        }
+      },
+      "badges": [
+        "붙잡아",
+        "다리입니다"
+      ]
+    },
+    {
+      "id": 77,
+      "section": "cta",
+      "narration": "여러분은 지금까지 자식을 위해 수많은 밤을 기다려 오셨습니다. 그 기다림이 서운함이 아니라 반가움으로 전해지면 좋겠습니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "empathy",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "기다림이 반가움으로",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "그 기다림이\n반가움으로 전해지기를"
+      },
+      "badges": [
+        "기다려",
+        "반가움으로"
+      ]
+    },
+    {
+      "id": 78,
+      "section": "cta",
+      "narration": "여러분이 자식에게 들었던 통화 끝인사 중, 가장 오래 마음에 남은 말은 무엇인가요? 댓글로 들려주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "think",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "여러분의 이야기",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "가장 오래 마음에 남은\n자식의 끝인사는"
+      },
+      "badges": [
+        "끝인사",
+        "댓글로"
+      ]
+    },
+    {
+      "id": 79,
+      "section": "cta",
+      "narration": "오늘 배운 첫마디를 써 보셨다면 자식의 반응이 어땠는지도 나눠 주세요. 다른 어르신들께 큰 힘이 됩니다.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "idea",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "써 보셨다면",
+      "visual_type": "step_flow",
+      "visual_data": {
+        "steps": [
+          {
+            "title": "써 보기",
+            "desc": "오늘 배운 첫마디"
+          },
+          {
+            "title": "살펴보기",
+            "desc": "자식의 반응"
+          },
+          {
+            "title": "나누기",
+            "desc": "댓글로"
+          }
+        ]
+      },
+      "badges": [
+        "첫마디",
+        "큰 힘이"
+      ]
+    },
+    {
+      "id": 80,
+      "section": "cta",
+      "narration": "다음 시간에도 노년의 관계를 살리는 말을 연구로 전해 드리겠습니다. 도움이 되셨다면 구독으로 함께해 주세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "다음 시간에",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "관계를 살리는 말\n다음 시간에도"
+      },
+      "badges": [
+        "관계를 살리는",
+        "구독"
+      ]
+    },
+    {
+      "id": 81,
+      "section": "cta",
+      "narration": "오늘도 끝까지 함께해 주셔서 진심으로 고맙습니다. 지금까지 황혼의 대화법이었습니다. 편안한 저녁 되세요.",
+      "bg_color": "rose",
+      "bg_pattern": "diagonal",
+      "character_pose": "greet",
+      "character_side": "left",
+      "chapter": "마무리",
+      "card_title": "고맙습니다",
+      "visual_type": "summary_card",
+      "visual_data": {
+        "headline": "황혼의 대화법"
+      },
+      "badges": [
+        "고맙습니다",
+        "황혼의 대화법"
+      ]
+    }
+  ]
+}
