@@ -42,6 +42,7 @@
   .row.box .t, .row.badge_red .badge { text-shadow: none; }
   .row.white .t  { color: #FFFFFF; }
   .row.yellow .t { color: #FFE100; }
+  .row.green .t  { color: #3CE05A; }
   .row.red .t    { color: #FF1E1E; }
   .row.box .t    { background: #FFE100; color: #000000; padding: 0.04em 0.16em 0.07em; border-radius: 3px; text-align: center; }
   .row.box.multi .t { line-height: 1.04; padding: 0.06em 0.2em 0.1em; }
@@ -219,7 +220,7 @@
   }
 
   const W = 1280, H = 720, LEFT = 16, PAD_Y = 10, GAP = 6, MARGIN = 14;
-  const MAX = { box: 170, yellow: 175, white: 175, red: 200, badge_red: 200 };
+  const MAX = { box: 170, yellow: 175, white: 175, green: 175, red: 200, badge_red: 200 };
 
   function setupThumbnail(data) {
     data = data || {};
@@ -255,12 +256,15 @@
 
     // 그림 (장면 그림은 사각 패널, 아이콘은 원형)
     let art = String(data.art || data.icon_type || "teacup");
-    if (!ART[art] && !ICON[art]) { warnings.push(`art '${art}' 없음 → teacup`); art = "teacup"; }
-    const scene = !!ART[art];
+    const photo = data._art_image_data || "";   // art_image: 대본 장면에 맞춘 실제 사진 (build_video 가 data URL 로 넣어 줌)
+    if (!photo && !ART[art] && !ICON[art]) { warnings.push(`art '${art}' 없음 → teacup`); art = "teacup"; }
+    const scene = !!photo || !!ART[art];
     const artEl = $("art");
     artEl.className = scene ? "rect" : "circle";
     $("artSvg").setAttribute("viewBox", scene ? "0 0 388 290" : "0 0 200 200");
-    $("artSvg").innerHTML = scene ? ART[art]() : `<g transform="translate(10 8) scale(0.9)">${ICON[art]}</g>`;
+    $("artSvg").innerHTML = photo
+      ? `<image href="${photo}" x="0" y="0" width="388" height="290" preserveAspectRatio="xMidYMid slice"/>`
+      : scene ? ART[art]() : `<g transform="translate(10 8) scale(0.9)">${ICON[art]}</g>`;
     const artPos = data.art_pos === "below" ? "below" : "top";
     const aw = scene ? 400 : 250, ah = scene ? 280 : 250;
     artEl.style.left = (W - aw - 18) + "px";
@@ -271,8 +275,9 @@
       arrOut.style.left = (W - aw - 18 - 96) + "px";
       arrOut.style.transform = "rotate(-24deg)";
     }
-    if (data.arrow && scene && ARROW_AT[art]) {
-      const a = ARROW_AT[art], sx = aw / 388, sy = ah / 290;
+    const arrowAt = photo ? data.art_arrow : (data.art_arrow || ARROW_AT[art]);   // 사진은 art_arrow {x,y,rot} 로 직접 지정 (388x290 좌표)
+    if (data.arrow && scene && arrowAt) {
+      const a = arrowAt, sx = aw / 388, sy = ah / 290;
       arrIn.style.display = "block";
       arrIn.style.left = (a.x * sx - 60) + "px"; arrIn.style.top = (a.y * sy - 30) + "px";
       arrIn.style.transform = `rotate(${a.rot}deg)`;

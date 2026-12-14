@@ -45,7 +45,9 @@ import subprocess
 import sys
 import threading
 import time
+import mimetypes
 import urllib.parse
+import urllib.request
 import wave
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -73,7 +75,7 @@ THUMB_TEXT_FIELDS = THUMB_FIELDS[:5]
 THUMB_POSES = POSES + ["shock", "point_side", "finger_up"]   # 썸네일 전용 표정·손동작 포함
 THUMB_ICONS = ["teacup", "hourglass", "heart", "brain", "clock", "letter"]
 THUMB_ARTS = ["couple_apart", "couple_happy", "phone_wait", "friends_weekly"]          # templates/thumbnail.html 의 ART 그림
-THUMB_ROW_STYLES = ["yellow", "white", "box", "red", "badge_red"]
+THUMB_ROW_STYLES = ["yellow", "white", "green", "box", "red", "badge_red"]
 THUMB_QUOTES = "'‘’"   # 강조용 작은따옴표만 허용 ('이것', '이때'). ? ~ ! 등은 금지
 THUMB_MIDDOT = "·"       # 가운뎃점은 4행 출처 배지(bottom_badge)에서 기관을 묶을 때만 허용
 
@@ -1002,6 +1004,26 @@ def check_thumbnail(thumb: dict, scenes: list[dict]) -> list[str]:
     return issues
 
 
+def load_art_image(ref: Any, ep_dir: Path | None) -> str | None:
+    """thumbnail.art_image (에피소드 폴더 안 파일 이름 또는 https URL) → data URL. 실패하면 경고 후 그림(art)으로 대체."""
+    if not ref:
+        return None
+    ref = str(ref).strip()
+    try:
+        if ref.startswith("https://"):
+            req = urllib.request.Request(ref, headers={"User-Agent": "Mozilla/5.0 (thumbnail builder)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data, ctype = r.read(), (r.headers.get_content_type() or "image/jpeg")
+        else:
+            path = (ep_dir / ref) if ep_dir else Path(ref)
+            data = path.read_bytes()
+            ctype = mimetypes.guess_type(path.name)[0] or "image/jpeg"
+    except Exception as e:
+        warn(f"[썸네일] art_image '{ref}' 를 읽지 못해 art 그림을 씁니다: {e}")
+        return None
+    return f"data:{ctype};base64," + base64.b64encode(data).decode("ascii")
+
+
 async def _render_thumbnail(thumb: dict, work: Path, out: Path) -> dict:
     from playwright.async_api import async_playwright
 
@@ -1019,6 +1041,8 @@ async def _render_thumbnail(thumb: dict, work: Path, out: Path) -> dict:
             await page.evaluate("document.fonts.ready.then(() => true)")
             info = await page.evaluate("d => window.setupThumbnail(d)", thumb)
             await page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            if thumb.get("_art_image_data"):
+                await page.wait_for_timeout(500)   # 사진 디코딩 대기
             await page.locator("#thumb").screenshot(path=str(out), type="png")
             await browser.close()
             if errors:
@@ -1028,7 +1052,7 @@ async def _render_thumbnail(thumb: dict, work: Path, out: Path) -> dict:
         srv.shutdown()
 
 
-def build_thumbnail(doc: dict, scenes: list[dict], work: Path, required: bool = False) -> Path | None:
+def build_thumbnail(doc: dict, scenes: list[dict], work: Path, required: bool = False, ep_dir: Path | None = None) -> Path | None:
     thumb = doc.get("thumbnail")
     if not isinstance(thumb, dict) or not thumb:
         msg = "scenes.json 최상단에 \"thumbnail\" 객체가 없어 썸네일을 건너뜁니다."
@@ -1040,6 +1064,10 @@ def build_thumbnail(doc: dict, scenes: list[dict], work: Path, required: bool = 
         warn(f"[썸네일 검사] {msg}")
     if not THUMB_TEMPLATE.exists():
         fail(f"썸네일 템플릿이 없습니다: {THUMB_TEMPLATE}")
+    thumb = dict(thumb)
+    img = load_art_image(thumb.get("art_image"), ep_dir)
+    if img:
+        thumb["_art_image_data"] = img
     out = work / "thumbnail.png"
     try:
         info = asyncio.run(_render_thumbnail(thumb, work, out))
@@ -1088,7 +1116,7 @@ def build_episode(scenes_path: Path, args) -> Path | None:
             log(f"썸네일 설정: {thumb_file.name} 사용")
         except json.JSONDecodeError as e:
             warn(f"{thumb_file} JSON 문법 오류 → scenes.json 의 thumbnail 사용: {e}")
-    thumb_path = build_thumbnail(doc, scenes, work, required=args.thumbnail_only)
+    thumb_path = build_thumbnail(doc, scenes, work, required=args.thumbnail_only, ep_dir=scenes_path.parent)
     if args.thumbnail_only:
         return thumb_path
 

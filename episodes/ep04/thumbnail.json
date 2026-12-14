@@ -1,9 +1,21 @@
 {
   "rows": [
-    { "style": "yellow", "text": "60대 이후 새 친구" },
-    { "style": "box", "text": "말주변이 없어도\n친구는 생깁니다" },
-    { "style": "red", "text": "일주일에 한 번" },
-    { "style": "red", "text": "'같은 자리'에 나가세요" }
+    {
+      "style": "green",
+      "text": "60대 이후 새 친구"
+    },
+    {
+      "style": "box",
+      "text": "말주변이 없어도\n친구는 생깁니다"
+    },
+    {
+      "style": "white",
+      "text": "일주일에 한 번"
+    },
+    {
+      "style": "red",
+      "text": "'같은 자리'에 나가세요"
+    }
   ],
   "art": "friends_weekly",
   "art_pos": "top",
