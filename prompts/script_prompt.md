@@ -168,7 +168,7 @@
   T9. 시니어 시청자에게 거칠거나 자극적인 단어는 쓰지 않는다: 범인, 주범, 살인, 독, 망한다, 최악, 끝장 등 ✗.
       대신 따뜻하고 궁금하게: '이 말', '이 습관', 진짜 이유, 비결, 공통점, 바꾸세요 ○.
   T8. art(오른쪽 위 그림)는 주제에 맞게 고른다:
-      couple_apart(등 돌린 노부부, 부부 갈등) · couple_happy(웃는 노부부, 화해·대화) · phone_wait(휴대폰을 든 어르신, 자식 연락)
+      couple_apart(등 돌린 노부부, 부부 갈등) · couple_happy(웃는 노부부, 화해·대화) · phone_wait(휴대폰을 든 어르신, 자식 연락) · friends_weekly(매주 같은 요일에 동그라미 친 달력 + 웃는 두 어르신, 친구·모임)
       또는 아이콘: teacup(대화·관계), hourglass(노화·시간), heart(사랑·서운함), brain(뇌·기억), clock(습관·잠), letter(편지·소식).
       owl_pose 는 warning(충격)·think(궁금증)·point_one(핵심 하나)·empathy(공감) 중에서 문구 분위기에 맞춘다.
 

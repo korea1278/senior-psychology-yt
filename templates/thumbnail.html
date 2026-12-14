@@ -18,7 +18,7 @@
       { "style": "red",    "text": "매일 '이때' 잠든다" },             // 빨간 글씨
       { "style": "badge_red", "badge": "하버드가 찾은", "badge_color": "white", "text": "황금률" }  // 배지(white|yellow)+빨간 글씨
     ],
-    "art": "couple_apart",     // 그림: couple_apart | couple_happy | phone_wait | 아이콘(teacup hourglass heart brain clock letter → 원형)
+    "art": "couple_apart",     // 그림: couple_apart | couple_happy | phone_wait | friends_weekly | 아이콘(teacup hourglass heart brain clock letter → 원형)
     "art_pos": "top",          // top: 맨 위 오른쪽 구석(첫 줄이 짧아짐) | below: 첫 줄 아래(첫 줄은 화면 전체 폭)
     "arrow": true,             // 그림 안 빈 곳에서 주인공을 가리키는 빨간 화살표
     "owl_pose": "warning",
@@ -155,6 +155,19 @@
       elder({ x: 108, y: 140, s: 0.9, hair: "bald", shirt: "#5B86B8", look: 1, mood: "happy" }) +
       elder({ x: 280, y: 142, s: 0.88, hair: "bun", shirt: "#D96F86", look: -1, mood: "happy", glasses: false }) +
       `<path d="M 194 96 C 182 86 172 80 172 70 C 172 62 180 58 186 60 C 190 61 193 64 194 67 C 195 64 198 61 202 60 C 208 58 216 62 216 70 C 216 80 206 86 194 96 Z" fill="#FF4B5C" stroke="${L}" stroke-width="5"/>`,
+    // 벽 달력에 매주 같은 요일이 동그라미 + 웃으며 마주 보는 두 어르신 (친구 사귀기, 매주 같은 자리·모임)
+    friends_weekly: () => `<rect width="388" height="290" fill="#F6E2C0"/><rect y="230" width="388" height="60" fill="#D9B48A"/>
+      <g stroke="${L}" stroke-width="5" stroke-linejoin="round">
+        <rect x="134" y="12" width="120" height="104" rx="6" fill="#FFFFFF"/>
+        <rect x="134" y="12" width="120" height="22" rx="6" fill="#E2553F"/>
+        <path d="M 160 6 L 160 20 M 228 6 L 228 20" stroke-width="6" stroke-linecap="round"/>
+      </g>` +
+      [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6].map(c =>
+        `<rect x="${142 + c * 15.5}" y="${42 + r * 18}" width="10" height="10" rx="2" fill="${c === 3 ? "#FFFFFF" : "#C9BBA6"}"/>` +
+        (c === 3 ? `<circle cx="${147 + c * 15.5}" cy="${47 + r * 18}" r="8" fill="none" stroke="#FF2A2A" stroke-width="3.5"/>` : "")).join("")).join("") +
+      elder({ x: 78, y: 150, s: 0.86, hair: "bald", shirt: "#5B86B8", look: 1, mood: "happy" }) +
+      elder({ x: 310, y: 152, s: 0.84, hair: "bun", shirt: "#7FAF6E", look: -1, mood: "happy", glasses: true }) +
+      `<g stroke="${L}" stroke-width="5" stroke-linejoin="round"><rect x="150" y="200" width="88" height="16" rx="6" fill="#B76E3C"/><path d="M 164 216 L 164 262 M 224 216 L 224 262" stroke-width="7" stroke-linecap="round"/></g>`,
     // 휴대폰을 들고 기다리는 어르신 (자식 연락, 통화)
     phone_wait: () => ROOM +
       elder({ x: 150, y: 140, s: 0.95, hair: "bun", shirt: "#8A6FB8", look: 1, mood: "sad", glasses: true }) +
@@ -178,6 +191,7 @@
     couple_apart: { x: 194, y: 52, rot: 90 },     // 창문 쪽에서 아래로 → 금 간 하트
     couple_happy: { x: 194, y: 236, rot: -90 },   // 아래에서 위로 → 하트
     phone_wait:   { x: 330, y: 52, rot: 120 }     // 오른쪽 위에서 → 휴대폰
+    , friends_weekly: { x: 194, y: 182, rot: -90 } // 탁자 위 빈 곳에서 위로 → 달력의 매주 같은 요일
   };
   const artSvg = name => ART[name] ? ART[name]()
     : `<rect width="388" height="290" fill="#F6E7CF"/><g transform="translate(74 25) scale(1.2)">${ICON[name] || ICON.teacup}</g>`;
