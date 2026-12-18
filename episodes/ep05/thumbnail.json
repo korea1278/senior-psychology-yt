@@ -1,0 +1,13 @@
+{
+  "rows": [
+    { "style": "yellow", "text": "60대 시어머니라면" },
+    { "style": "white", "text": "며느리가 시댁에 오기" },
+    { "style": "green", "text": "싫어하는 진짜 이유" },
+    { "style": "badge_red", "badge": "케임브리지·미시간대 연구가 밝힌", "badge_color": "yellow", "text": "'이 선'을 지키세요" }
+  ],
+  "art": "inlaw_door",
+  "art_pos": "below",
+  "arrow": true,
+  "owl_pose": "point_side",
+  "owl_size": "small"
+}

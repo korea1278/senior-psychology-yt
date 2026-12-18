@@ -175,7 +175,7 @@
       사진을 못 구했을 때만 아래 그림 중 대본 장면에 맞는 것을 쓰고, 맞는 그림이 없으면 templates/thumbnail.html 에 새 그림을 그린다.
       대본과 상관없는 장식용 아이콘(예: 친구 이야기에 찻잔)은 쓰지 않는다.
   T8. art(오른쪽 위 그림)는 주제에 맞게 고른다:
-      couple_apart(등 돌린 노부부, 부부 갈등) · couple_happy(웃는 노부부, 화해·대화) · phone_wait(휴대폰을 든 어르신, 자식 연락) · friends_weekly(매주 같은 요일에 동그라미 친 달력 + 웃는 두 어르신, 친구·모임)
+      couple_apart(등 돌린 노부부, 부부 갈등) · couple_happy(웃는 노부부, 화해·대화) · phone_wait(휴대폰을 든 어르신, 자식 연락) · friends_weekly(매주 같은 요일에 동그라미 친 달력 + 웃는 두 어르신, 친구·모임) · inlaw_door(문 안쪽 시어머니 + 문 밖에서 선물 든 며느리 + 문턱의 빨간 점선, 고부·시댁 관계)
       또는 아이콘: teacup(대화·관계), hourglass(노화·시간), heart(사랑·서운함), brain(뇌·기억), clock(습관·잠), letter(편지·소식).
       owl_pose 는 warning(충격)·think(궁금증)·point_one(핵심 하나)·empathy(공감) 중에서 문구 분위기에 맞춘다.
 

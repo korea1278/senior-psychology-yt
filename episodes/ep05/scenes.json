@@ -1,0 +1,2221 @@
+{
+ "thumbnail": {
+  "rows": [
+   {
+    "style": "yellow",
+    "text": "60대 시어머니라면"
+   },
+   {
+    "style": "white",
+    "text": "며느리가 시댁에 오기"
+   },
+   {
+    "style": "green",
+    "text": "싫어하는 진짜 이유"
+   },
+   {
+    "style": "badge_red",
+    "badge": "케임브리지·미시간대 연구가 밝힌",
+    "badge_color": "yellow",
+    "text": "'이 선'을 지키세요"
+   }
+  ],
+  "art": "inlaw_door",
+  "art_pos": "below",
+  "arrow": true,
+  "owl_pose": "point_side",
+  "owl_size": "small"
+ },
+ "episode": "ep05",
+ "title": "며느리가 시댁에 오기 싫어하는 진짜 이유와 거리를 좁히는 말",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 0.95
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "section": "hook",
+   "narration": "안녕하세요, 황혼의 대화법입니다. 오늘은 며느리가 시댁에 오기를 어려워해 서운하신 분들을 위한 이야기입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "greet",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "황혼의 대화법",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "며느리가 시댁을\n어려워할 때"
+   },
+   "badges": [
+    "황혼의 대화법",
+    "며느리가"
+   ]
+  },
+  {
+   "id": 2,
+   "section": "hook",
+   "narration": "영국 케임브리지대학교 연구에서 며느리의 60%가 넘게, 시어머니와의 관계로 오랫동안 스트레스를 받았다고 답했습니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "며느리의 마음고생",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "며느리 60% 넘게\n오랜 스트레스"
+   },
+   "badges": [
+    "케임브리지대학교",
+    "60%"
+   ]
+  },
+  {
+   "id": 3,
+   "section": "hook",
+   "narration": "그런데 같은 연구에서 시어머니 쪽도 아팠습니다. 시어머니 3명 중 2명은 며느리에게 밀려난 느낌을 받았다고 했습니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "시어머니의 마음",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "시어머니 3명 중 2명\n밀려난 느낌"
+   },
+   "badges": [
+    "시어머니",
+    "3명 중 2명"
+   ]
+  },
+  {
+   "id": 4,
+   "section": "hook",
+   "narration": "며느리는 간섭받는다고 느끼고, 시어머니는 소외된다고 느낍니다. 미워서가 아니라, 서로 겁이 나서 생기는 거리입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "서로 다른 아픔",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "며느리의 마음",
+     "tone": "neutral",
+     "lines": [
+      "간섭받는다"
+     ]
+    },
+    "b": {
+     "label": "시어머니의 마음",
+     "tone": "neutral",
+     "lines": [
+      "소외된다"
+     ]
+    }
+   },
+   "badges": [
+    "간섭받는다고",
+    "소외된다고",
+    "겁이"
+   ]
+  },
+  {
+   "id": 5,
+   "section": "hook",
+   "narration": "며느리가 오기 싫어하는 진짜 이유는 시어머니가 나빠서가 아닙니다. 서로 모르는 사이에 넘고 있는 보이지 않는 선 때문입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "진짜 이유",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "진짜 이유는\n보이지 않는 선"
+   },
+   "badges": [
+    "진짜 이유는",
+    "선"
+   ]
+  },
+  {
+   "id": 6,
+   "section": "hook",
+   "narration": "내가 뭘 그렇게 잘못했나, 이제 와서 바뀔 수 있나 싶으셨다면, 오늘 이야기는 바로 그런 분을 위한 것입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "이제 와서",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "잘못했나",
+      "desc": "서운한 마음"
+     },
+     {
+      "title": "바뀔 수 있나",
+      "desc": "망설이는 마음"
+     },
+     {
+      "title": "오늘 이야기",
+      "desc": "바로 그런 분께"
+     }
+    ]
+   },
+   "badges": [
+    "잘못했나",
+    "바뀔 수"
+   ]
+  },
+  {
+   "id": 7,
+   "section": "hook",
+   "narration": "그 선은 나이와 상관없이, 말 몇 마디로 다시 그을 수 있기 때문입니다. 끝까지 보시면 세 가지를 얻어 가십니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "다시 긋는 선",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "말 몇 마디로\n다시 그을 수 있다"
+   },
+   "badges": [
+    "나이와",
+    "세 가지를"
+   ]
+  },
+  {
+   "id": 8,
+   "section": "hook",
+   "narration": "며느리가 왜 거리를 두는지, 아들과 며느리 사이에서 내 자리는 어디인지, 그리고 며느리 마음을 여는 한마디입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "오늘 얻어 갈 것",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "거리의 이유",
+      "desc": "왜 멀어질까"
+     },
+     {
+      "title": "내 자리",
+      "desc": "아들과 며느리 사이"
+     },
+     {
+      "title": "여는 한마디",
+      "desc": "며느리 마음"
+     }
+    ]
+   },
+   "badges": [
+    "거리를",
+    "내 자리는",
+    "한마디입니다"
+   ]
+  },
+  {
+   "id": 9,
+   "section": "authority",
+   "narration": "먼저 연구부터 보겠습니다. 케임브리지대학교의 심리학자 테리 앱터 박사는 20년 가까이 여러 가족을 인터뷰했습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "20년의 가족 인터뷰",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "케임브리지대학교\n20년 가까운 가족 인터뷰"
+   },
+   "badges": [
+    "테리 앱터",
+    "20년"
+   ]
+  },
+  {
+   "id": 10,
+   "section": "authority",
+   "narration": "시어머니 때문에 오래 스트레스를 받았다는 며느리는 60%가 넘었고, 장모 때문에 힘들다는 사위는 15%뿐이었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "며느리와 사위",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "케임브리지대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "며느리",
+      "value": 60,
+      "highlight": true
+     },
+     {
+      "label": "사위",
+      "value": 15
+     }
+    ]
+   },
+   "badges": [
+    "60%",
+    "15%"
+   ]
+  },
+  {
+   "id": 11,
+   "section": "authority",
+   "narration": "왜 유독 시어머니와 며느리일까요? 가장 자주 부딪친 곳은 살림과 아이 키우기였습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "가장 자주 부딪친 곳",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "가장 자주 부딪친 곳\n살림과 아이 키우기"
+   },
+   "badges": [
+    "유독",
+    "살림과"
+   ]
+  },
+  {
+   "id": 12,
+   "section": "authority",
+   "narration": "앱터 박사는 두 사람이 가족 안에서 같은 자리를 두고 애쓰기 때문이라고 봤습니다. 집안을 돌보는 안주인의 자리입니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "같은 자리",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "며느리",
+      "desc": "내 살림을 지키려"
+     },
+     {
+      "title": "시어머니",
+      "desc": "해 온 자리를 지키려"
+     },
+     {
+      "title": "같은 자리",
+      "desc": "안주인의 자리"
+     }
+    ]
+   },
+   "badges": [
+    "같은 자리를",
+    "안주인의"
+   ]
+  },
+  {
+   "id": 13,
+   "section": "authority",
+   "narration": "미국 미시간대학교는 373쌍의 부부를 26년 동안 따라가며, 시댁이나 처가와 가까운 정도가 이혼과 어떻게 이어지는지 살폈습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "26년 추적 연구",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "373쌍",
+      "desc": "결혼한 부부"
+     },
+     {
+      "title": "26년",
+      "desc": "오래 지켜봄"
+     },
+     {
+      "title": "가까운 정도",
+      "desc": "시댁과 처가"
+     }
+    ]
+   },
+   "badges": [
+    "미시간대학교",
+    "373쌍",
+    "26년"
+   ]
+  },
+  {
+   "id": 14,
+   "section": "authority",
+   "narration": "결과는 뜻밖이었습니다. 남편이 처가와 가까우면 이혼 가능성이 20% 낮았지만, 아내가 시댁과 가까우면 오히려 20% 높았습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "뜻밖의 결과",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "남편이 처가와 가까우면",
+     "tone": "good",
+     "lines": [
+      "이혼 가능성이 20% 낮았지만"
+     ]
+    },
+    "b": {
+     "label": "아내가 시댁과 가까우면",
+     "tone": "bad",
+     "lines": [
+      "오히려 20% 높았습니다"
+     ]
+    }
+   },
+   "badges": [
+    "남편이",
+    "아내가",
+    "오히려"
+   ]
+  },
+  {
+   "id": 15,
+   "section": "authority",
+   "narration": "가깝지 않은 부부를 100으로 보면, 아내가 시댁과 가까운 부부는 120, 남편이 처가와 가까운 부부는 80인 셈입니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "100으로 보면",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "",
+    "source": "미시간대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "가깝지 않음",
+      "value": 100
+     },
+     {
+      "label": "아내가 시댁과",
+      "value": 120,
+      "highlight": true
+     },
+     {
+      "label": "남편이 처가와",
+      "value": 80
+     }
+    ]
+   },
+   "badges": [
+    "100으로",
+    "120",
+    "80"
+   ]
+  },
+  {
+   "id": 16,
+   "section": "authority",
+   "narration": "연구를 이끈 테리 오버치 박사는, 아내에게는 시부모의 좋은 뜻의 조언도 내 살림에 들어오는 간섭으로 들리기 쉽다고 설명합니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "간섭으로 들리는 조언",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "좋은 뜻의 조언도\n간섭으로 들린다"
+   },
+   "badges": [
+    "테리 오버치",
+    "간섭으로"
+   ]
+  },
+  {
+   "id": 17,
+   "section": "authority",
+   "narration": "가깝다는 것이 나쁜 게 아니라, 가까울수록 선이 흐려지기 쉽다는 뜻입니다. 그래서 며느리는 거리를 두며 자기 자리를 지키려 합니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "흐려지는 선",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "가까울수록\n선이 흐려진다"
+   },
+   "badges": [
+    "선이",
+    "거리를"
+   ]
+  },
+  {
+   "id": 18,
+   "section": "authority",
+   "narration": "우리나라 사회조사에서 집안일을 부부가 공평하게 나눠야 한다는 응답은 2008년 32.4%, 2016년 53.5%, 2024년 68.9%였습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "달라진 집안일 생각",
+   "visual_type": "line_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "국가데이터처 사회조사",
+    "x_labels": [
+     "2008년",
+     "2016년",
+     "2024년"
+    ],
+    "series": [
+     {
+      "name": "공평하게 나눠야",
+      "values": [
+       32.4,
+       53.5,
+       68.9
+      ],
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "32.4%",
+    "53.5%",
+    "68.9%"
+   ]
+  },
+  {
+   "id": 19,
+   "section": "authority",
+   "narration": "반대로 아내가 집안일을 주로 해야 한다는 응답은 2008년 66.5%에서 2016년 43.8%, 2024년 29%로 줄었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "아내가 주로 한다",
+   "visual_type": "line_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "국가데이터처 사회조사",
+    "x_labels": [
+     "2008년",
+     "2016년",
+     "2024년"
+    ],
+    "series": [
+     {
+      "name": "아내가 주로 해야",
+      "values": [
+       66.5,
+       43.8,
+       29
+      ],
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "66.5%",
+    "43.8%",
+    "29%"
+   ]
+  },
+  {
+   "id": 20,
+   "section": "authority",
+   "narration": "부모 부양을 가족이 맡아야 한다는 응답도, 10년 전 31.7%에서 2024년 18.2%로 줄었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "부모 부양 생각",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "국가데이터처 사회조사",
+    "bars": [
+     {
+      "label": "10년 전",
+      "value": 31.7
+     },
+     {
+      "label": "2024년",
+      "value": 18.2,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "31.7%",
+    "18.2%"
+   ]
+  },
+  {
+   "id": 21,
+   "section": "authority",
+   "narration": "며느리가 차갑게 변한 게 아니라, 며느리가 살아온 세상의 기준이 바뀐 것입니다. 그렇다면 우리는 무엇을 바꾸면 될까요?",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "바뀐 것은 기준",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "며느리가 아니라\n세상의 기준이 바뀌었다"
+   },
+   "badges": [
+    "세상의 기준이",
+    "무엇을"
+   ]
+  },
+  {
+   "id": 22,
+   "section": "law1",
+   "narration": "첫 번째 법칙은, 도와주려는 말도 며느리에게는 간섭으로 들릴 수 있다는 것입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "도와주는 말도 간섭이 된다",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "도와주려는 말도\n간섭으로 들린다"
+   },
+   "badges": [
+    "첫 번째 법칙은",
+    "간섭으로"
+   ]
+  },
+  {
+   "id": 23,
+   "section": "law1",
+   "narration": "웨스트버지니아대학교 연구진은 며느리 132명에게, 시어머니에게 들은 가장 아픈 말을 물었습니다. 며느리는 평균 38세, 시어머니는 64세였습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "며느리 132명의 대답",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "세",
+    "source": "웨스트버지니아대학교 연구",
+    "bars": [
+     {
+      "label": "며느리 평균",
+      "value": 38
+     },
+     {
+      "label": "시어머니 평균",
+      "value": 64,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "132명",
+    "64세"
+   ]
+  },
+  {
+   "id": 24,
+   "section": "law1",
+   "narration": "가장 많았던 것은 지나친 간섭으로 39.8%, 깎아내리는 말이 32.3%였습니다. 무관심은 13.5%에 그쳤습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "가장 아팠던 말",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "웨스트버지니아대학교 연구",
+    "bars": [
+     {
+      "label": "지나친 간섭",
+      "value": 39.8,
+      "highlight": true
+     },
+     {
+      "label": "깎아내리는 말",
+      "value": 32.3
+     },
+     {
+      "label": "무관심",
+      "value": 13.5
+     }
+    ]
+   },
+   "badges": [
+    "39.8%",
+    "32.3%",
+    "13.5%"
+   ]
+  },
+  {
+   "id": 25,
+   "section": "law1",
+   "narration": "지나친 간섭은 대개 걱정하고 챙겨 주는 마음에서 시작됩니다. 아이 옷, 반찬 간, 집 정리에 대한 한마디처럼요.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "걱정에서 나온 말",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "아이 옷",
+      "desc": "얇게 입혔네"
+     },
+     {
+      "title": "반찬 간",
+      "desc": "좀 싱겁다"
+     },
+     {
+      "title": "집 정리",
+      "desc": "이건 저기 둬라"
+     }
+    ]
+   },
+   "badges": [
+    "걱정하고",
+    "한마디처럼요"
+   ]
+  },
+  {
+   "id": 26,
+   "section": "law1",
+   "narration": "그런데 며느리에게 그 말은 아직 부족하다는 평가처럼 들립니다. 내 살림과 내 아이는 며느리의 자존심이기 때문입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "평가처럼 들린다",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "걱정의 말이\n평가처럼 들린다"
+   },
+   "badges": [
+    "부족하다는",
+    "자존심이기"
+   ]
+  },
+  {
+   "id": 27,
+   "section": "law1",
+   "narration": "이 연구에서 며느리들이 매긴 시어머니와의 관계 만족도는 7점 만점에 3점으로, 남편과의 만족도 5.45점보다 한참 낮았습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "관계 만족도",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "점",
+    "source": "웨스트버지니아대학교 연구",
+    "bars": [
+     {
+      "label": "시어머니와의 관계",
+      "value": 3,
+      "highlight": true
+     },
+     {
+      "label": "남편과의 관계",
+      "value": 5.45
+     }
+    ]
+   },
+   "badges": [
+    "7점",
+    "3점",
+    "5.45점"
+   ]
+  },
+  {
+   "id": 28,
+   "section": "law1",
+   "narration": "더 중요한 발견도 있습니다. 같은 말이라도 시어머니 성품이 원래 그렇다고 받아들인 며느리일수록, 관계 만족도가 낮았습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "받아들이는 마음",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "원래 그런 분이다\n그렇게 받아들이면 멀어진다"
+   },
+   "badges": [
+    "더 중요한",
+    "성품이",
+    "만족도가"
+   ]
+  },
+  {
+   "id": 29,
+   "section": "law1",
+   "narration": "그래서 말을 무조건 아끼기보다, 며느리가 내 뜻을 오해하지 않을 말로 바꾸는 것이 중요합니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "오해 없는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "말을 아끼기보다\n오해 없는 말로"
+   },
+   "badges": [
+    "아끼기보다",
+    "오해하지"
+   ]
+  },
+  {
+   "id": 30,
+   "section": "law1",
+   "narration": "애를 그렇게 얇게 입히면 감기 걸린다, 이 말 대신 요즘은 이렇게 입히는구나, 추우면 담요 챙겨 갈까, 하고 물어보세요.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "평가 대신 질문",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "애를 그렇게 얇게 입히면 감기 걸린다"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "요즘은 이렇게 입히는구나",
+      "추우면 담요 챙겨 갈까"
+     ]
+    }
+   },
+   "badges": [
+    "대신",
+    "물어보세요"
+   ]
+  },
+  {
+   "id": 31,
+   "section": "law1",
+   "narration": "평가하는 말을 묻는 말로 바꾸면, 며느리는 결정이 자기 몫이라고 느낍니다. 그러면 같은 걱정도 도움으로 들립니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "결정은 며느리에게",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "평가 대신 질문\n결정은 며느리에게"
+   },
+   "badges": [
+    "묻는 말로",
+    "결정이",
+    "도움으로"
+   ]
+  },
+  {
+   "id": 32,
+   "section": "law1",
+   "narration": "반찬도 마찬가지입니다. 국이 좀 싱겁다 대신, 덕분에 편하게 잘 먹었다고 말해 보세요.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "반찬 한 그릇",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "국이 좀 싱겁다"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "덕분에 편하게 잘 먹었다"
+     ]
+    }
+   },
+   "badges": [
+    "싱겁다",
+    "잘 먹었다고"
+   ]
+  },
+  {
+   "id": 33,
+   "section": "law1",
+   "narration": "아들 집에 들렀을 때 냉장고나 서랍을 열어 정리해 주는 일도 조심하세요. 도와준 마음과 달리, 살림을 평가받는 느낌을 줍니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "냉장고와 서랍",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "냉장고와 서랍은\n며느리의 영역"
+   },
+   "badges": [
+    "냉장고나",
+    "평가받는"
+   ]
+  },
+  {
+   "id": 34,
+   "section": "law1",
+   "narration": "실천 순서는 세 가지입니다. 먼저 묻고, 부탁받았을 때만 말하고, 마지막 결정은 아들 부부에게 맡기는 것입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "실천 순서",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "먼저 묻기",
+      "desc": "어떻게 하니"
+     },
+     {
+      "title": "부탁받으면",
+      "desc": "그때 말하기"
+     },
+     {
+      "title": "결정은 부부",
+      "desc": "맡기기"
+     }
+    ]
+   },
+   "badges": [
+    "먼저 묻고",
+    "부탁받았을",
+    "결정은"
+   ]
+  },
+  {
+   "id": 35,
+   "section": "law1",
+   "narration": "꼭 하고 싶은 말이 있다면 이렇게 시작해 보세요. 내 생각 하나 말해도 될까, 싫으면 안 들어도 돼.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "허락을 구하는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "내 생각 하나\n말해도 될까"
+   },
+   "badges": [
+    "말해도",
+    "싫으면"
+   ]
+  },
+  {
+   "id": 36,
+   "section": "law1",
+   "narration": "허락을 먼저 구하는 이 한마디가, 같은 조언을 간섭이 아닌 존중으로 바꿔 줍니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "간섭이 존중으로",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "허락 없이 하면",
+     "tone": "bad",
+     "lines": [
+      "간섭"
+     ]
+    },
+    "b": {
+     "label": "허락을 구하면",
+     "tone": "good",
+     "lines": [
+      "존중"
+     ]
+    }
+   },
+   "badges": [
+    "허락을",
+    "존중으로"
+   ]
+  },
+  {
+   "id": 37,
+   "section": "law1",
+   "narration": "법칙 1, 도와주는 말도 간섭이 될 수 있습니다. 묻고, 허락받고, 맡기는 말로 바꿔 보세요.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "법칙 1 정리",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "묻고",
+      "desc": "어떻게 하니"
+     },
+     {
+      "title": "허락받고",
+      "desc": "말해도 될까"
+     },
+     {
+      "title": "맡기기",
+      "desc": "너희가 정해라"
+     }
+    ]
+   },
+   "badges": [
+    "묻고",
+    "허락받고",
+    "맡기는"
+   ]
+  },
+  {
+   "id": 38,
+   "section": "law2",
+   "narration": "두 번째 법칙은, 아들을 사이에 두지 않는 것입니다. 이 법칙은 아들과 며느리와 나, 세 사람의 이야기입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "아들을 사이에 두지 않기",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "아들을\n사이에 두지 않기"
+   },
+   "badges": [
+    "두 번째 법칙은",
+    "아들을"
+   ]
+  },
+  {
+   "id": 39,
+   "section": "law2",
+   "narration": "미국 메릴랜드대학교 연구진은 시어머니 267명에게, 며느리와 얼마나 가까운지와 무엇이 그 거리를 정하는지 물었습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "시어머니 267명",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "시어머니 267명\n며느리와의 거리"
+   },
+   "badges": [
+    "메릴랜드대학교",
+    "267명"
+   ]
+  },
+  {
+   "id": 40,
+   "section": "law2",
+   "narration": "며느리와 가깝다는 시어머니들은 아들과 사이가 좋았고, 아들이 고부 사이에 만족했고, 밀려난 느낌이 적었습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "가까운 시어머니의 공통점",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "아들과 친밀",
+      "desc": "사이가 좋다"
+     },
+     {
+      "title": "아들의 만족",
+      "desc": "고부 사이에 만족"
+     },
+     {
+      "title": "적은 소외감",
+      "desc": "밀려나지 않음"
+     }
+    ]
+   },
+   "badges": [
+    "아들과",
+    "만족했고",
+    "밀려난"
+   ]
+  },
+  {
+   "id": 41,
+   "section": "law2",
+   "narration": "결국 며느리와의 관계는 아들과 며느리와 나, 세 사람이 이루는 삼각형 안에서 움직인다는 뜻입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "세 사람의 삼각형",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "아들, 며느리, 나\n세 사람의 삼각형"
+   },
+   "badges": [
+    "세 사람이",
+    "삼각형"
+   ]
+  },
+  {
+   "id": 42,
+   "section": "law2",
+   "narration": "케임브리지대학교 연구에서도 며느리 3명 중 2명은, 시어머니가 아들과 자기 사이를 질투한다고 느꼈습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "며느리가 본 시어머니",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "3명 중 2명",
+      "desc": "며느리들"
+     },
+     {
+      "title": "질투한다",
+      "desc": "아들과 나 사이를"
+     }
+    ]
+   },
+   "badges": [
+    "3명 중 2명은",
+    "질투한다고"
+   ]
+  },
+  {
+   "id": 43,
+   "section": "law2",
+   "narration": "앱터 박사는 그 뿌리를 두려움으로 봤습니다. 아들의 사랑을 잃을지도 모른다는, 말하지 못한 불안입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "뿌리는 두려움",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "뿌리는 두려움\n아들을 잃을까 하는 불안"
+   },
+   "badges": [
+    "두려움으로",
+    "불안입니다"
+   ]
+  },
+  {
+   "id": 44,
+   "section": "law2",
+   "narration": "그 불안이 커지면 며느리에게 할 말을 아들에게 하게 됩니다. 아들 앞에서 며느리 흉을 보게 되기도 합니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "아들에게 하는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "며느리에게 할 말을\n아들에게"
+   },
+   "badges": [
+    "아들에게",
+    "흉을"
+   ]
+  },
+  {
+   "id": 45,
+   "section": "law2",
+   "narration": "웨스트버지니아대학교 연구에서 가장 많았던 지나친 간섭 39.8%만큼은 아니지만, 다른 사람을 거쳐 전해 들은 말도 12.8%였습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "건너 들은 말",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "웨스트버지니아대학교 연구",
+    "bars": [
+     {
+      "label": "지나친 간섭",
+      "value": 39.8
+     },
+     {
+      "label": "건너 들은 말",
+      "value": 12.8,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "39.8%",
+    "거쳐",
+    "12.8%"
+   ]
+  },
+  {
+   "id": 46,
+   "section": "law2",
+   "narration": "그러면 아들은 엄마와 아내 사이에서 난처해지고, 며느리는 뒤에서 평가받는다고 느낍니다. 결국 세 사람 모두 멀어집니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "모두 멀어진다",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "아들은",
+      "desc": "난처해짐"
+     },
+     {
+      "title": "며느리는",
+      "desc": "평가받는 느낌"
+     },
+     {
+      "title": "세 사람",
+      "desc": "모두 멀어짐"
+     }
+    ]
+   },
+   "badges": [
+    "난처해지고",
+    "평가받는다고",
+    "멀어집니다"
+   ]
+  },
+  {
+   "id": 47,
+   "section": "law2",
+   "narration": "이렇게 바꿔 보세요. 아들에게 네 처는 왜 연락이 없니 대신, 며느리에게 직접 요즘 많이 바쁘지, 하고 안부를 물으세요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "직접 묻는 안부",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "아들에게",
+     "tone": "bad",
+     "lines": [
+      "네 처는 왜 연락이 없니"
+     ]
+    },
+    "b": {
+     "label": "며느리에게 직접",
+     "tone": "good",
+     "lines": [
+      "요즘 많이 바쁘지"
+     ]
+    }
+   },
+   "badges": [
+    "아들에게",
+    "직접",
+    "안부를"
+   ]
+  },
+  {
+   "id": 48,
+   "section": "law2",
+   "narration": "흉은 아들 앞에서 하지 말고, 칭찬은 아들 앞에서 하세요. 아들이 편해야 고부 사이도 편해집니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "흉은 빼고 칭찬은 아들 앞에서",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "하지 마세요",
+     "tone": "bad",
+     "lines": [
+      "흉은 아들 앞에서 하지 말고"
+     ]
+    },
+    "b": {
+     "label": "이렇게 하세요",
+     "tone": "good",
+     "lines": [
+      "칭찬은 아들 앞에서 하세요"
+     ]
+    }
+   },
+   "badges": [
+    "흉은",
+    "칭찬은",
+    "편해집니다"
+   ]
+  },
+  {
+   "id": 49,
+   "section": "law2",
+   "narration": "아들에게도 이렇게 말해 주세요. 엄마 걱정은 말고 네 처 편 들어 줘라. 이 한마디가 아들을 삼각형에서 풀어 줍니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "아들을 풀어 주는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "엄마 걱정은 말고\n네 처 편 들어 줘라"
+   },
+   "badges": [
+    "엄마 걱정은",
+    "한마디가"
+   ]
+  },
+  {
+   "id": 50,
+   "section": "law2",
+   "narration": "앱터 박사는 시어머니가 밀려나지 않았다고 느끼게 해 주는 일을 오히려 며느리가 더 잘했다고 말합니다. 며느리도 관계를 원한다는 뜻입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "며느리도 원한다",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "며느리도\n관계를 원한다"
+   },
+   "badges": [
+    "밀려나지",
+    "며느리도"
+   ]
+  },
+  {
+   "id": 51,
+   "section": "law2",
+   "narration": "방문과 연락도 마찬가지입니다. 언제 오라고 정하지 말고, 편할 때 오라고 말하고, 오면 반갑다고 말해 주세요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "방문과 연락",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "날짜는 부부가",
+      "desc": "정하지 않기"
+     },
+     {
+      "title": "편할 때",
+      "desc": "오라고 말하기"
+     },
+     {
+      "title": "오면 반갑다",
+      "desc": "마음 전하기"
+     }
+    ]
+   },
+   "badges": [
+    "언제",
+    "편할 때",
+    "반갑다고"
+   ]
+  },
+  {
+   "id": 52,
+   "section": "law2",
+   "narration": "이번 주에 언제 올 거니 대신, 너희 편할 때 와라, 오면 나는 그냥 반갑다, 이렇게요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "재촉 대신 반가움",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "이번 주에 언제 올 거니"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "너희 편할 때 와라",
+      "오면 나는 그냥 반갑다"
+     ]
+    }
+   },
+   "badges": [
+    "대신",
+    "반갑다"
+   ]
+  },
+  {
+   "id": 53,
+   "section": "law2",
+   "narration": "오라고 재촉할수록 방문은 숙제가 되고, 오는 날을 맡길수록 방문은 선물이 됩니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "숙제와 선물",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "재촉할수록",
+     "tone": "bad",
+     "lines": [
+      "숙제"
+     ]
+    },
+    "b": {
+     "label": "맡길수록",
+     "tone": "good",
+     "lines": [
+      "선물"
+     ]
+    }
+   },
+   "badges": [
+    "숙제가",
+    "선물이"
+   ]
+  },
+  {
+   "id": 54,
+   "section": "law2",
+   "narration": "법칙 2, 아들을 사이에 두지 마세요. 할 말은 며느리에게 직접, 따뜻하게 하세요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "법칙 2 정리",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "할 말은 며느리에게\n직접, 따뜻하게"
+   },
+   "badges": [
+    "직접",
+    "따뜻하게"
+   ]
+  },
+  {
+   "id": 55,
+   "section": "law3",
+   "narration": "세 번째 법칙은, 며느리가 우리 식구로 받아들여졌다고 느끼게 하는 것입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "우리 식구로 받아들이는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "우리 식구로\n받아들이는 말"
+   },
+   "badges": [
+    "세 번째 법칙은",
+    "우리 식구로"
+   ]
+  },
+  {
+   "id": 56,
+   "section": "law3",
+   "narration": "미국 덴버대학교 연구진은 결혼한 지 얼마 안 된 107명에게, 배우자의 가족이 들려준 말과 관계를 조사했습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "신혼 107명",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "107명",
+      "desc": "결혼 초기"
+     },
+     {
+      "title": "배우자 가족",
+      "desc": "들려준 말"
+     },
+     {
+      "title": "관계",
+      "desc": "어떻게 달라졌나"
+     }
+    ]
+   },
+   "badges": [
+    "덴버대학교",
+    "107명"
+   ]
+  },
+  {
+   "id": 57,
+   "section": "law3",
+   "narration": "너를 우리 가족으로 받아들인다는 말을 들은 사람일수록, 배우자 가족과의 관계가 좋았습니다. 다른 가족 흉은 반대였습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "받아들인다는 말",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "관계가 나빠진 말",
+     "tone": "bad",
+     "lines": [
+      "다른 가족 흉"
+     ]
+    },
+    "b": {
+     "label": "관계가 좋아진 말",
+     "tone": "good",
+     "lines": [
+      "너를 우리 가족으로 받아들인다"
+     ]
+    }
+   },
+   "badges": [
+    "받아들인다는",
+    "관계가"
+   ]
+  },
+  {
+   "id": 58,
+   "section": "law3",
+   "narration": "다른 가족을 흉보는 말을 들은 사람은 관계가 나빠졌습니다. 내 앞에서 남을 흉보면, 남 앞에서는 나를 흉볼 거라 느끼기 쉽습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "흉보는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "다른 가족 흉보기\n관계가 나빠졌다"
+   },
+   "badges": [
+    "흉보는",
+    "나빠졌습니다"
+   ]
+  },
+  {
+   "id": 59,
+   "section": "law3",
+   "narration": "그리고 내가 이 집 식구라는 느낌이 클수록, 배우자 가족에 대한 만족도도 높았습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "이 집 식구라는 느낌",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "이 집 식구라는 느낌\n만족도가 높았다"
+   },
+   "badges": [
+    "식구라는",
+    "만족도도"
+   ]
+  },
+  {
+   "id": 60,
+   "section": "law3",
+   "narration": "그렇다면 며느리는 언제 식구라고 느낄까요? 손님처럼 떠받들 때도, 일꾼처럼 부릴 때도 아닙니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "언제 식구라고 느낄까",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "손님",
+      "desc": "떠받들기"
+     },
+     {
+      "title": "일꾼",
+      "desc": "부리기"
+     },
+     {
+      "title": "식구",
+      "desc": "함께 정하기"
+     }
+    ]
+   },
+   "badges": [
+    "손님처럼",
+    "일꾼처럼"
+   ]
+  },
+  {
+   "id": 61,
+   "section": "law3",
+   "narration": "내 의견을 물어봐 주고 내 방식을 인정해 줄 때입니다. 메릴랜드대학교 연구에서도 관심사가 비슷하다고 느낄수록 더 가까웠습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "묻고 인정할 때",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "의견을 묻고\n방식을 인정할 때"
+   },
+   "badges": [
+    "의견을",
+    "인정해",
+    "관심사가"
+   ]
+  },
+  {
+   "id": 62,
+   "section": "law3",
+   "narration": "우리 집은 원래 이렇게 한다 대신, 너는 어떻게 하는 게 편하니, 하고 물어보세요.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "방식을 묻는 말",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "우리 집은 원래 이렇게 한다"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "너는 어떻게 하는 게 편하니"
+     ]
+    }
+   },
+   "badges": [
+    "원래",
+    "편하니"
+   ]
+  },
+  {
+   "id": 63,
+   "section": "law3",
+   "narration": "며느리의 친정을 존중하는 말도 큰 힘이 됩니다. 사돈 어른은 잘 계시니, 이 한마디가 며느리 마음을 엽니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "친정을 존중하는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "사돈 어른은\n잘 계시니"
+   },
+   "badges": [
+    "친정을",
+    "한마디가"
+   ]
+  },
+  {
+   "id": 64,
+   "section": "law3",
+   "narration": "공통 관심사를 찾는 것도 좋습니다. 며느리가 좋아하는 음식, 드라마, 취미를 물어보고 기억해 두세요.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "관심사 기억하기",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "음식",
+      "desc": "좋아하는 것"
+     },
+     {
+      "title": "드라마",
+      "desc": "즐겨 보는 것"
+     },
+     {
+      "title": "취미",
+      "desc": "요즘 하는 것"
+     }
+    ]
+   },
+   "badges": [
+    "관심사를",
+    "기억해"
+   ]
+  },
+  {
+   "id": 65,
+   "section": "law3",
+   "narration": "다음에 만나면 이렇게 말해 보세요. 지난번에 그 드라마 좋아한다고 했지, 나도 봤다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "기억해 주는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "그 드라마\n나도 봤다"
+   },
+   "badges": [
+    "지난번에",
+    "나도 봤다"
+   ]
+  },
+  {
+   "id": 66,
+   "section": "law3",
+   "narration": "그리고 며느리 앞에서 시누이나 동서 흉은 보지 마세요. 덴버대학교 연구처럼, 흉보는 말은 듣는 사람과의 거리도 벌립니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "시누이, 동서 흉",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "시누이, 동서 흉은\n멀리"
+   },
+   "badges": [
+    "시누이나",
+    "흉보는"
+   ]
+  },
+  {
+   "id": 67,
+   "section": "law3",
+   "narration": "작은 일에도 고맙다는 말을 붙여 주세요. 뭘 이런 걸 사 왔니 대신, 고맙다, 덕분에 잘 쓸게.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "고맙다는 말",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "뭘 이런 걸 사 왔니"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "고맙다",
+      "덕분에 잘 쓸게"
+     ]
+    }
+   },
+   "badges": [
+    "고맙다는",
+    "잘 쓸게"
+   ]
+  },
+  {
+   "id": 68,
+   "section": "law3",
+   "narration": "정리하면 세 가지입니다. 받아들인다고 말하고, 흉은 빼고, 며느리의 방식을 물어보는 것입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "실천 세 가지",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "받아들임",
+      "desc": "우리 식구다"
+     },
+     {
+      "title": "흉은 빼기",
+      "desc": "다른 가족 흉"
+     },
+     {
+      "title": "방식 묻기",
+      "desc": "어떻게 하니"
+     }
+    ]
+   },
+   "badges": [
+    "받아들인다고",
+    "흉은",
+    "물어보는"
+   ]
+  },
+  {
+   "id": 69,
+   "section": "law3",
+   "narration": "식구가 된다는 것은 같은 방식이 된다는 것이 아니라, 다른 방식도 우리 집에 자리가 있다는 뜻입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "다른 방식의 자리",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "다른 방식에도\n자리가 있는 집"
+   },
+   "badges": [
+    "식구가",
+    "자리가"
+   ]
+  },
+  {
+   "id": 70,
+   "section": "law3",
+   "narration": "법칙 3, 며느리를 손님도 일꾼도 아닌, 우리 식구로 받아들이는 말을 건네세요.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "법칙 3 정리",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "손님도 일꾼도 아닌\n우리 식구"
+   },
+   "badges": [
+    "손님도",
+    "우리 식구로"
+   ]
+  },
+  {
+   "id": 71,
+   "section": "summary",
+   "narration": "오늘 이야기를 한 줄로 정리하면 이렇습니다. 선을 지켜 줄 때 며느리는 다가옵니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "오늘의 한 줄",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "선을 지켜 줄 때\n며느리는 다가옵니다",
+    "points": [
+     "묻고, 허락받고, 맡기기",
+     "할 말은 며느리에게 직접",
+     "우리 식구로 받아들이기"
+    ]
+   },
+   "badges": [
+    "한 줄로",
+    "다가옵니다"
+   ]
+  },
+  {
+   "id": 72,
+   "section": "summary",
+   "narration": "첫째, 도와주는 말도 간섭이 될 수 있으니 먼저 묻고, 허락받고, 결정은 맡기세요.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "첫째",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "먼저 묻기",
+      "desc": "어떻게 하니"
+     },
+     {
+      "title": "허락받기",
+      "desc": "말해도 될까"
+     },
+     {
+      "title": "결정은 맡기기",
+      "desc": "너희가 정해라"
+     }
+    ]
+   },
+   "badges": [
+    "첫째",
+    "허락받고"
+   ]
+  },
+  {
+   "id": 73,
+   "section": "summary",
+   "narration": "둘째, 아들을 사이에 두지 마세요. 아들에게는 흉 대신 칭찬을, 며느리에게는 직접 안부를 건네세요.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "둘째",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "아들에게는",
+     "tone": "good",
+     "lines": [
+      "흉 대신 칭찬을"
+     ]
+    },
+    "b": {
+     "label": "며느리에게는",
+     "tone": "good",
+     "lines": [
+      "직접 안부를"
+     ]
+    }
+   },
+   "badges": [
+    "둘째",
+    "칭찬을",
+    "안부를"
+   ]
+  },
+  {
+   "id": 74,
+   "section": "summary",
+   "narration": "셋째, 의견을 묻고 방식을 인정하며, 우리 식구로 받아들인다고 말해 주세요.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "셋째",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "우리 식구로\n받아들인다는 말"
+   },
+   "badges": [
+    "셋째",
+    "식구로"
+   ]
+  },
+  {
+   "id": 75,
+   "section": "summary",
+   "narration": "세상도 며느리의 기준도 바뀌었습니다. 하지만 좋은 관계를 바라는 마음은 시어머니도 며느리도 같습니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "같은 마음",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "시어머니도",
+     "tone": "good",
+     "lines": [
+      "좋은 관계를 바라는 마음"
+     ]
+    },
+    "b": {
+     "label": "며느리도",
+     "tone": "good",
+     "lines": [
+      "좋은 관계를 바라는 마음"
+     ]
+    }
+   },
+   "badges": [
+    "기준도",
+    "같습니다"
+   ]
+  },
+  {
+   "id": 76,
+   "section": "summary",
+   "narration": "오늘 들은 말 가운데 딱 하나만 골라 이번 주에 써 보세요. 허락을 구하는 한마디도 좋고, 사돈 안부도 좋습니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "딱 하나만",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "딱 하나",
+      "desc": "골라 두기"
+     },
+     {
+      "title": "이번 주",
+      "desc": "한 번 써 보기"
+     }
+    ]
+   },
+   "badges": [
+    "딱 하나만",
+    "이번 주에"
+   ]
+  },
+  {
+   "id": 77,
+   "section": "summary",
+   "narration": "말 한마디가 바뀌면, 며느리가 시댁 문 앞에서 머뭇거리는 시간이 조금씩 짧아집니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "짧아지는 머뭇거림",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "문 앞에서 머뭇거리는\n시간이 짧아집니다"
+   },
+   "badges": [
+    "말 한마디가",
+    "짧아집니다"
+   ]
+  },
+  {
+   "id": 78,
+   "section": "summary",
+   "narration": "관계는 한 번에 바뀌지 않습니다. 하지만 선을 지켜 주는 시어머니의 마음을, 며느리는 결국 알아봅니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "결국 알아봅니다",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "선을 지켜 주는 마음\n며느리는 알아봅니다"
+   },
+   "badges": [
+    "한 번에",
+    "알아봅니다"
+   ]
+  },
+  {
+   "id": 79,
+   "section": "summary",
+   "narration": "오늘 본 연구들이 한목소리로 말하는 것은, 며느리와의 관계에서는 가까움보다 존중이 먼저라는 것입니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "가까움보다 존중",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "먼저 할 것이 아닌 것",
+     "tone": "bad",
+     "lines": [
+      "가까움"
+     ]
+    },
+    "b": {
+     "label": "먼저 할 것",
+     "tone": "good",
+     "lines": [
+      "존중"
+     ]
+    }
+   },
+   "badges": [
+    "한목소리로",
+    "존중이"
+   ]
+  },
+  {
+   "id": 80,
+   "section": "cta",
+   "narration": "자식을 키우고, 짝을 지어 보내고, 새 식구를 맞이하기까지 여러분은 정말 긴 세월을 애쓰셨습니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "긴 세월",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "자식을 키우고",
+      "desc": "긴 세월"
+     },
+     {
+      "title": "짝을 지어 보내고",
+      "desc": "새 출발"
+     },
+     {
+      "title": "새 식구 맞이",
+      "desc": "다시 시작"
+     }
+    ]
+   },
+   "badges": [
+    "긴 세월을"
+   ]
+  },
+  {
+   "id": 81,
+   "section": "cta",
+   "narration": "며느리와의 거리는 그 세월이 모자라서가 아니라, 새 가족이 자리를 잡아 가는 자연스러운 과정입니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "자리를 잡는 과정",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "새 가족이\n자리를 잡아 가는 과정"
+   },
+   "badges": [
+    "거리는",
+    "자연스러운"
+   ]
+  },
+  {
+   "id": 82,
+   "section": "cta",
+   "narration": "여러분은 며느리에게 들었던 말 가운데 가장 고마웠던 한마디가 무엇이었나요? 댓글로 들려주세요.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "여러분의 이야기",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "며느리에게 들은\n가장 고마웠던 한마디"
+   },
+   "badges": [
+    "고마웠던",
+    "댓글로"
+   ]
+  },
+  {
+   "id": 83,
+   "section": "cta",
+   "narration": "여러분의 이야기가, 지금 며느리와 서먹해 마음 아픈 다른 분께는 큰 힘이 됩니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "다른 분께 힘",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "댓글 한 줄",
+      "desc": "여러분의 이야기"
+     },
+     {
+      "title": "다른 분께",
+      "desc": "큰 힘"
+     }
+    ]
+   },
+   "badges": [
+    "이야기가",
+    "큰 힘이"
+   ]
+  },
+  {
+   "id": 84,
+   "section": "cta",
+   "narration": "황혼의 대화법은 노년의 관계를 살리는 말을 연구로 전해 드립니다. 도움이 되셨다면 구독으로 함께해 주세요. 다음 이야기에서 뵙겠습니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "greet",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "다음 이야기에서",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "황혼의 대화법\n다음 이야기에서 뵙겠습니다"
+   },
+   "badges": [
+    "황혼의 대화법",
+    "구독으로"
+   ]
+  }
+ ]
+}
