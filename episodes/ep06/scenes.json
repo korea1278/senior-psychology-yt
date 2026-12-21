@@ -1,0 +1,2355 @@
+{
+ "thumbnail": {
+  "rows": [
+   {
+    "style": "white",
+    "text": "60대 부부 150쌍 실험"
+   },
+   {
+    "style": "box",
+    "text": "날 선 말투일수록\n심장 혈관이 굳었다"
+   },
+   {
+    "style": "red",
+    "text": "말투 '하나'만 바꾸세요"
+   }
+  ],
+  "art": "tone_bubble",
+  "art_pos": "top",
+  "arrow": true,
+  "owl_pose": "shock",
+  "owl_size": "large"
+ },
+ "episode": "ep06",
+ "title": "30년을 살아도 배우자 말이 서운한 이유, 말투 하나 바꾸는 법",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 0.95
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "section": "hook",
+   "narration": "안녕하세요, 황혼의 대화법입니다. 오늘은 오래 함께 산 배우자의 말이 유난히 서운하신 분들을 위한 이야기입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "greet",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "황혼의 대화법",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "오래 산 배우자의 말이\n서운할 때"
+   },
+   "badges": [
+    "황혼의 대화법",
+    "서운하신"
+   ]
+  },
+  {
+   "id": 2,
+   "section": "hook",
+   "narration": "미국 유타대학교가 60대 부부 150쌍을 살펴봤더니, 날 선 말투로 다투는 부부일수록 심장 혈관이 더 굳어 있었습니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "60대 부부 150쌍",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "날 선 말투일수록\n심장 혈관이 굳었다"
+   },
+   "badges": [
+    "유타대학교",
+    "150쌍",
+    "심장 혈관이"
+   ]
+  },
+  {
+   "id": 3,
+   "section": "hook",
+   "narration": "같은 말이라도 어떤 말투로 하느냐가, 마음뿐 아니라 몸에까지 남는다는 뜻입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "말투가 남기는 것",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "같은 말",
+      "desc": "어떤 말투로"
+     },
+     {
+      "title": "마음",
+      "desc": "서운함으로 남고"
+     },
+     {
+      "title": "몸",
+      "desc": "혈관에도 남는다"
+     }
+    ]
+   },
+   "badges": [
+    "말투로",
+    "몸에까지"
+   ]
+  },
+  {
+   "id": 4,
+   "section": "hook",
+   "narration": "30년을 함께 살았는데 왜 아직도 그 한마디에 서운할까요. 정이 없어서가 아니라, 너무 익숙해서 생기는 일입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "왜 아직도 서운할까",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "흔한 생각",
+     "tone": "neutral",
+     "lines": [
+      "정이 없어서"
+     ]
+    },
+    "b": {
+     "label": "진짜 이유",
+     "tone": "good",
+     "lines": [
+      "너무 익숙해서"
+     ]
+    }
+   },
+   "badges": [
+    "30년을",
+    "익숙해서"
+   ]
+  },
+  {
+   "id": 5,
+   "section": "hook",
+   "narration": "익숙해지면 우리는 배우자가 내 마음을 다 안다고 믿고, 말투를 다듬는 일을 잊어버립니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "익숙함의 두 얼굴",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "익숙해짐",
+      "desc": "오래 함께 산 세월"
+     },
+     {
+      "title": "다 안다는 믿음",
+      "desc": "내 마음을 알겠지"
+     },
+     {
+      "title": "말투를 잊음",
+      "desc": "다듬지 않는 말"
+     }
+    ]
+   },
+   "badges": [
+    "다 안다고",
+    "말투를"
+   ]
+  },
+  {
+   "id": 6,
+   "section": "hook",
+   "narration": "이 나이에 말버릇을 어떻게 바꾸나 싶으셨다면, 오늘 이야기는 바로 그런 분을 위한 것입니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "이 나이에",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "이 나이에",
+      "desc": "굳어 버린 말버릇"
+     },
+     {
+      "title": "바꿀 수 있나",
+      "desc": "망설이는 마음"
+     },
+     {
+      "title": "오늘 이야기",
+      "desc": "바로 그런 분께"
+     }
+    ]
+   },
+   "badges": [
+    "이 나이에",
+    "바로 그런 분을"
+   ]
+  },
+  {
+   "id": 7,
+   "section": "hook",
+   "narration": "새로운 말을 외울 필요는 없습니다. 이미 하시는 말에 말투 하나만 바꿔도 배우자의 표정이 달라집니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "말투 하나만",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "필요 없는 것",
+     "tone": "neutral",
+     "lines": [
+      "새로운 말을 외우기"
+     ]
+    },
+    "b": {
+     "label": "필요한 것",
+     "tone": "good",
+     "lines": [
+      "말투 하나만 바꾸기"
+     ]
+    }
+   },
+   "badges": [
+    "말투 하나만",
+    "표정이"
+   ]
+  },
+  {
+   "id": 8,
+   "section": "hook",
+   "narration": "끝까지 보시면 서운함이 생기는 진짜 이유와, 오늘 저녁 바로 쓸 수 있는 말투 세 가지를 알게 되십니다.",
+   "bg_color": "peach",
+   "bg_pattern": "dots",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "오늘의 이야기",
+   "card_title": "끝까지 보시면",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "진짜 이유",
+      "desc": "서운함의 뿌리"
+     },
+     {
+      "title": "말투 세 가지",
+      "desc": "오늘 저녁부터"
+     },
+     {
+      "title": "달라진 대답",
+      "desc": "배우자의 표정"
+     }
+    ]
+   },
+   "badges": [
+    "진짜 이유와",
+    "세 가지를"
+   ]
+  },
+  {
+   "id": 9,
+   "section": "authority",
+   "narration": "먼저 유타대학교 연구를 자세히 보겠습니다. 연구진은 2002년부터 2005년까지 60대가 중심인 부부 150쌍을 모았습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "유타대학교 부부 연구",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "유타대학교\n부부 150쌍",
+    "points": [
+     "2002년부터 2005년까지",
+     "60대가 중심인 부부"
+    ]
+   },
+   "badges": [
+    "유타대학교",
+    "150쌍"
+   ]
+  },
+  {
+   "id": 10,
+   "section": "authority",
+   "narration": "부부는 평소 자주 다투는 주제 하나를 골라, 마주 앉아 6분 동안 이야기했고 그 모습을 모두 녹화했습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "6분 동안의 대화",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "주제 고르기",
+      "desc": "자주 다투는 주제"
+     },
+     {
+      "title": "6분 대화",
+      "desc": "마주 앉아서"
+     },
+     {
+      "title": "녹화",
+      "desc": "말투를 그대로"
+     }
+    ]
+   },
+   "badges": [
+    "6분 동안",
+    "녹화했습니다"
+   ]
+  },
+  {
+   "id": 11,
+   "section": "authority",
+   "narration": "연구진은 말 한마디 한마디가 다정한지 날이 서 있는지 따졌고, 이틀 뒤에는 심장 혈관 사진을 찍었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "말투와 혈관",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "말투를 따지고\n심장 혈관을 찍었다",
+    "points": [
+     "다정한 말인가",
+     "날 선 말인가"
+    ]
+   },
+   "badges": [
+    "날이 서 있는지",
+    "이틀 뒤에는"
+   ]
+  },
+  {
+   "id": 12,
+   "section": "authority",
+   "narration": "결과는 이랬습니다. 아내의 말에 날 선 말이 많을수록, 아내의 심장 혈관이 더 굳어 있었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "아내에게 남은 것",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "날 선 말이 많을수록\n아내의 혈관이 굳었다"
+   },
+   "badges": [
+    "아내의",
+    "더 굳어"
+   ]
+  },
+  {
+   "id": 13,
+   "section": "authority",
+   "narration": "남편 쪽은 달랐습니다. 누가 하든 상대를 누르고 지시하는 말투가 많을수록 남편의 혈관이 더 굳어 있었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "남편에게 남은 것",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "아내에게 남은 것",
+     "tone": "neutral",
+     "lines": [
+      "날 선 말"
+     ]
+    },
+    "b": {
+     "label": "남편에게 남은 것",
+     "tone": "neutral",
+     "lines": [
+      "누르고 지시하는 말투"
+     ]
+    }
+   },
+   "badges": [
+    "남편 쪽은",
+    "지시하는 말투가"
+   ]
+  },
+  {
+   "id": 14,
+   "section": "authority",
+   "narration": "다툰 주제가 무엇이었는지보다, 어떤 말투로 다퉜는지가 몸에 남은 것입니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "무엇보다 어떻게",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "덜 남은 것",
+     "tone": "neutral",
+     "lines": [
+      "다툰 주제"
+     ]
+    },
+    "b": {
+     "label": "몸에 남은 것",
+     "tone": "bad",
+     "lines": [
+      "어떤 말투로 다퉜는지"
+     ]
+    }
+   },
+   "badges": [
+    "주제가",
+    "어떤 말투로"
+   ]
+  },
+  {
+   "id": 15,
+   "section": "authority",
+   "narration": "남캘리포니아대학교 연구진은 상담을 받던 부부 134쌍의 대화 녹음을 분석했습니다. 말의 뜻은 빼고 목소리만 들었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "목소리만 들은 연구",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "부부 134쌍\n목소리만 분석"
+   },
+   "badges": [
+    "남캘리포니아대학교",
+    "134쌍",
+    "목소리만"
+   ]
+  },
+  {
+   "id": 16,
+   "section": "authority",
+   "narration": "컴퓨터가 목소리의 높낮이와 크기, 떨림만으로 부부 관계가 나아질지 예측했더니 79.3%가 맞았습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "목소리로 본 앞날",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "목소리만으로\n79.3% 예측"
+   },
+   "badges": [
+    "높낮이와",
+    "79.3%"
+   ]
+  },
+  {
+   "id": 17,
+   "section": "authority",
+   "narration": "대화 내용과 태도를 보고 전문가가 매긴 점수로는 75.6%였습니다. 목소리만 들은 79.3%가 더 정확했습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "전문가보다 정확했다",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "남캘리포니아대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "내용을 본 전문가 점수",
+      "value": 75.6
+     },
+     {
+      "label": "목소리만 분석",
+      "value": 79.3,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "75.6%",
+    "79.3%"
+   ]
+  },
+  {
+   "id": 18,
+   "section": "authority",
+   "narration": "우리 귀는 말의 뜻보다 말투를 먼저 알아듣는다는 뜻입니다. 그렇다면 우리나라 부부들은 어떨까요.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "귀가 먼저 듣는 것",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "귀는 뜻보다\n말투를 먼저 듣습니다"
+   },
+   "badges": [
+    "말투를 먼저",
+    "우리나라"
+   ]
+  },
+  {
+   "id": 19,
+   "section": "authority",
+   "narration": "한국가정법률상담소 이혼 상담 남성 중 60세 이상은 1995년 2.8%, 2005년 12.5%, 2025년 49.1%였습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "늘어난 황혼 상담",
+   "visual_type": "line_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "한국가정법률상담소 상담 통계",
+    "x_labels": [
+     "1995년",
+     "2005년",
+     "2025년"
+    ],
+    "series": [
+     {
+      "name": "남성",
+      "values": [
+       2.8,
+       12.5,
+       49.1
+      ],
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "한국가정법률상담소",
+    "60세 이상은",
+    "49.1%"
+   ]
+  },
+  {
+   "id": 20,
+   "section": "authority",
+   "narration": "여성도 같은 기간 1995년 1.2%, 2005년 5.8%, 2025년 22.1%로 크게 늘었습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "여성도 늘었다",
+   "visual_type": "line_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "한국가정법률상담소 상담 통계",
+    "x_labels": [
+     "1995년",
+     "2005년",
+     "2025년"
+    ],
+    "series": [
+     {
+      "name": "여성",
+      "values": [
+       1.2,
+       5.8,
+       22.1
+      ],
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "여성도",
+    "22.1%"
+   ]
+  },
+  {
+   "id": 21,
+   "section": "authority",
+   "narration": "2025년만 보면 이혼 상담 남성의 49.1%, 여성의 22.1%가 60세 이상이었습니다. 오래 쌓인 서운함이 늦게 드러나는 것입니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "2025년의 상담실",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "한국가정법률상담소 2025년 상담 통계",
+    "bars": [
+     {
+      "label": "여성 중 60세 이상",
+      "value": 22.1
+     },
+     {
+      "label": "남성 중 60세 이상",
+      "value": 49.1,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "49.1%",
+    "22.1%",
+    "서운함이"
+   ]
+  },
+  {
+   "id": 22,
+   "section": "authority",
+   "narration": "하지만 거꾸로 보면 희망도 있습니다. 서운함이 말투에서 쌓였다면, 말투가 바뀌면 늦게라도 달라질 수 있습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "거꾸로 보면",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "말투가 바뀌면\n늦게라도 달라집니다"
+   },
+   "badges": [
+    "희망도",
+    "늦게라도"
+   ]
+  },
+  {
+   "id": 23,
+   "section": "authority",
+   "narration": "지금부터 오래 산 부부일수록 서운함이 쌓이는 이유와, 말투를 바꾸는 세 가지 법칙을 하나씩 알려 드리겠습니다.",
+   "bg_color": "sky",
+   "bg_pattern": "grid",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "연구 근거",
+   "card_title": "세 가지 법칙",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "첫째",
+      "desc": "다 알 거라는 착각"
+     },
+     {
+      "title": "둘째",
+      "desc": "지시하는 말투"
+     },
+     {
+      "title": "셋째",
+      "desc": "당연해진 고마움"
+     }
+    ]
+   },
+   "badges": [
+    "쌓이는 이유와",
+    "세 가지 법칙을"
+   ]
+  },
+  {
+   "id": 24,
+   "section": "law1",
+   "narration": "첫 번째 법칙은 오래 산 사이일수록, 말하지 않아도 알 거라는 착각이 커진다는 것입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "다 알 거라는 착각",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "오래 살수록\n다 알 거라는 착각"
+   },
+   "badges": [
+    "첫 번째 법칙은",
+    "착각이"
+   ]
+  },
+  {
+   "id": 25,
+   "section": "law1",
+   "narration": "미국 윌리엄스대학교와 시카고대학교 연구진이 결혼한 지 평균 14.4년 된 부부 24쌍으로 실험을 했습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "부부 24쌍 실험",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "결혼 평균 14.4년\n부부 24쌍"
+   },
+   "badges": [
+    "윌리엄스대학교",
+    "14.4년",
+    "24쌍"
+   ]
+  },
+  {
+   "id": 26,
+   "section": "law1",
+   "narration": "부부는 등을 맞대고 앉아, 여러 뜻으로 들릴 수 있는 문장 20개를 서로에게 말하고 그 뜻을 맞혀 보았습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "등을 맞대고",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "등 맞대고",
+      "desc": "얼굴은 안 보이게"
+     },
+     {
+      "title": "문장 20개",
+      "desc": "여러 뜻으로 들림"
+     },
+     {
+      "title": "뜻 맞히기",
+      "desc": "무슨 뜻이었나"
+     }
+    ]
+   },
+   "badges": [
+    "등을 맞대고",
+    "20개를"
+   ]
+  },
+  {
+   "id": 27,
+   "section": "law1",
+   "narration": "같은 문장을 처음 본 낯선 사람과도 주고받게 해서, 배우자와 낯선 사람 중 누가 더 잘 알아듣는지 비교했습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "배우자 대 낯선 사람",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "배우자에게",
+     "tone": "neutral",
+     "lines": [
+      "같은 문장"
+     ]
+    },
+    "b": {
+     "label": "낯선 사람에게",
+     "tone": "neutral",
+     "lines": [
+      "같은 문장"
+     ]
+    }
+   },
+   "badges": [
+    "낯선 사람과도",
+    "비교했습니다"
+   ]
+  },
+  {
+   "id": 28,
+   "section": "law1",
+   "narration": "말하는 사람들은 배우자가 더 잘 알아들을 거라 믿었습니다. 10점 만점에 배우자는 6.27점, 낯선 사람은 5점이었습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "기대 점수",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "점",
+    "source": "윌리엄스대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "낯선 사람",
+      "value": 5
+     },
+     {
+      "label": "배우자",
+      "value": 6.27,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "믿었습니다",
+    "6.27점",
+    "5점"
+   ]
+  },
+  {
+   "id": 29,
+   "section": "law1",
+   "narration": "듣는 사람도 배우자 말을 더 잘 알아들었다고 자신했습니다. 배우자 말은 6.17점, 낯선 사람 말은 5.18점이었습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "듣는 사람의 자신감",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "점",
+    "source": "윌리엄스대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "낯선 사람 말",
+      "value": 5.18
+     },
+     {
+      "label": "배우자 말",
+      "value": 6.17,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "듣는 사람도",
+    "6.17점",
+    "5.18점"
+   ]
+  },
+  {
+   "id": 30,
+   "section": "law1",
+   "narration": "그런데 실제로 뜻을 맞힌 정도는 배우자와 낯선 사람이 거의 같았습니다. 통계로 보면 차이가 없었습니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "실제 결과",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "실제로 맞힌 정도는\n거의 같았다"
+   },
+   "badges": [
+    "실제로",
+    "차이가 없었습니다"
+   ]
+  },
+  {
+   "id": 31,
+   "section": "law1",
+   "narration": "14년 넘게 함께 산 배우자도, 오늘 처음 본 사람보다 내 말을 더 잘 알아듣지는 못했다는 뜻입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "기대와 실제",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "기대",
+     "tone": "neutral",
+     "lines": [
+      "배우자가 더 잘 알아듣는다"
+     ]
+    },
+    "b": {
+     "label": "실제",
+     "tone": "bad",
+     "lines": [
+      "처음 본 사람과 같았다"
+     ]
+    }
+   },
+   "badges": [
+    "처음 본 사람보다",
+    "알아듣지는"
+   ]
+  },
+  {
+   "id": 32,
+   "section": "law1",
+   "narration": "연구진은 이것을 친밀함의 착각이라고 불렀습니다. 가까울수록 내 머릿속 생각을 상대도 알 거라고 여기는 것입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "친밀함의 착각",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "친밀함의 착각",
+    "points": [
+     "가까울수록 커진다",
+     "내 생각을 안다고 여김"
+    ]
+   },
+   "badges": [
+    "친밀함의 착각",
+    "머릿속"
+   ]
+  },
+  {
+   "id": 33,
+   "section": "law1",
+   "narration": "그래서 오래 산 부부는 짧게 말합니다. 그거 좀, 알지, 됐어. 이런 말 속의 뜻을 상대가 다 채워 주길 바랍니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "짧아지는 말",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "하는 말",
+     "tone": "neutral",
+     "lines": [
+      "그거 좀",
+      "알지",
+      "됐어"
+     ]
+    },
+    "b": {
+     "label": "바라는 것",
+     "tone": "neutral",
+     "lines": [
+      "다 채워 주길"
+     ]
+    }
+   },
+   "badges": [
+    "짧게 말합니다",
+    "채워 주길"
+   ]
+  },
+  {
+   "id": 34,
+   "section": "law1",
+   "narration": "그런데 상대가 엉뚱하게 알아들으면, 30년을 살고도 내 마음을 모른다며 서운함이 커집니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "몰라준다는 서운함",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "짧게 말함",
+      "desc": "그거 좀"
+     },
+     {
+      "title": "엉뚱하게 들음",
+      "desc": "다른 뜻으로"
+     },
+     {
+      "title": "서운함",
+      "desc": "내 마음을 모른다"
+     }
+    ]
+   },
+   "badges": [
+    "엉뚱하게",
+    "서운함이"
+   ]
+  },
+  {
+   "id": 35,
+   "section": "law1",
+   "narration": "듣는 쪽도 마찬가지입니다. 배우자 말투를 이미 안다고 여겨, 끝까지 듣기도 전에 비꼬는 말로 받아들입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "듣는 쪽의 착각",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "끝까지 듣기 전에\n비꼬는 말로 듣는다"
+   },
+   "badges": [
+    "듣는 쪽도",
+    "비꼬는 말로"
+   ]
+  },
+  {
+   "id": 36,
+   "section": "law1",
+   "narration": "그래서 첫 번째 말투는 확인하는 말투입니다. 짐작하지 말고, 내가 들은 뜻이 맞는지 한 번 물어보는 것입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "확인하는 말투",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "첫 번째 말투\n확인하는 말투"
+   },
+   "badges": [
+    "확인하는 말투입니다",
+    "물어보는"
+   ]
+  },
+  {
+   "id": 37,
+   "section": "law1",
+   "narration": "이렇게 말하면 서운함이 남습니다. 그걸 꼭 말로 해야 알아요. 이렇게 바꾸면 달라집니다. 내 말은 이런 뜻이었어요.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "말할 때",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "그걸 꼭 말로 해야 알아요"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "내 말은 이런 뜻이었어요"
+     ]
+    }
+   },
+   "badges": [
+    "서운함이",
+    "달라집니다"
+   ]
+  },
+  {
+   "id": 38,
+   "section": "law1",
+   "narration": "들을 때도 같습니다. 또 잔소리네, 대신에 당신 말은 걱정된다는 뜻이지요, 하고 물어보세요.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "들을 때",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "또 잔소리네"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "당신 말은 걱정된다는 뜻이지요"
+     ]
+    }
+   },
+   "badges": [
+    "들을 때도",
+    "걱정된다는"
+   ]
+  },
+  {
+   "id": 39,
+   "section": "law1",
+   "narration": "실천 순서는 세 단계입니다. 서운한 순간 잠깐 멈추고, 내가 들은 뜻을 말하고, 맞는지 물어보는 것입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "확인하는 세 단계",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "잠깐 멈추기",
+      "desc": "서운한 순간"
+     },
+     {
+      "title": "들은 뜻 말하기",
+      "desc": "이런 뜻이지요"
+     },
+     {
+      "title": "맞는지 묻기",
+      "desc": "제가 맞게 들었나요"
+     }
+    ]
+   },
+   "badges": [
+    "잠깐 멈추고",
+    "맞는지"
+   ]
+  },
+  {
+   "id": 40,
+   "section": "law1",
+   "narration": "확인하는 한마디가 어색해도 괜찮습니다. 오해가 서운함으로 굳기 전에 풀어 주는 가장 쉬운 길입니다.",
+   "bg_color": "mint",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 1",
+   "card_title": "가장 쉬운 길",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "오해가 굳기 전에\n한 번 확인하기"
+   },
+   "badges": [
+    "어색해도",
+    "가장 쉬운 길입니다"
+   ]
+  },
+  {
+   "id": 41,
+   "section": "law2",
+   "narration": "두 번째 법칙은 뜻이 아무리 좋아도, 지시하는 말투는 먼저 상처로 닿는다는 것입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "지시하는 말투 내려놓기",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "좋은 뜻도\n지시하면 상처가 됩니다"
+   },
+   "badges": [
+    "두 번째 법칙은",
+    "지시하는 말투는"
+   ]
+  },
+  {
+   "id": 42,
+   "section": "law2",
+   "narration": "앞에서 본 유타대학교 연구를 다시 떠올려 보세요. 남편의 혈관에 남은 것은 상대를 누르고 이끌려는 말투였습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "남편의 혈관에 남은 것",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "아내의 혈관",
+     "tone": "neutral",
+     "lines": [
+      "날 선 말"
+     ]
+    },
+    "b": {
+     "label": "남편의 혈관",
+     "tone": "bad",
+     "lines": [
+      "누르고 이끌려는 말투"
+     ]
+    }
+   },
+   "badges": [
+    "유타대학교",
+    "누르고"
+   ]
+  },
+  {
+   "id": 43,
+   "section": "law2",
+   "narration": "이런 말투는 다툴 때만 나오지 않습니다. 걱정해서 하는 말, 챙겨 주려는 말에도 지시가 숨어 있습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "숨어 있는 지시",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "걱정하는 말에도\n지시가 숨어 있다"
+   },
+   "badges": [
+    "걱정해서",
+    "지시가"
+   ]
+  },
+  {
+   "id": 44,
+   "section": "law2",
+   "narration": "약 먹으라니까, 거기 두지 말라니까, 천천히 좀 걸어. 모두 배우자를 위한 말이지만 듣는 사람에겐 명령입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "위하는 말이 명령으로",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "배우자를 위한 말",
+     "tone": "neutral",
+     "lines": [
+      "약 먹으라니까",
+      "거기 두지 말라니까",
+      "천천히 좀 걸어"
+     ]
+    },
+    "b": {
+     "label": "듣는 사람에겐",
+     "tone": "bad",
+     "lines": [
+      "명령입니다"
+     ]
+    }
+   },
+   "badges": [
+    "약 먹으라니까",
+    "명령입니다"
+   ]
+  },
+  {
+   "id": 45,
+   "section": "law2",
+   "narration": "왜 그럴까요. 지시하는 말에는, 당신은 혼자서는 못 한다는 뜻이 함께 실려 오기 때문입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "think",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "왜 상처가 될까",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "지시에 실려 오는 뜻\n혼자서는 못 한다"
+   },
+   "badges": [
+    "지시하는 말에는",
+    "혼자서는"
+   ]
+  },
+  {
+   "id": 46,
+   "section": "law2",
+   "narration": "남캘리포니아대학교 연구처럼 귀는 목소리의 높낮이와 크기를 먼저 듣습니다. 목소리가 커지면 좋은 뜻보다 그 기운이 먼저 갑니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "목소리의 기운",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "높낮이와 크기",
+      "desc": "귀가 먼저 듣는 것"
+     },
+     {
+      "title": "커진 목소리",
+      "desc": "기운이 먼저 감"
+     },
+     {
+      "title": "좋은 뜻",
+      "desc": "뒤늦게 도착"
+     }
+    ]
+   },
+   "badges": [
+    "남캘리포니아대학교",
+    "높낮이와"
+   ]
+  },
+  {
+   "id": 47,
+   "section": "law2",
+   "narration": "결혼 30년이면 서로 목소리만 들어도 기분을 압니다. 그래서 말투 하나에 더 쉽게 서운해지는 것입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "목소리만 들어도",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "목소리만 들어도\n기분을 아는 사이"
+   },
+   "badges": [
+    "목소리만",
+    "서운해지는"
+   ]
+  },
+  {
+   "id": 48,
+   "section": "law2",
+   "narration": "그래서 두 번째 말투는 부탁하는 말투입니다. 해라로 끝나는 말을, 해 줄래요로 바꾸는 것입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "부탁하는 말투",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "두 번째 말투\n부탁하는 말투"
+   },
+   "badges": [
+    "부탁하는 말투입니다",
+    "해 줄래요로"
+   ]
+  },
+  {
+   "id": 49,
+   "section": "law2",
+   "narration": "이렇게 말하면 다툼이 됩니다. 약 먹으라니까. 이렇게 바꾸면 달라집니다. 약 먹을 시간이에요, 물 떠다 줄까요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "약 챙길 때",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "약 먹으라니까"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "약 먹을 시간이에요",
+      "물 떠다 줄까요"
+     ]
+    }
+   },
+   "badges": [
+    "다툼이 됩니다",
+    "약 먹을 시간이에요"
+   ]
+  },
+  {
+   "id": 50,
+   "section": "law2",
+   "narration": "천천히 좀 걸어, 대신에 조금 천천히 가 줄래요, 무릎이 걱정돼서요, 하고 말해 보세요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "같이 걸을 때",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "천천히 좀 걸어"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "조금 천천히 가 줄래요",
+      "무릎이 걱정돼서요"
+     ]
+    }
+   },
+   "badges": [
+    "천천히 가 줄래요",
+    "걱정돼서요"
+   ]
+  },
+  {
+   "id": 51,
+   "section": "law2",
+   "narration": "부탁하는 말투에는 상대가 고를 자리가 있습니다. 고를 자리가 있으면 사람은 지시가 아니라 배려로 듣습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "고를 자리",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "부탁하는 말투",
+      "desc": "해 줄래요"
+     },
+     {
+      "title": "고를 자리",
+      "desc": "상대가 정함"
+     },
+     {
+      "title": "배려로 들림",
+      "desc": "지시가 아니라"
+     }
+    ]
+   },
+   "badges": [
+    "고를 자리가",
+    "배려로"
+   ]
+  },
+  {
+   "id": 52,
+   "section": "law2",
+   "narration": "핀잔도 마찬가지입니다. 또 이렇게 해 놨네, 대신에 이건 이렇게 해 주면 좋겠어요, 하고 바라는 것을 말하세요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "핀잔 대신 바람",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "또 이렇게 해 놨네"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "이건 이렇게 해 주면 좋겠어요"
+     ]
+    }
+   },
+   "badges": [
+    "핀잔도",
+    "바라는 것을"
+   ]
+  },
+  {
+   "id": 53,
+   "section": "law2",
+   "narration": "비꼬는 말은 웃으며 해도 날 선 말입니다. 유타대학교 연구에서 아내의 혈관에 남은 것도 바로 날 선 말이었습니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "웃으며 하는 비꼼",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "웃으며 하는 비꼼도\n날 선 말입니다"
+   },
+   "badges": [
+    "비꼬는 말은",
+    "날 선 말"
+   ]
+  },
+  {
+   "id": 54,
+   "section": "law2",
+   "narration": "실천 순서입니다. 목소리를 한 단계 낮추고, 해라 대신 해 줄래요로 끝내고, 이유를 한마디 덧붙이세요.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "부탁하는 세 단계",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "목소리 낮추기",
+      "desc": "한 단계 아래로"
+     },
+     {
+      "title": "해 줄래요",
+      "desc": "해라 대신"
+     },
+     {
+      "title": "이유 한마디",
+      "desc": "걱정돼서요"
+     }
+    ]
+   },
+   "badges": [
+    "목소리를",
+    "해 줄래요로",
+    "이유를"
+   ]
+  },
+  {
+   "id": 55,
+   "section": "law2",
+   "narration": "처음에는 이런 부탁이 쑥스러울 수 있습니다. 하지만 배우자는 그 쑥스러움까지 존중으로 받아들입니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "쑥스러운 부탁",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "쑥스러운 부탁도\n존중으로 닿습니다"
+   },
+   "badges": [
+    "쑥스러울",
+    "존중으로"
+   ]
+  },
+  {
+   "id": 56,
+   "section": "law2",
+   "narration": "오늘 한 번만 해 보세요. 늘 하던 지시 하나를 골라 부탁으로 바꾸면, 배우자의 대답부터 달라집니다.",
+   "bg_color": "lavender",
+   "bg_pattern": "cross",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "법칙 2",
+   "card_title": "오늘 하나만",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "지시 하나",
+      "desc": "늘 하던 말"
+     },
+     {
+      "title": "부탁으로",
+      "desc": "해 줄래요"
+     },
+     {
+      "title": "대답 듣기",
+      "desc": "달라지는 대답"
+     }
+    ]
+   },
+   "badges": [
+    "지시 하나를",
+    "대답부터"
+   ]
+  },
+  {
+   "id": 57,
+   "section": "law3",
+   "narration": "세 번째 법칙은 오래 산 부부일수록, 당연해진 것에 고맙다고 말하는 사람이 관계를 지킨다는 것입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "당연한 것에 고맙다",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "당연해진 것에\n고맙다고 말하기"
+   },
+   "badges": [
+    "세 번째 법칙은",
+    "당연해진 것에"
+   ]
+  },
+  {
+   "id": 58,
+   "section": "law3",
+   "narration": "미국 조지아대학교 연구진은 결혼한 468명에게 전화로 부부 관계를 자세히 물었습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "조지아대학교 조사",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "조지아대학교\n결혼한 468명"
+   },
+   "badges": [
+    "조지아대학교",
+    "468명"
+   ]
+  },
+  {
+   "id": 59,
+   "section": "law3",
+   "narration": "배우자가 나를 고맙게 여기고 알아준다고 느끼는지, 다툴 때 어떻게 말하는지, 살림 형편은 어떤지 함께 살폈습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "무엇을 물었나",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "고마움",
+      "desc": "알아준다는 느낌"
+     },
+     {
+      "title": "다툴 때 말",
+      "desc": "주고받는 방식"
+     },
+     {
+      "title": "살림 형편",
+      "desc": "돈 걱정"
+     }
+    ]
+   },
+   "badges": [
+    "고맙게",
+    "다툴 때",
+    "살림 형편은"
+   ]
+  },
+  {
+   "id": 60,
+   "section": "law3",
+   "narration": "결과는 분명했습니다. 결혼 만족을 가장 꾸준히 예측한 것은 배우자에게서 받는 고맙다는 표현이었습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "가장 꾸준한 것",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "결혼 만족을 가장\n꾸준히 예측한 것",
+    "points": [
+     "배우자의 고맙다는 표현"
+    ]
+   },
+   "badges": [
+    "가장 꾸준히",
+    "고맙다는 표현이었습니다"
+   ]
+  },
+  {
+   "id": 61,
+   "section": "law3",
+   "narration": "다툴 때 말이 서툰 부부라도 고맙다는 표현을 자주 들으면, 헤어질 생각이 덜했습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "다툼의 방패",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "서툰 다툼",
+      "desc": "말이 서툰 부부"
+     },
+     {
+      "title": "고맙다는 표현",
+      "desc": "자주 들으면"
+     },
+     {
+      "title": "헤어질 생각",
+      "desc": "덜했습니다"
+     }
+    ]
+   },
+   "badges": [
+    "서툰 부부라도",
+    "헤어질 생각이"
+   ]
+  },
+  {
+   "id": 62,
+   "section": "law3",
+   "narration": "미국 버지니아대학교 연구진도 부부 1,400쌍 넘게 조사해, 작은 너그러움이 결혼 행복과 어떻게 이어지는지 살폈습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "버지니아대학교 조사",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "버지니아대학교\n부부 1,400쌍 넘게"
+   },
+   "badges": [
+    "버지니아대학교",
+    "1,400쌍"
+   ]
+  },
+  {
+   "id": 63,
+   "section": "law3",
+   "narration": "여기서 너그러움이란 커피 한 잔 타 주기, 작은 애정 표현, 잘못을 너그럽게 넘겨 주기 같은 아주 작은 친절입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "explain",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "아주 작은 친절",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "아주 작은 친절",
+    "points": [
+     "커피 한 잔 타 주기",
+     "작은 애정 표현",
+     "잘못을 넘겨 주기"
+    ]
+   },
+   "badges": [
+    "커피 한 잔",
+    "작은 친절입니다"
+   ]
+  },
+  {
+   "id": 64,
+   "section": "law3",
+   "narration": "너그러움이 평균보다 높은 아내는 50%가 결혼이 매우 행복하다고 답했지만, 낮은 아내는 14%뿐이었습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "아내의 행복",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "버지니아대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "너그러움 낮은 아내",
+      "value": 14
+     },
+     {
+      "label": "너그러움 높은 아내",
+      "value": 50,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "50%",
+    "14%"
+   ]
+  },
+  {
+   "id": 65,
+   "section": "law3",
+   "narration": "남편도 같았습니다. 너그러움이 높은 남편은 46%, 낮은 남편은 14%만 매우 행복하다고 답했습니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "warning",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "남편의 행복",
+   "visual_type": "bar_chart",
+   "visual_data": {
+    "unit": "%",
+    "source": "버지니아대학교 연구 재구성",
+    "bars": [
+     {
+      "label": "너그러움 낮은 남편",
+      "value": 14
+     },
+     {
+      "label": "너그러움 높은 남편",
+      "value": 46,
+      "highlight": true
+     }
+    ]
+   },
+   "badges": [
+    "46%",
+    "14%"
+   ]
+  },
+  {
+   "id": 66,
+   "section": "law3",
+   "narration": "이 연구의 부부들은 젊은 편이었지만, 작은 친절이 관계를 지킨다는 점은 오래 산 부부도 다르지 않을 것입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "오래 산 부부에게도",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "작은 친절이\n관계를 지킵니다"
+   },
+   "badges": [
+    "젊은 편이었지만",
+    "작은 친절이"
+   ]
+  },
+  {
+   "id": 67,
+   "section": "law3",
+   "narration": "그런데 오래 살수록 고맙다는 말이 사라집니다. 밥상도, 빨래도, 병원 동행도 어느새 당연한 일이 되기 때문입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "사라지는 고맙다는 말",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "어느새\n당연해진 것들",
+    "points": [
+     "밥상",
+     "빨래",
+     "병원 동행"
+    ]
+   },
+   "badges": [
+    "고맙다는 말이",
+    "당연한 일이"
+   ]
+  },
+  {
+   "id": 68,
+   "section": "law3",
+   "narration": "그래서 세 번째 말투는 알아주는 말투입니다. 당연한 일에 고마워요를 붙이는 것입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "알아주는 말투",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "세 번째 말투\n알아주는 말투"
+   },
+   "badges": [
+    "알아주는 말투입니다",
+    "고마워요를"
+   ]
+  },
+  {
+   "id": 69,
+   "section": "law3",
+   "narration": "이렇게 말하면 서운합니다. 밥 먹자. 이렇게 바꾸면 달라집니다. 오늘 국 맛있네요, 차려 줘서 고마워요.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "밥상 앞에서",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "밥 먹자"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "오늘 국 맛있네요",
+      "차려 줘서 고마워요"
+     ]
+    }
+   },
+   "badges": [
+    "서운합니다",
+    "고마워요"
+   ]
+  },
+  {
+   "id": 70,
+   "section": "law3",
+   "narration": "병원에 같이 가 준 날, 말없이 넘어가지 말고 당신 덕분에 든든했어요, 하고 무엇이 좋았는지 콕 집어 말하세요.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "콕 집어서",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "이렇게 말하면",
+     "tone": "bad",
+     "lines": [
+      "말없이 넘어가기"
+     ]
+    },
+    "b": {
+     "label": "이렇게 바꾸면",
+     "tone": "good",
+     "lines": [
+      "당신 덕분에 든든했어요"
+     ]
+    }
+   },
+   "badges": [
+    "병원에",
+    "말없이",
+    "콕 집어"
+   ]
+  },
+  {
+   "id": 71,
+   "section": "law3",
+   "narration": "실천 순서입니다. 하루 한 번, 배우자가 해 준 일을 찾고, 무엇이 좋았는지 말하고, 고마워요로 끝내세요.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "point_one",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "알아주는 세 단계",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "하루 한 번",
+      "desc": "해 준 일 찾기"
+     },
+     {
+      "title": "좋았던 점",
+      "desc": "콕 집어 말하기"
+     },
+     {
+      "title": "고마워요",
+      "desc": "마지막 한마디"
+     }
+    ]
+   },
+   "badges": [
+    "하루 한 번",
+    "고마워요로"
+   ]
+  },
+  {
+   "id": 72,
+   "section": "law3",
+   "narration": "고맙다는 말은 하는 사람도 바꿉니다. 고마운 일을 찾다 보면 날 선 말보다 다정한 순간이 더 잘 보입니다.",
+   "bg_color": "butter",
+   "bg_pattern": "dots",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "법칙 3",
+   "card_title": "고마움이 바꾸는 것",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "고마움을 찾으면\n다정함이 보입니다"
+   },
+   "badges": [
+    "하는 사람도",
+    "다정한 순간이"
+   ]
+  },
+  {
+   "id": 73,
+   "section": "summary",
+   "narration": "오늘 이야기를 한 줄로 정리하면 이렇습니다. 같은 말도 말투가 마음을 정합니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "point_one",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "오늘의 한 줄",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "같은 말도\n말투가 마음을 정합니다"
+   },
+   "badges": [
+    "한 줄로",
+    "말투가"
+   ]
+  },
+  {
+   "id": 74,
+   "section": "summary",
+   "narration": "첫째, 오래 살수록 다 알 거라고 착각합니다. 짐작하지 말고 내가 들은 뜻이 맞는지 확인하세요.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "첫째",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "첫째, 버릴 것",
+     "tone": "bad",
+     "lines": [
+      "다 알 거라고 짐작하기"
+     ]
+    },
+    "b": {
+     "label": "첫째, 확인하는 말투",
+     "tone": "good",
+     "lines": [
+      "들은 뜻이 맞는지 확인하기"
+     ]
+    }
+   },
+   "badges": [
+    "착각합니다",
+    "확인하세요"
+   ]
+  },
+  {
+   "id": 75,
+   "section": "summary",
+   "narration": "둘째, 좋은 뜻도 지시하면 상처가 됩니다. 해라 대신 해 줄래요로 부탁하세요.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "둘째",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "둘째, 버릴 것",
+     "tone": "bad",
+     "lines": [
+      "해라"
+     ]
+    },
+    "b": {
+     "label": "둘째, 부탁하는 말투",
+     "tone": "good",
+     "lines": [
+      "해 줄래요"
+     ]
+    }
+   },
+   "badges": [
+    "지시하면",
+    "해 줄래요로"
+   ]
+  },
+  {
+   "id": 76,
+   "section": "summary",
+   "narration": "셋째, 당연해진 것에 고맙다고 말하세요. 고마움은 서툰 다툼까지 막아 주는 방패입니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "explain",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "셋째",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "당연해진 것",
+      "desc": "밥상과 빨래"
+     },
+     {
+      "title": "고맙다는 말",
+      "desc": "고마워요"
+     },
+     {
+      "title": "다툼의 방패",
+      "desc": "서툰 다툼까지"
+     }
+    ]
+   },
+   "badges": [
+    "당연해진",
+    "방패입니다"
+   ]
+  },
+  {
+   "id": 77,
+   "section": "summary",
+   "narration": "유타대학교 연구가 보여 주었듯, 말투는 마음만이 아니라 몸에도 남습니다. 말투를 바꾸는 일은 서로의 건강을 지키는 일입니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "warning",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "말투와 건강",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "말투를 바꾸는 일은\n건강을 지키는 일"
+   },
+   "badges": [
+    "유타대학교",
+    "건강을"
+   ]
+  },
+  {
+   "id": 78,
+   "section": "summary",
+   "narration": "오늘 세 가지를 다 하지 않으셔도 됩니다. 이번 주에는 하나만 골라 하루 한 번 해 보세요.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "하나만 골라",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "하나 고르기",
+      "desc": "세 가지 중에서"
+     },
+     {
+      "title": "하루 한 번",
+      "desc": "이번 주 동안"
+     },
+     {
+      "title": "표정 보기",
+      "desc": "배우자의 대답"
+     }
+    ]
+   },
+   "badges": [
+    "다 하지",
+    "하나만"
+   ]
+  },
+  {
+   "id": 79,
+   "section": "summary",
+   "narration": "말투 하나가 바뀌면 배우자의 대답이 바뀌고, 그 대답이 다시 내 말투를 부드럽게 만듭니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "돌아오는 말투",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "내 말투",
+      "desc": "하나 바꾸기"
+     },
+     {
+      "title": "배우자 대답",
+      "desc": "부드러워짐"
+     },
+     {
+      "title": "다시 내 말투",
+      "desc": "더 다정하게"
+     }
+    ]
+   },
+   "badges": [
+    "대답이",
+    "부드럽게"
+   ]
+  },
+  {
+   "id": 80,
+   "section": "summary",
+   "narration": "30년 동안 쌓인 말버릇이 하루아침에 바뀌지는 않습니다. 그래도 오늘 한마디는 바꿀 수 있습니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "empathy",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "오늘 한마디",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "오늘 한마디는\n바꿀 수 있습니다"
+   },
+   "badges": [
+    "30년",
+    "오늘 한마디는"
+   ]
+  },
+  {
+   "id": 81,
+   "section": "summary",
+   "narration": "그 한마디가 쌓이면, 서운함이 쌓이던 자리에 고마움과 편안함이 쌓이기 시작합니다.",
+   "bg_color": "sage",
+   "bg_pattern": "grid",
+   "character_pose": "idea",
+   "character_side": "right",
+   "chapter": "정리",
+   "card_title": "쌓이는 것이 바뀐다",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "한마디씩",
+      "desc": "쌓이면"
+     },
+     {
+      "title": "서운함 자리",
+      "desc": "쌓이던 곳에"
+     },
+     {
+      "title": "고마움과 편안함",
+      "desc": "쌓이기 시작"
+     }
+    ]
+   },
+   "badges": [
+    "서운함이",
+    "고마움과"
+   ]
+  },
+  {
+   "id": 82,
+   "section": "cta",
+   "narration": "긴 세월을 함께 버텨 온 두 분이기에 서운함도 그만큼 깊습니다. 그만큼 서로가 소중하다는 뜻이기도 합니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "함께 버텨 온 세월",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "서운함이 깊은 만큼\n서로가 소중합니다"
+   },
+   "badges": [
+    "함께 버텨 온",
+    "소중하다는"
+   ]
+  },
+  {
+   "id": 83,
+   "section": "cta",
+   "narration": "오늘 저녁, 늘 하던 말 한마디를 조금 다른 말투로 건네 보세요. 그 작은 변화가 남은 세월을 따뜻하게 바꿉니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "오늘 저녁",
+   "visual_type": "step_flow",
+   "visual_data": {
+    "steps": [
+     {
+      "title": "오늘 저녁",
+      "desc": "늘 하던 말 한마디"
+     },
+     {
+      "title": "다른 말투로",
+      "desc": "건네 보기"
+     },
+     {
+      "title": "남은 세월",
+      "desc": "따뜻하게"
+     }
+    ]
+   },
+   "badges": [
+    "오늘 저녁",
+    "다른 말투로"
+   ]
+  },
+  {
+   "id": 84,
+   "section": "cta",
+   "narration": "여러분은 배우자의 말 중에 말투 때문에 유난히 서운했던 한마디가 있으신가요.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "think",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "여러분의 한마디",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "말투 때문에\n서운했던 한마디"
+   },
+   "badges": [
+    "말투 때문에",
+    "한마디가"
+   ]
+  },
+  {
+   "id": 85,
+   "section": "cta",
+   "narration": "반대로 배우자에게 듣고 기분이 좋았던 한마디도 함께 댓글로 들려주세요. 다른 분들께 큰 힌트가 됩니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "idea",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "좋았던 한마디도",
+   "visual_type": "dialogue_compare",
+   "visual_data": {
+    "a": {
+     "label": "하나",
+     "tone": "neutral",
+     "lines": [
+      "서운했던 한마디"
+     ]
+    },
+    "b": {
+     "label": "그리고 하나 더",
+     "tone": "good",
+     "lines": [
+      "기분이 좋았던 한마디"
+     ]
+    }
+   },
+   "badges": [
+    "기분이 좋았던",
+    "댓글로"
+   ]
+  },
+  {
+   "id": 86,
+   "section": "cta",
+   "narration": "여러분이 남겨 주신 한마디가, 오늘 저녁 누군가의 식탁을 조금 더 따뜻하게 만들어 줄 것입니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "empathy",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "누군가의 저녁",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "여러분의 한마디가\n누군가의 저녁을 바꿉니다"
+   },
+   "badges": [
+    "남겨 주신",
+    "식탁을"
+   ]
+  },
+  {
+   "id": 87,
+   "section": "cta",
+   "narration": "도움이 되셨다면 구독과 알림 설정으로 황혼의 대화법과 함께해 주세요. 다음 이야기에서 또 뵙겠습니다.",
+   "bg_color": "rose",
+   "bg_pattern": "diagonal",
+   "character_pose": "greet",
+   "character_side": "left",
+   "chapter": "마무리",
+   "card_title": "다음 이야기에서",
+   "visual_type": "summary_card",
+   "visual_data": {
+    "headline": "구독과 알림 설정\n다음 이야기에서 만나요"
+   },
+   "badges": [
+    "구독과",
+    "황혼의 대화법과"
+   ]
+  }
+ ]
+}
